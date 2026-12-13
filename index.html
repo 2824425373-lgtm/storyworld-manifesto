@@ -191,7 +191,7 @@
     <div class="actions">
       <div class="btn-group">
         <a class="btn primary" href="./promo.mp4" download="换你上场_AI短剧探索世界_概念宣传片.mp4">⬇ 下载高清离线 MP4</a>
-        <button class="btn" id="btn-jump-pov">⚡ 直跳结尾：第一视角冲突短剧 (02:11)</button>
+        <button class="btn" id="btn-jump-pov">⚡ 直跳结尾：第一视角冲突短剧 (02:07)</button>
       </div>
       <span class="meta-note">1920×1080 Full HD · 多角色真人感配音 · 立体声电影音效</span>
     </div>
@@ -231,8 +231,15 @@
   <script>
     const video = document.getElementById('film');
     document.getElementById('btn-jump-pov').addEventListener('click', () => {
-      video.currentTime = 131.0;
-      video.play().catch(() => {});
+      const jump = () => {
+        video.currentTime = 127.62;
+        video.play().catch(() => {});
+      };
+      if (video.readyState >= 1) jump();
+      else {
+        video.addEventListener('loadedmetadata', jump, { once: true });
+        video.load();
+      }
     });
   </script>
 </body>
