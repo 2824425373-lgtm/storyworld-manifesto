@@ -1,0 +1,4978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="别再拍看完就忘的短剧，造一座能走进去的活世界——AI 可探索短剧世界（L1纯观看至L4改写命运）十幕电影级交互宣言。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="最后一条竖屏短剧 · AI 可探索短剧世界宣言" />
+  <meta property="og:description" content="从9:16快餐爽剧，进化为高沉浸、受控自主、可改写命运的 AI 动态剧本杀世界。支持手机与电脑直接交互体验。" />
+  <meta name="theme-color" content="#0A0A0D" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0E'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23E6392E' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23E6B566'/%3E%3C/svg%3E" />
+  <title>最后一条竖屏短剧 · AI 可探索短剧世界宣言</title>
+  <style>
+/* ==========================================================================
+   THE LAST VERTICAL DRAMA — Cinema Editorial Design System
+   Gallery-grade typography, per-act palette choreography, zero AI slop
+   ========================================================================== */
+
+:root {
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+  --chrome-h: 54px;
+  --safe-x: clamp(24px, 4.6vw, 72px);
+  --safe-y: clamp(22px, 3.6vh, 44px);
+
+  --c-red: #D93326;
+  --c-red-bright: #EE4236;
+  --c-gold: #E6B566;
+  --c-ink: #131210;
+  --c-paper: #F4EFE6;
+  --c-blue: #1E3BB8;
+  --c-indigo: #241954;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0A0A0D;
+  color: #F4EFE6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   DECK & SCENE TRANSITIONS
+   ========================================================================== */
+
+#deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--safe-y) + 26px) var(--safe-x) calc(var(--chrome-h) + 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.02);
+  transition:
+    opacity 0.62s var(--ease-cinema),
+    transform 0.72s var(--ease-cinema),
+    visibility 0s linear 0.62s;
+  overflow: hidden;
+}
+
+.scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  transition:
+    opacity 0.62s var(--ease-cinema),
+    transform 0.72s var(--ease-cinema),
+    visibility 0s linear 0s;
+  z-index: 10;
+}
+
+.scene.is-exiting {
+  opacity: 0;
+  transform: scale(0.978);
+  z-index: 5;
+}
+
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.scene-inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Staggered editorial reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.68s var(--ease-cinema), transform 0.72s var(--ease-cinema);
+}
+.scene.is-active .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+.scene.is-active .reveal.d1 { transition-delay: 0.06s; }
+.scene.is-active .reveal.d2 { transition-delay: 0.16s; }
+.scene.is-active .reveal.d3 { transition-delay: 0.28s; }
+.scene.is-active .reveal.d4 { transition-delay: 0.40s; }
+.scene.is-active .reveal.d5 { transition-delay: 0.52s; }
+
+/* ==========================================================================
+   TOP HUD & BOTTOM CINEMA TIMELINE CHROME
+   ========================================================================== */
+
+#top-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  padding: 0 var(--safe-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  pointer-events: none;
+  transition: color 0.45s ease;
+}
+
+#top-hud .hud-brand,
+#top-hud .hud-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-brand {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.hud-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-red-bright);
+  box-shadow: 0 0 10px rgba(238, 66, 54, 0.72);
+  animation: recPulse 1.8s infinite ease-in-out;
+}
+@keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.32; transform: scale(0.78); }
+}
+
+.hud-btn {
+  appearance: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hud-btn:hover {
+  opacity: 1;
+  background: rgba(217, 51, 38, 0.14);
+  border-color: var(--c-red-bright);
+}
+.hud-btn.is-on {
+  opacity: 1;
+  background: var(--c-red);
+  color: #fff !important;
+  border-color: var(--c-red);
+}
+
+#bottom-chrome {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--chrome-h);
+  padding: 0 var(--safe-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  z-index: 100;
+  transition: color 0.45s ease, background 0.45s ease, border-color 0.45s ease;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.theme-light #top-hud,
+body.theme-light #bottom-chrome { color: #161513; }
+body.theme-light #bottom-chrome {
+  background: rgba(244, 239, 230, 0.86);
+  border-top-color: rgba(20, 19, 17, 0.14);
+}
+
+body.theme-dark #top-hud,
+body.theme-dark #bottom-chrome { color: #F4EFE6; }
+body.theme-dark #bottom-chrome {
+  background: rgba(10, 10, 14, 0.78);
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+body.theme-yellow #top-hud,
+body.theme-yellow #bottom-chrome { color: #111111; }
+body.theme-yellow #bottom-chrome {
+  background: rgba(244, 196, 56, 0.9);
+  border-top-color: rgba(17, 17, 17, 0.18);
+}
+
+body.theme-coral #top-hud,
+body.theme-coral #bottom-chrome { color: #241954; }
+body.theme-coral #bottom-chrome {
+  background: rgba(242, 196, 181, 0.9);
+  border-top-color: rgba(36, 25, 84, 0.18);
+}
+
+body.theme-stone #top-hud,
+body.theme-stone #bottom-chrome { color: #151518; }
+body.theme-stone #bottom-chrome {
+  background: rgba(234, 229, 220, 0.9);
+  border-top-color: rgba(21, 21, 24, 0.14);
+}
+
+.act-indicator {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 215px;
+}
+.act-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--c-red);
+}
+.act-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.timeline-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 500px;
+}
+
+.t-dot {
+  flex: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.t-dot::before {
+  content: "";
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.22;
+  transition: all 0.28s var(--ease-cinema);
+}
+.t-dot:hover::before {
+  opacity: 0.58;
+  height: 4px;
+}
+.t-dot.is-current::before {
+  opacity: 1;
+  background: var(--c-red);
+  height: 5px;
+}
+.t-dot.is-passed::before {
+  opacity: 0.52;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  appearance: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.84;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-btn:hover:not(:disabled) {
+  opacity: 1;
+  transform: translateY(-1px);
+  background: rgba(128, 128, 128, 0.14);
+}
+.nav-btn:disabled {
+  opacity: 0.24;
+  cursor: not-allowed;
+}
+.nav-btn.primary {
+  background: var(--c-red);
+  border-color: var(--c-red);
+  color: #fff;
+  opacity: 1;
+}
+.nav-btn.primary:hover:not(:disabled) {
+  background: var(--c-red-bright);
+}
+
+#autoplay-progress {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--c-red-bright);
+  transition: width 0.12s linear;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY PRIMITIVES
+   ========================================================================== */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--c-red);
+  display: inline-block;
+}
+
+.h-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.8vw, 72px);
+  font-weight: 900;
+  line-height: 1.09;
+  letter-spacing: -0.02em;
+}
+
+.h-display {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.3vw, 46px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.h-sub {
+  font-size: clamp(13.5px, 1.25vw, 17px);
+  line-height: 1.65;
+  font-weight: 400;
+  max-width: 660px;
+}
+
+.accent-red { color: var(--c-red); }
+.accent-gold { color: var(--c-gold); }
+.accent-blue { color: var(--c-blue); }
+
+.rec-box {
+  position: relative;
+  display: inline-block;
+  padding: 5px 14px;
+  border: 2px solid var(--c-red-bright);
+}
+.rec-box::before, .rec-box::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border: 2px solid var(--c-red-bright);
+}
+.rec-box::before { top: -5px; left: -5px; }
+.rec-box::after { bottom: -5px; right: -5px; }
+
+/* ==========================================================================
+   ACT 01: BREAK THE 9:16 VERTICAL CAGE
+   ========================================================================== */
+
+#scene-1 {
+  background: #ECEEF1;
+  color: #151517;
+  transition:
+    opacity 0.62s var(--ease-cinema),
+    transform 0.72s var(--ease-cinema),
+    visibility 0s linear 0.62s,
+    background 1.05s var(--ease-cinema),
+    color 0.75s ease;
+}
+#scene-1.is-active {
+  transition:
+    opacity 0.62s var(--ease-cinema),
+    transform 0.72s var(--ease-cinema),
+    visibility 0s linear 0s,
+    background 1.05s var(--ease-cinema),
+    color 0.75s ease;
+}
+#scene-1.is-shattered {
+  background: #09090D;
+  color: #F4EFE6;
+}
+
+.s1-stage {
+  display: grid;
+  grid-template-columns: minmax(250px, 294px) 1fr;
+  align-items: center;
+  gap: clamp(30px, 4.8vw, 80px);
+  width: 100%;
+  transition: opacity 0.65s var(--ease-cinema), transform 0.75s var(--ease-cinema);
+}
+
+.tacky-phone {
+  position: relative;
+  width: 274px;
+  height: min(480px, 68vh);
+  margin: 0 auto;
+  border-radius: 30px;
+  background: #141418;
+  border: 7px solid #26262E;
+  box-shadow: 0 28px 65px rgba(0,0,0,0.22);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 15px 18px;
+  color: #fff;
+  transition: transform 0.75s var(--ease-cinema), opacity 0.55s ease, filter 0.55s ease;
+}
+#scene-1.is-shattered .tacky-phone {
+  transform: scale(1.38) rotate(-5deg);
+  opacity: 0;
+  filter: blur(14px);
+}
+
+.tacky-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 58, 104, 0.48), transparent 56%),
+    linear-gradient(175deg, #2d132e 0%, #170d20 58%, #09090e 100%);
+  z-index: 0;
+}
+
+.tacky-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.tacky-badge {
+  background: #FF2957;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 10px;
+}
+
+.tacky-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 10px 4px;
+}
+
+.tacky-ep {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFE44D;
+  background: rgba(0,0,0,0.65);
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,228,77,0.48);
+  margin-bottom: 12px;
+}
+
+.tacky-title {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.26;
+  color: #FFF242;
+  text-shadow: 0 3px 0 #A80028, 0 6px 18px rgba(0,0,0,0.8);
+  margin-bottom: 12px;
+}
+
+.tacky-danmaku {
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  text-align: left;
+  padding-right: 40px;
+}
+.tacky-danmaku span {
+  background: rgba(0,0,0,0.48);
+  padding: 3px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.tacky-rail {
+  position: absolute;
+  right: 10px;
+  bottom: 84px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+}
+.tacky-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.tacky-rail-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.16);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.tacky-bottom {
+  position: relative;
+  z-index: 2;
+}
+.tacky-hook-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 6px;
+}
+.tacky-progress {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tacky-progress-fill {
+  height: 100%;
+  width: 66%;
+  background: linear-gradient(90deg, #FF2957, #FFE44D);
+  animation: fakePlay 4.2s linear infinite;
+}
+@keyframes fakePlay {
+  0% { width: 8%; }
+  100% { width: 100%; }
+}
+
+.s1-type-wrap {
+  margin: 14px 0 20px;
+  min-height: 136px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.s1-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4.3vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.type-cursor {
+  display: inline-block;
+  width: 4px;
+  height: 0.9em;
+  background: var(--c-red-bright);
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  animation: blinkCursor 0.85s step-end infinite;
+}
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.s1-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 225px));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.s1-metric {
+  border-left: 3px solid var(--c-red);
+  padding: 5px 0 5px 14px;
+}
+.s1-metric .m-val {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.s1-metric .m-lbl {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.shatter-cta {
+  appearance: none;
+  border: 2px solid var(--c-red);
+  background: var(--c-red);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 13px 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(217, 51, 38, 0.34);
+  transition: all 0.25s var(--ease-snap);
+}
+.shatter-cta:hover {
+  transform: translateY(-2px);
+  background: var(--c-red-bright);
+  box-shadow: 0 16px 38px rgba(238, 66, 54, 0.5);
+}
+
+.s1-reborn {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--safe-x);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  transition: all 0.85s var(--ease-cinema) 0.25s;
+}
+#scene-1.is-shattered .s1-reborn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+#scene-1.is-shattered .s1-stage {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cinema-frame-banner {
+  border-top: 1px solid rgba(244,239,230,0.3);
+  border-bottom: 1px solid rgba(244,239,230,0.3);
+  padding: 36px clamp(20px, 5vw, 76px);
+  max-width: 960px;
+  position: relative;
+}
+.cinema-ratio-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #09090D;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--c-red-bright);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ACT 02: SWISS EDITORIAL — VANISHING MEMORY
+   ========================================================================== */
+
+#scene-2 {
+  background: #F4EFE6;
+  color: #141311;
+}
+
+.s2-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+  height: 100%;
+  max-height: 620px;
+}
+
+.s2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  border-bottom: 2px solid #141311;
+  padding-bottom: 14px;
+}
+
+.s2-arena {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 26px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.s2-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border: 1.5px solid rgba(20,19,17,0.18);
+  background: rgba(255,255,255,0.52);
+  min-height: 0;
+}
+
+.s2-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.s2-panel-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 900;
+}
+.s2-panel-stat {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--c-red);
+}
+
+.s2-viz {
+  flex: 1;
+  position: relative;
+  min-height: 180px;
+  margin: 8px 0;
+}
+.s2-viz canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.s2-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.s2-tag {
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border: 1px solid rgba(20,19,17,0.24);
+  font-weight: 700;
+  transition: all 0.35s ease;
+}
+.s2-tag.is-lit {
+  background: #141311;
+  color: #F4EFE6;
+  border-color: #141311;
+}
+.s2-tag.is-dead {
+  opacity: 0.28;
+  text-decoration: line-through;
+}
+
+.s2-slider-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 20px;
+  background: #141311;
+  color: #F4EFE6;
+}
+.s2-slider-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.swiss-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  display: block;
+  flex: 1;
+  height: 4px;
+  background: rgba(244,239,230,0.28);
+  outline: none;
+  cursor: pointer;
+}
+.swiss-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c-red-bright);
+  border: 3px solid #F4EFE6;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+.swiss-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.swiss-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--c-red-bright);
+  border: 3px solid #F4EFE6;
+  cursor: grab;
+}
+.s2-time-readout {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--c-gold);
+  min-width: 108px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   ACT 03: DARKROOM GALLERY — PHILOSOPHY OF HUMAN & REALITY
+   ========================================================================== */
+
+#scene-3 {
+  background: #080A0F;
+  color: #F4EFE6;
+}
+
+.s3-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: end;
+  height: 100%;
+  max-height: 590px;
+  padding-bottom: 10px;
+}
+
+.s3-quote-block {
+  align-self: center;
+}
+
+.s3-marx {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4.1vw, 56px);
+  font-weight: 900;
+  line-height: 1.18;
+  margin-bottom: 22px;
+  text-shadow: 0 12px 38px rgba(0,0,0,0.85);
+}
+
+.s3-insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.s3-insight-item {
+  background: rgba(12, 15, 22, 0.78);
+  border-left: 3px solid rgba(230, 181, 102, 0.65);
+  padding: 11px 16px;
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: rgba(244, 239, 230, 0.9);
+  backdrop-filter: blur(8px);
+}
+.s3-insight-item.is-warning {
+  border-left-color: var(--c-red-bright);
+}
+
+.s3-lens-control {
+  align-self: end;
+  justify-self: end;
+  background: rgba(10, 12, 18, 0.82);
+  border: 1px solid rgba(255,255,255,0.16);
+  padding: 16px 20px;
+  max-width: 390px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+}
+
+.s3-lens-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lens-tab {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: transparent;
+  color: #F4EFE6;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.lens-tab.is-active {
+  background: var(--c-red);
+  border-color: var(--c-red);
+}
+.lens-tab.is-active.gold {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  color: #111;
+}
+
+/* ==========================================================================
+   ACT 04: SAUL BASS POSTER — TWO REJECTED DEAD ENDS
+   ========================================================================== */
+
+#scene-4 {
+  background: #F4C438;
+  color: #111111;
+}
+
+.s4-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  max-height: 630px;
+  justify-content: center;
+}
+
+.s4-cards {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.s4-card {
+  position: relative;
+  background: #131316;
+  color: #F6F2E9;
+  padding: 22px 26px;
+  border: 3px solid #111111;
+  box-shadow: 9px 9px 0 #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.s4-card-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #F4C438;
+  margin-bottom: 6px;
+}
+
+.s4-card h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.s4-race {
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.race-row-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 5px;
+  opacity: 0.82;
+}
+.race-track {
+  height: 10px;
+  background: rgba(255,255,255,0.12);
+  overflow: hidden;
+}
+.race-fill-human {
+  height: 100%;
+  width: 24%;
+  background: rgba(246,242,233,0.48);
+}
+.race-fill-ai {
+  height: 100%;
+  width: 96%;
+  background: #E5392E;
+  animation: aiSurge 2.6s var(--ease-cinema) infinite alternate;
+}
+@keyframes aiSurge {
+  0% { width: 52%; }
+  100% { width: 100%; }
+}
+
+.stamp-rejected {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: 3px solid #EE4236;
+  color: #EE4236;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  transform: rotate(-10deg);
+  background: rgba(19, 19, 22, 0.92);
+}
+
+/* Satire Popup-Drama Mock */
+.satire-stage {
+  position: relative;
+  height: 210px;
+  background: radial-gradient(circle at 28% 35%, #341825, #0b0b0f 75%);
+  border: 1px solid rgba(255,255,255,0.16);
+  margin: 12px 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.satire-dramatic-line {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #F4EFE6;
+}
+
+.satire-popup {
+  position: absolute;
+  inset: 12px;
+  background: #ECEEF2;
+  color: #161618;
+  border: 3px solid #3B82F6;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 4;
+  transition: transform 0.35s var(--ease-bounce), opacity 0.25s ease;
+}
+.satire-popup.is-hidden {
+  opacity: 0;
+  transform: scale(0.84);
+  pointer-events: none;
+}
+
+.satire-popup-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: #2563EB;
+  border-bottom: 1px solid #CBD5E1;
+  padding-bottom: 5px;
+}
+
+.satire-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.satire-btn {
+  padding: 9px 10px;
+  border: 2px solid #18181B;
+  background: #fff;
+  color: #111;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.satire-btn:hover {
+  background: #111;
+  color: #F4C438;
+}
+
+.satire-result {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.satire-result.is-show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.satire-result.is-dead {
+  background: rgba(168, 18, 18, 0.96);
+  color: #fff;
+}
+.satire-result.is-boring {
+  background: rgba(20, 28, 38, 0.96);
+  color: #E2E8F0;
+}
+
+.s4-verdict {
+  background: #111111;
+  color: #F4C438;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   ACT 05: THE NEW SPECIES — 2.5D RAINY CINEMA STAGE
+   ========================================================================== */
+
+#scene-5 {
+  background: #07090D;
+  color: #F4EFE6;
+}
+
+.s5-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  max-height: 600px;
+  pointer-events: none;
+}
+
+.s5-top {
+  max-width: 660px;
+  pointer-events: auto;
+}
+
+.s5-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  pointer-events: auto;
+}
+
+.s5-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(168px, 232px));
+  gap: 12px;
+}
+
+.s5-pillar {
+  background: rgba(10, 12, 18, 0.78);
+  border: 1px solid rgba(230, 181, 102, 0.28);
+  border-top: 2px solid var(--c-gold);
+  padding: 13px 15px;
+  backdrop-filter: blur(8px);
+}
+.s5-pillar strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--c-gold);
+  margin-bottom: 4px;
+}
+.s5-pillar p {
+  font-size: 12.2px;
+  line-height: 1.55;
+  opacity: 0.86;
+}
+
+.xray-toggle {
+  appearance: none;
+  border: 1.5px solid var(--c-gold);
+  background: rgba(10, 12, 18, 0.84);
+  color: var(--c-gold);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 12px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+.xray-toggle:hover, .xray-toggle.is-on {
+  background: var(--c-gold);
+  color: #090A0E;
+}
+
+/* ==========================================================================
+   ACT 06: CORAL & ROYAL BLUE — DUAL TECH ENGINES
+   ========================================================================== */
+
+#scene-6 {
+  background: #F2C4B5;
+  color: #241954;
+}
+
+.s6-layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+  height: 100%;
+  max-height: 625px;
+}
+
+.s6-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 24px;
+  min-height: 0;
+}
+
+.s6-card {
+  background: rgba(255, 248, 244, 0.68);
+  border: 2px solid #241954;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s6-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #1D3AB8;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.s6-card h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.pipeline-box {
+  flex: 1;
+  margin: 12px 0;
+  background: #241954;
+  color: #F7ECE8;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pipe-node {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border: 1px dashed rgba(242,196,181,0.45);
+  background: rgba(255,255,255,0.05);
+}
+.pipe-node-icon {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: #F2C4B5;
+}
+.pipe-node-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #F4C438;
+  margin-top: 6px;
+}
+.pipe-node-sub {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.pipe-arrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: #F2C4B5;
+  font-weight: 900;
+}
+
+.wave-wrap {
+  position: relative;
+  height: 118px;
+  background: #1B1342;
+  border: 1.5px solid #241954;
+  margin: 8px 0 10px;
+  overflow: hidden;
+}
+.wave-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.autonomy-dialogue {
+  background: #fff;
+  border-left: 4px solid #1D3AB8;
+  padding: 10px 14px;
+  font-size: 13.2px;
+  line-height: 1.52;
+  color: #1A1633;
+  min-height: 66px;
+  margin-bottom: 10px;
+}
+.autonomy-dialogue .npc-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 3px;
+  color: #1D3AB8;
+}
+
+.autonomy-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   ACT 07: LIVE PROTOTYPE — 4-TIER IMMERSION SPECTRUM (L1 -> L4)
+   ========================================================================== */
+
+#scene-7 {
+  background: #08090D;
+  color: #F4EFE6;
+}
+
+.s7-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  height: 100%;
+  max-height: 645px;
+}
+
+.s7-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tier-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: rgba(255,255,255,0.05);
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+}
+
+.tier-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(244,239,230,0.74);
+  padding: 7px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s ease;
+}
+.tier-btn .t-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--c-gold);
+}
+.tier-btn .t-name {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.tier-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+.tier-btn.is-active {
+  background: var(--c-red);
+  color: #fff;
+  border-color: rgba(255,255,255,0.22);
+  box-shadow: 0 6px 20px rgba(217, 51, 38, 0.36);
+}
+.tier-btn.is-active .t-code { color: #FFE4A3; }
+
+.s7-viewport {
+  position: relative;
+  border: 1px solid rgba(230, 181, 102, 0.28);
+  background: #0B0D14;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.s7-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.letterbox-top, .letterbox-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #030305;
+  z-index: 3;
+  transition: height 0.55s var(--ease-cinema);
+}
+.letterbox-top { top: 0; }
+.letterbox-bottom { bottom: 0; }
+.s7-viewport.mode-l1 .letterbox-top,
+.s7-viewport.mode-l1 .letterbox-bottom {
+  height: 14%;
+}
+
+.s7-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  padding: 20px 26px;
+}
+.s7-layer.is-active { display: flex; }
+
+/* L1 Pure Watch */
+.l1-layer {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(54px, 12vh, 96px);
+  padding-bottom: clamp(54px, 12vh, 96px);
+}
+.l1-subtitle-box {
+  background: rgba(6, 7, 11, 0.8);
+  border-top: 1px solid rgba(230, 181, 102, 0.48);
+  border-bottom: 1px solid rgba(230, 181, 102, 0.48);
+  padding: 16px 26px;
+  max-width: 720px;
+  backdrop-filter: blur(6px);
+}
+.l1-speaker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--c-gold);
+  margin-bottom: 5px;
+}
+.l1-line {
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.45;
+}
+
+/* L2 Semi-Immersion */
+.l2-layer.is-active { display: block; }
+.l2-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  background: rgba(12, 14, 22, 0.86);
+  border: 1.5px solid var(--c-gold);
+  color: #F4EFE6;
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: hotspotPulse 2.2s infinite;
+  transition: all 0.22s ease;
+}
+.l2-hotspot:hover, .l2-hotspot.is-found {
+  background: var(--c-gold);
+  color: #111;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.l2-hotspot.is-action { border-color: var(--c-red-bright); }
+.l2-hotspot.is-action:hover, .l2-hotspot.is-action.is-found {
+  background: var(--c-red-bright);
+  color: #fff;
+}
+@keyframes hotspotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(230,181,102,0.55); }
+  70% { box-shadow: 0 0 0 13px rgba(230,181,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(230,181,102,0); }
+}
+
+.l2-whisper-card {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  background: rgba(10, 12, 18, 0.92);
+  border: 1px solid rgba(230, 181, 102, 0.45);
+  border-left: 4px solid var(--c-gold);
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+}
+
+/* L3 Full Immersion */
+.l3-layer.is-active {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.l3-chat-box {
+  background: rgba(9, 11, 16, 0.86);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  min-height: 0;
+}
+.l3-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-right: 4px;
+  margin-bottom: 10px;
+  user-select: text;
+}
+.chat-msg {
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.52;
+  max-width: 92%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.chat-msg.npc {
+  align-self: flex-start;
+  background: rgba(230, 181, 102, 0.13);
+  border-left: 3px solid var(--c-gold);
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: rgba(217, 51, 38, 0.24);
+  border-right: 3px solid var(--c-red-bright);
+}
+.chat-msg .msg-who {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.7;
+  margin-bottom: 3px;
+}
+
+.l3-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.quick-chip {
+  appearance: none;
+  border: 1px solid rgba(230, 181, 102, 0.42);
+  background: rgba(230, 181, 102, 0.08);
+  color: #F4EFE6;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.quick-chip:hover {
+  background: var(--c-gold);
+  color: #111;
+}
+
+.l3-input-row {
+  display: flex;
+  gap: 8px;
+}
+.l3-input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  outline: none;
+  user-select: text;
+}
+.l3-input:focus { border-color: var(--c-gold); }
+
+.l3-monitor {
+  background: rgba(9, 11, 16, 0.9);
+  border: 1px solid rgba(230, 181, 102, 0.32);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+}
+.meter-row { margin-bottom: 9px; }
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.meter-bar {
+  height: 7px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  transition: width 0.5s var(--ease-cinema);
+}
+.subtext-box {
+  background: rgba(217, 51, 38, 0.14);
+  border: 1px dashed rgba(238, 66, 54, 0.55);
+  padding: 10px 12px;
+  font-size: 12.2px;
+  line-height: 1.55;
+  color: #FFD7D4;
+}
+
+/* L4 Fate Rewritten */
+.l4-layer.is-active {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 22px;
+  align-items: center;
+}
+.fate-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.fate-track {
+  padding: 15px 18px;
+  background: rgba(10, 12, 18, 0.88);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.fate-track.is-original {
+  opacity: 0.62;
+  border-left: 4px solid #6B7280;
+}
+.fate-track.is-rewritten {
+  border: 1.5px solid var(--c-gold);
+  border-left: 5px solid var(--c-red-bright);
+  box-shadow: 0 12px 34px rgba(217, 51, 38, 0.26);
+}
+
+.fate-ticket {
+  background: linear-gradient(145deg, #1B1712, #0D0C0B);
+  border: 2px solid var(--c-gold);
+  padding: 20px 22px;
+  position: relative;
+  user-select: text;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.68);
+}
+.fate-ticket::before {
+  content: "PARALLEL UNIVERSE TICKET";
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  background: var(--c-gold);
+  color: #111;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 8px;
+  letter-spacing: 0.14em;
+}
+.quick-chip.is-selected {
+  background: var(--c-gold);
+  color: #111;
+  font-weight: 800;
+}
+.fate-branch-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   ACT 08: BACK TO THE HUMAN — SOCIAL CONSTELLATION
+   ========================================================================== */
+
+#scene-8 {
+  background: #070910;
+  color: #F4EFE6;
+}
+
+.s8-wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.s8-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.s8-card {
+  background: rgba(12, 15, 24, 0.8);
+  border: 1px solid rgba(240, 198, 116, 0.25);
+  border-left: 3px solid var(--c-gold);
+  padding: 16px 19px;
+  backdrop-filter: blur(8px);
+}
+.s8-card strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--c-gold);
+  margin-bottom: 5px;
+}
+.s8-card p {
+  font-size: 13.2px;
+  line-height: 1.62;
+  opacity: 0.86;
+}
+
+/* ==========================================================================
+   ACT 09: INDUSTRIAL FLYWHEEL — STORYWORLD FACTORY & MONOLITH SCALE
+   ========================================================================== */
+
+#scene-9 {
+  background: #EAE5DC;
+  color: #141416;
+}
+
+.s9-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  height: 100%;
+  max-height: 625px;
+}
+
+.s9-worlds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.world-book {
+  position: relative;
+  border: 2px solid #141416;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-snap), box-shadow 0.28s ease;
+  overflow: hidden;
+  color: #F6F2E9;
+}
+.world-book:hover, .world-book.is-selected {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+}
+.world-book.is-selected {
+  outline: 3px solid var(--c-red);
+  outline-offset: 2px;
+}
+.world-book.w1 { background: linear-gradient(155deg, #321319 0%, #0E090C 100%); }
+.world-book.w2 { background: linear-gradient(155deg, #0D2737 0%, #080C14 100%); }
+.world-book.w3 { background: linear-gradient(155deg, #302119 0%, #140D0B 100%); }
+.world-book.w4 { background: linear-gradient(155deg, #102130 0%, #080B10 100%); }
+
+.wb-vol {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--c-gold);
+}
+.wb-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 900;
+  margin: 7px 0 5px;
+}
+.wb-genre {
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.45;
+}
+.wb-motif {
+  margin: auto 0;
+  padding: 14px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wb-motif svg {
+  width: 54px;
+  height: 54px;
+  opacity: 0.38;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.world-book:hover .wb-motif svg,
+.world-book.is-selected .wb-motif svg {
+  opacity: 0.78;
+  transform: scale(1.06);
+}
+.wb-hook {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(244, 239, 230, 0.76);
+  border-left: 2px solid rgba(230, 181, 102, 0.48);
+  padding-left: 9px;
+}
+.wb-meta {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  display: flex;
+  justify-content: space-between;
+  color: #F4C438;
+}
+
+.s9-detail-bar {
+  background: #141416;
+  color: #F4EFE6;
+  padding: 15px 22px;
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.s9-stats {
+  display: flex;
+  justify-content: flex-end;
+  gap: 22px;
+}
+.s9-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--c-gold);
+}
+.s9-stat span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   ACT 10: FINALE MANIFESTO
+   ========================================================================== */
+
+#scene-10 {
+  background: radial-gradient(circle at 50% 42%, #1D1316 0%, #08080B 72%);
+  color: #F5F1E8;
+  text-align: center;
+}
+
+.s10-center {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.s10-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.finale-btn {
+  appearance: none;
+  border: 1.5px solid rgba(245, 241, 232, 0.35);
+  background: rgba(255,255,255,0.06);
+  color: #F5F1E8;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.finale-btn:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+  transform: translateY(-2px);
+}
+.finale-btn.primary {
+  background: var(--c-red);
+  border-color: var(--c-red);
+  color: #fff;
+}
+.finale-btn.primary:hover {
+  background: var(--c-red-bright);
+  color: #fff;
+}
+
+/* ==========================================================================
+   EXECUTIVE PITCH BRIEF MODAL & TOAST
+   ========================================================================== */
+
+#brief-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(6, 7, 11, 0.85);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+#brief-modal.is-open { display: flex; }
+
+.brief-sheet {
+  width: 100%;
+  max-width: 820px;
+  max-height: 86vh;
+  background: #F4EFE6;
+  color: #141311;
+  border: 2px solid #141311;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.brief-head {
+  padding: 16px 24px;
+  background: #141311;
+  color: #F4EFE6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brief-body {
+  padding: 22px 26px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.72;
+  user-select: text;
+}
+.brief-body h4 {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  margin: 15px 0 5px;
+  color: var(--c-red);
+}
+.brief-body h4:first-child { margin-top: 0; }
+.brief-body ul { padding-left: 20px; }
+.brief-body li { margin-bottom: 4px; }
+
+.brief-foot {
+  padding: 13px 24px;
+  border-top: 1px solid rgba(20,19,17,0.16);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  background: #141311;
+  color: #F4EFE6;
+  border: 1px solid var(--c-gold);
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s var(--ease-cinema);
+}
+#toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-height: 740px) {
+  .scene {
+    padding-top: 56px;
+    padding-bottom: 66px;
+  }
+  .satire-stage { height: 174px; }
+  .wave-wrap { height: 96px; }
+  .s2-viz { min-height: 135px; }
+  .l4-layer.is-active { overflow-y: auto; align-items: start; }
+}
+
+@media (max-width: 980px), (max-height: 600px) {
+  .scene { overflow-y: auto; justify-content: flex-start; }
+  .scene-inner { height: auto; min-height: 100%; justify-content: center; padding: 8px 0; }
+}
+
+@media (max-width: 980px) {
+  .s1-stage, .s2-arena, .s3-grid, .s4-cards, .s6-grid, .l3-layer.is-active, .l4-layer.is-active, .s8-wrap {
+    grid-template-columns: 1fr;
+  }
+  .tacky-phone { height: 290px; width: 196px; }
+  .s9-worlds { grid-template-columns: repeat(2, 1fr); }
+  .s5-pillars { grid-template-columns: 1fr; }
+  .act-indicator { min-width: auto; }
+  .act-label { display: none; }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --safe-x: 16px;
+    --chrome-h: 52px;
+  }
+  .hud-brand span:last-child { display: none; }
+  .hud-btn { padding: 4px 8px; font-size: 10.5px; }
+  .s1-metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s2-header, .s4-verdict, .s9-detail-bar { flex-direction: column; align-items: flex-start; grid-template-columns: 1fr; }
+  .s9-stats { justify-content: flex-start; }
+  .tier-switcher { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .s7-viewport { min-height: 430px; }
+  .s9-worlds { grid-template-columns: 1fr; }
+  .timeline-dots { max-width: 140px; gap: 4px; }
+  .nav-btn { padding: 0 10px; font-size: 11.5px; }
+  .l2-whisper-card { flex-direction: column; align-items: flex-start; }
+}
+
+</style>
+</head>
+<body class="theme-light">
+
+  <!-- TOP CINEMA HUD -->
+  <header id="top-hud">
+    <div class="hud-brand">
+      <span class="hud-rec-dot"></span>
+      <span>STORYWORLD MANIFESTO // 2026</span>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-audio" class="hud-btn" title="开启或关闭电影氛围音效">
+        <span id="audio-icon">🔇</span> <span>电影声景</span>
+      </button>
+      <button id="btn-autoplay" class="hud-btn" title="像看发布会宣传片一样自动推进全十幕">
+        <span>▶</span> <span id="autoplay-text">自动放映</span>
+      </button>
+      <button id="btn-brief" class="hud-btn" title="查看并一键复制一页纸商业路演摘要">
+        <span>📄</span> <span>路演摘要</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast">已复制到剪贴板</div>
+
+  <!-- MAIN 10-ACT CINEMA DECK -->
+  <main id="deck">
+
+    <!-- ====================================================================
+         ACT 01: BREAK THE 9:16 VERTICAL CAGE
+         ==================================================================== -->
+    <section id="scene-1" class="scene is-active" data-theme="light" data-act="01" data-title="最后一条竖屏短剧">
+      <canvas id="canvas-s1" class="scene-canvas"></canvas>
+      <div class="scene-inner">
+        <div class="s1-stage">
+          <!-- Deliberately Tacky Vertical Drama Phone -->
+          <div class="tacky-phone" aria-label="传统竖屏爽剧界面演示">
+            <div class="tacky-bg"></div>
+            <div class="tacky-top">
+              <span class="tacky-badge">热播爽剧 · 9:16</span>
+              <span>REC 00:08</span>
+            </div>
+            <div class="tacky-center">
+              <div class="tacky-ep">第 88 集 / 共 100 集 · 自动连播</div>
+              <div class="tacky-title">三年之期已到<br />龙王归来扇翻全场</div>
+              <div class="tacky-danmaku">
+                <span>“啊啊啊太解气了！！”</span>
+                <span>“3秒一耳光，5秒一反转”</span>
+                <span>“下集充值解锁 9.9元”</span>
+              </div>
+            </div>
+            <div class="tacky-rail">
+              <div class="tacky-rail-item"><div class="tacky-rail-icon">♥</div><span>99.4w</span></div>
+              <div class="tacky-rail-item"><div class="tacky-rail-icon">💬</div><span>1.2w</span></div>
+              <div class="tacky-rail-item"><div class="tacky-rail-icon">⚡</div><span>2.0x</span></div>
+            </div>
+            <div class="tacky-bottom">
+              <div class="tacky-hook-bar">
+                <span>前期：粗制滥造 · 量大管饱</span>
+                <span>多巴胺峰值</span>
+              </div>
+              <div class="tacky-progress"><div class="tacky-progress-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Meta-Editor Typography -->
+          <div class="s1-copy">
+            <div class="eyebrow reveal d1">ACT 01 · 破除旧范式</div>
+            <div class="s1-type-wrap reveal d2">
+              <div class="rec-box">
+                <div class="s1-headline">
+                  <span id="s1-typed">这条短剧，很爽。</span><span class="type-cursor"></span>
+                </div>
+              </div>
+            </div>
+            <p class="h-sub reveal d3" style="opacity:0.78; margin-bottom:22px;">
+              短剧是当下中国唯一仍在高速升温的内容蓝海。前期下沉、短平快、靠强情绪冲击让人欲罢不能——但当 AI 席卷而来，<strong>这阵“快餐风”之后，什么才能真正留下来？</strong>
+            </p>
+            <div class="s1-metrics reveal d4">
+              <div class="s1-metric">
+                <div class="m-val accent-red">98.6%</div>
+                <div class="m-lbl">30 秒瞬时多巴胺刺激强度</div>
+              </div>
+              <div class="s1-metric">
+                <div class="m-val">1.2%</div>
+                <div class="m-lbl">24 小时后仍被记住的角色与剧情</div>
+              </div>
+            </div>
+            <div class="reveal d5">
+              <button id="btn-shatter" class="shatter-cta">
+                <span>砸碎 9:16 竖屏牢笼</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reborn Widescreen Reveal after Shatter -->
+        <div class="s1-reborn">
+          <div class="cinema-frame-banner">
+            <div class="cinema-ratio-tag">2.39 : 1 // CINEMA STORYWORLD UNLOCKED</div>
+            <p class="eyebrow" style="color:var(--c-gold); justify-content:center;">NEXT-GEN AI INTERACTIVE STORY WORLD</p>
+            <h1 class="h-hero" style="margin: 8px 0 18px;">
+              别再拍“看完就忘”的短剧。<br />
+              <span class="accent-red">造一座能走进去的活世界。</span>
+            </h1>
+            <p class="h-sub" style="margin: 0 auto 28px; max-width: 780px; opacity:0.86;">
+              从「刷完即弃的情绪快餐」，进化为「高沉浸、受控自主、可改写命运的 AI 动态剧本杀世界」。
+            </p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button id="btn-enter-act2" class="shatter-cta">进入深度推演 · 幕 02 →</button>
+              <button id="btn-replay-shatter" class="finale-btn">↺ 重演破框瞬间</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 02: SWISS EDITORIAL — VANISHING CULTURAL MEMORY
+         ==================================================================== -->
+    <section id="scene-2" class="scene" data-theme="light" data-act="02" data-title="消失的谈资与明星复利">
+      <div class="scene-inner">
+        <div class="s2-layout">
+          <div class="s2-header reveal d1">
+            <div>
+              <div class="eyebrow">ACT 02 · 行业本质诊断</div>
+              <h2 class="h-display">情绪能让人上瘾，<span class="accent-red">却造不出经典与明星。</span></h2>
+            </div>
+            <p style="max-width:390px; font-size:13.5px; line-height:1.6; opacity:0.78;">
+              往日电影与剧集留存十年，成为脍炙人口的社会谈资，衍生出「明星」这一持续升值的社会符号；而短剧若止步于短视频式强刺激，价值永远是一次性的。
+            </p>
+          </div>
+
+          <div class="s2-arena reveal d2">
+            <!-- Left: Classic Film/TV Asset Compounding -->
+            <div class="s2-panel">
+              <div class="s2-panel-head">
+                <span class="s2-panel-title">经典影视 · 社会资产年轮</span>
+                <span id="s2-classic-val" class="s2-panel-stat">× 18.4 复利</span>
+              </div>
+              <div class="s2-viz">
+                <canvas id="canvas-s2-classic"></canvas>
+              </div>
+              <div class="s2-tags" id="s2-classic-tags">
+                <span class="s2-tag is-lit">01 强情绪共鸣</span>
+                <span class="s2-tag is-lit">02 公共社会谈资</span>
+                <span class="s2-tag is-lit">03 衍生明星符号</span>
+                <span class="s2-tag is-lit">04 价值持续抬高</span>
+              </div>
+            </div>
+
+            <!-- Right: Short Drama Dopamine Spike -->
+            <div class="s2-panel">
+              <div class="s2-panel-head">
+                <span class="s2-panel-title">传统快餐短剧 · 瞬时脉冲</span>
+                <span id="s2-short-val" class="s2-panel-stat">0.8% 留存</span>
+              </div>
+              <div class="s2-viz">
+                <canvas id="canvas-s2-short"></canvas>
+              </div>
+              <div class="s2-tags" id="s2-short-tags">
+                <span class="s2-tag is-lit">3秒强情绪钩子</span>
+                <span class="s2-tag is-dead">长期记忆沉淀</span>
+                <span class="s2-tag is-dead">公共谈资发酵</span>
+                <span class="s2-tag is-dead">角色资产复利</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Swiss Time Dial -->
+          <div class="s2-slider-bar reveal d3">
+            <span class="s2-slider-label">拖动时间标尺 · 观察留存分化</span>
+            <input id="s2-range" class="swiss-range" type="range" min="0" max="100" value="72" />
+            <span id="s2-time-readout" class="s2-time-readout">1 年后</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 03: GALLERY LIGHT — PHILOSOPHY OF HUMAN & REALITY
+         ==================================================================== -->
+    <section id="scene-3" class="scene" data-theme="dark" data-act="03" data-title="社会关系总和与虚假焦虑">
+      <canvas id="canvas-s3" class="scene-canvas"></canvas>
+      <div class="scene-inner">
+        <div class="s3-grid">
+          <div class="s3-quote-block">
+            <div class="eyebrow reveal d1" style="color:var(--c-gold);">ACT 03 · 深层哲学叩问</div>
+            <h2 class="s3-marx reveal d2">
+              人是一切<br /><span class="accent-gold">社会关系的总和。</span>
+            </h2>
+            <div class="s3-insight-list">
+              <div class="s3-insight-item reveal d3">
+                AI 演化速度极快，未来“人的属性”愈发难以界定。置身于虚假内容包围的环境里——<strong>如果拟真到无法分辨还好</strong>；
+              </div>
+              <div class="s3-insight-item is-warning reveal d4">
+                但只要画面与演技总留有明显破绽，不断提醒观众<strong>“这一切都是假的”</strong>，时间一久，人必然彻底失去兴趣。
+              </div>
+              <div class="s3-insight-item reveal d5">
+                因为人的自我价值由社会关系锚定：<strong>如果没有同属性社群的真实共鸣，人无法证明自我价值，最终只会走向虚无与崩溃。</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="s3-lens-control reveal d4">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--c-gold); letter-spacing:0.14em;">
+              INTERACTIVE GALLERY LENS · 移动鼠标折射虚实边界
+            </div>
+            <p id="s3-lens-desc" style="font-size:12.8px; line-height:1.58; opacity:0.84; margin-top:8px;">
+              左侧是孤立、充满破绽提示的虚假单机幻象；右侧是由共同记忆与同好共鸣编织的真实社会连接。
+            </p>
+            <div class="s3-lens-tabs">
+              <button class="lens-tab" data-s3="fake">虚假破绽孤岛</button>
+              <button class="lens-tab is-active" data-s3="split">虚实裂痕</button>
+              <button class="lens-tab gold" data-s3="social">社群真实连接</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 04: SAUL BASS POSTER — TWO REJECTED DEAD ENDS
+         ==================================================================== -->
+    <section id="scene-4" class="scene" data-theme="yellow" data-act="04" data-title="两条被亲手否决的死胡同">
+      <div class="scene-inner">
+        <div class="s4-layout">
+          <div class="reveal d1">
+            <div class="eyebrow" style="color:#111;">ACT 04 · 自我否决与迭代洞察</div>
+            <h2 class="h-display">在找到终极解之前，<span style="background:#111; color:#F4C438; padding:2px 12px;">先否决两条伪命题。</span></h2>
+          </div>
+
+          <div class="s4-cards">
+            <!-- Dead End 01 -->
+            <div class="s4-card reveal d2">
+              <div class="stamp-rejected">已否决 · 追不上 AI 速度</div>
+              <div>
+                <div class="s4-card-num">REJECTED PATH 01</div>
+                <h3>AI 短剧精品化<br />+ 角色绑定现实真人</h3>
+                <p style="font-size:13.5px; line-height:1.65; opacity:0.82;">
+                  最初曾构想：把精品 AI 短剧里的虚拟角色绑定到现实世界的具体真人，借此向观众证明“这是真的、可社交的”。
+                </p>
+                <div class="s4-race">
+                  <div>
+                    <div class="race-row-lbl"><span>现实真人运营与绑定速度</span><span>线性 · 极慢</span></div>
+                    <div class="race-track"><div class="race-fill-human"></div></div>
+                  </div>
+                  <div>
+                    <div class="race-row-lbl"><span style="color:#EE4236;">AI 内容范式与算力进化速度</span><span style="color:#EE4236;">指数爆发 →</span></div>
+                    <div class="race-track"><div class="race-fill-ai"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:12.8px; color:#F4C438; border-top:1px solid rgba(255,255,255,0.14); padding-top:10px;">
+                结论：AI 速度太快，靠捆绑现实个体解决真实性，格局太小、迭代太慢，果断否决。
+              </div>
+            </div>
+
+            <!-- Dead End 02: Interactive Satire Theater -->
+            <div class="s4-card reveal d3">
+              <div>
+                <div class="s4-card-num">REJECTED PATH 02 · 请亲手点击下方体验“有多出戏”</div>
+                <h3>现有“弹窗式交互短剧”</h3>
+                <div class="satire-stage" id="satire-stage">
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:#F4C438;">
+                    <span>▶ 正在高潮播放 · 第 14 集 01:42</span>
+                    <span>情绪张力 96%</span>
+                  </div>
+                  <div class="satire-dramatic-line">
+                    暴雨倾盆，黑衣人枪口抵住你的额头冷笑：<br />“三秒内交出密电，否则谁也走不出百乐门——”
+                  </div>
+                  <div style="font-size:11px; opacity:0.6;">（正常播放突然被强行打断……）</div>
+
+                  <!-- Deliberately Clunky Modal Popup -->
+                  <div class="satire-popup" id="satire-popup">
+                    <div class="satire-popup-bar">
+                      <span>⚠ 剧情节点选择（已暂停播放）</span>
+                      <span>倒计时 05s</span>
+                    </div>
+                    <div style="font-size:13px; font-weight:700; text-align:center;">
+                      请选择你接下来的动作：
+                    </div>
+                    <div class="satire-choices">
+                      <button class="satire-btn" id="satire-btn-a">A. 交出假密电</button>
+                      <button class="satire-btn" id="satire-btn-b">B. 冲上去夺枪</button>
+                    </div>
+                  </div>
+
+                  <!-- Clunky Outcome Screen -->
+                  <div class="satire-result" id="satire-result">
+                    <div id="satire-res-title" style="font-size:20px; font-weight:900; margin-bottom:6px;"></div>
+                    <div id="satire-res-desc" style="font-size:13px; line-height:1.5; max-width:340px; margin-bottom:12px;"></div>
+                    <button id="satire-reset" class="satire-btn" style="padding:6px 14px; font-size:11.5px;">↺ 再试一次这种出戏体验</button>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:12.8px; color:#FF9B8A; border-top:1px solid rgba(255,255,255,0.14); padding-top:10px;">
+                选错直接死亡/失败，选对只是继续放固定录像——毫无真实自由度。
+              </div>
+            </div>
+          </div>
+
+          <div class="s4-verdict reveal d4">
+            <span>致命痛点判断：弹窗式交互短剧是一个「两全不其美」的畸形物种</span>
+            <span style="color:#fff; font-weight:500; font-size:13.5px;">既毁掉了短剧短平快的强情绪流，又彻底失败于沉浸感与互动感。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 05: THE NEW SPECIES — EXPLORABLE STORY WORLD (2.5D STAGE)
+         ==================================================================== -->
+    <section id="scene-5" class="scene" data-theme="dark" data-act="05" data-title="新物种：可探索短剧世界">
+      <canvas id="canvas-s5" class="scene-canvas"></canvas>
+      <div class="scene-inner">
+        <div class="s5-overlay">
+          <div class="s5-top">
+            <div class="eyebrow reveal d1" style="color:var(--c-gold);">ACT 05 · 新物种诞生（移动鼠标探索 2.5D 片场）</div>
+            <h2 class="h-hero reveal d2" style="margin-bottom:14px;">
+              不是游戏，不是短剧。<br />
+              是一座<span class="accent-gold">活着的探索世界。</span>
+            </h2>
+            <p class="h-sub reveal d3" style="opacity:0.88;">
+              它并非重度操作型游戏，却天然拥有游戏的探索自由；本质上，它是一种<strong>沉浸度拉满的 AI 动态剧本杀</strong>——观众推门而入，角色自主呼吸，世界随时回应。
+            </p>
+          </div>
+
+          <div class="s5-bottom reveal d4">
+            <div class="s5-pillars">
+              <div class="s5-pillar">
+                <strong>轻于游戏</strong>
+                <p>不设繁琐数值与操作门槛，原汁原味承接短剧的强剧情钩子与情绪爆发力。</p>
+              </div>
+              <div class="s5-pillar">
+                <strong>深于短剧</strong>
+                <p>从单向“隔屏看戏”升级为空间可漫步、细节可偷听、因果可介入的活体剧场。</p>
+              </div>
+              <div class="s5-pillar">
+                <strong>动态剧本杀</strong>
+                <p>角色不再背死台词，而是带着各自秘密与立场，与你同台即兴飙戏。</p>
+              </div>
+            </div>
+
+            <button id="btn-xray" class="xray-toggle">◈ 透视世界资产蓝图 (X-RAY)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 06: CORAL & ROYAL BLUE — DUAL TECH DEMOCRATIZATION
+         ==================================================================== -->
+    <section id="scene-6" class="scene" data-theme="coral" data-act="06" data-title="双引擎技术平权">
+      <div class="scene-inner">
+        <div class="s6-layout">
+          <div class="reveal d1" style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+            <div>
+              <div class="eyebrow" style="color:#241954;">ACT 06 · 为什么是现在？</div>
+              <h2 class="h-display">技术平权拐点：<span class="accent-blue">世界资产</span> × <span class="accent-red">受控灵魂</span></h2>
+            </div>
+            <p style="max-width:420px; font-size:13.5px; line-height:1.58; opacity:0.86;">
+              过去造一座可探索片场需要数千万 3A 预算；今天，两项平权技术同时成熟，让“轻资产高沉浸世界”一夜成立。
+            </p>
+          </div>
+
+          <div class="s6-grid">
+            <!-- Left: Banana 3 Asset Democratization -->
+            <div class="s6-card reveal d2">
+              <div>
+                <div class="s6-tag">ENGINE 01 · ASSET DEMOCRATIZATION</div>
+                <h3>Banana 3 级图生世界资产</h3>
+                <p style="font-size:13.2px; line-height:1.6; opacity:0.86;">
+                  通过单张概念图即可快速生成风格统一的空间与模型资产。核心洞察：<strong>短剧世界根本不需要 3A 级过度精细</strong>——抓准光影氛围、空间纵深与情绪张力，制作成本直接断崖式下跌。
+                </p>
+              </div>
+
+              <div class="pipeline-box">
+                <div class="pipe-node">
+                  <div class="pipe-node-icon">[ 01 ]</div>
+                  <div class="pipe-node-title">单张氛围概念图</div>
+                  <div class="pipe-node-sub">定调美术光影与年代质感</div>
+                </div>
+                <div class="pipe-arrow">→</div>
+                <div class="pipe-node">
+                  <div class="pipe-node-icon">[ 02 ]</div>
+                  <div class="pipe-node-title">轻量化资产生成</div>
+                  <div class="pipe-node-sub">不卷毛孔精度<br />只卷叙事空间感</div>
+                </div>
+                <div class="pipe-arrow">→</div>
+                <div class="pipe-node">
+                  <div class="pipe-node-icon">[ 03 ]</div>
+                  <div class="pipe-node-title">可探索片场</div>
+                  <div class="pipe-node-sub">分钟级装配上线<br />多端实时渲染</div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:#1D3AB8;">
+                <span>资产门槛：↓ 90%</span>
+                <span>风格统一率：↑ 极高</span>
+                <span>核心目标：氛围优先于精度</span>
+              </div>
+            </div>
+
+            <!-- Right: Controlled Autonomy Tuner -->
+            <div class="s6-card reveal d3">
+              <div>
+                <div class="s6-tag">ENGINE 02 · CONTROLLED AUTONOMY（拖动下方滑块实测）</div>
+                <h3>高智商大模型 + API + 护栏约束</h3>
+                <p style="font-size:13px; line-height:1.55; opacity:0.86;">
+                  通过针对性训练与提示词世界观护栏，让每个角色与世界<strong>具备活人般的自主性，却永远不会脱轨失控</strong>。
+                </p>
+              </div>
+
+              <div class="wave-wrap">
+                <canvas id="canvas-s6-wave"></canvas>
+              </div>
+
+              <div class="autonomy-dialogue" id="s6-dialogue">
+                <span class="npc-label" id="s6-npc-status">✦ 黄金甜点区（68% 受控自主）· 活人感 + 强戏剧护栏</span>
+                <span id="s6-npc-line">“你鞋跟沾着码头的红泥——巡捕房刚封了江，你不是来听歌的。坐下吧，三分钟后二楼的人会下来搜身。”</span>
+              </div>
+
+              <div class="autonomy-slider-box">
+                <input id="s6-slider" class="swiss-range" style="background:#241954;" type="range" min="0" max="100" value="68" />
+                <div class="autonomy-labels">
+                  <span>0% 死板脚本</span>
+                  <span style="color:#1D3AB8;">65% 受控自主甜点区</span>
+                  <span style="color:#D93326;">100% 失控出戏</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 07: LIVE PROTOTYPE — 4-TIER IMMERSION SPECTRUM (L1 -> L4)
+         ==================================================================== -->
+    <section id="scene-7" class="scene" data-theme="dark" data-act="07" data-title="四层沉浸光谱实机体验">
+      <div class="scene-inner">
+        <div class="s7-shell">
+          <div class="s7-header reveal d1">
+            <div>
+              <div class="eyebrow" style="color:var(--c-gold); margin-bottom:4px;">ACT 07 · 杀手级产品形态（真实可玩原型舱）</div>
+              <h2 style="font-family:var(--font-serif); font-size:clamp(22px, 2.5vw, 32px); font-weight:900;">
+                同一座片场 · <span class="accent-gold">四层渐进式沉浸</span>
+              </h2>
+            </div>
+
+            <div class="tier-switcher" role="tablist">
+              <button class="tier-btn is-active" data-tier="1">
+                <span class="t-code">TIER L1</span>
+                <span class="t-name">纯观看</span>
+              </button>
+              <button class="tier-btn" data-tier="2">
+                <span class="t-code">TIER L2</span>
+                <span class="t-name">半沉浸式</span>
+              </button>
+              <button class="tier-btn" data-tier="3">
+                <span class="t-code">TIER L3</span>
+                <span class="t-name">完全沉浸</span>
+              </button>
+              <button class="tier-btn" data-tier="4">
+                <span class="t-code">TIER L4</span>
+                <span class="t-name">完美融入·改命</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="s7-viewport" class="s7-viewport mode-l1 reveal d2">
+            <canvas id="canvas-s7" class="s7-stage-canvas"></canvas>
+            <div class="letterbox-top"></div>
+            <div class="letterbox-bottom"></div>
+
+            <!-- L1: PURE WATCH -->
+            <div id="layer-l1" class="s7-layer l1-layer is-active">
+              <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.18em; color:rgba(244,239,230,0.72);">
+                LIVE SAMPLE: 《雾锁百乐门 · 1937 暴雨夜》 // L1 零门槛强情绪观看模式
+              </div>
+              <div class="l1-subtitle-box">
+                <div class="l1-speaker" id="l1-speaker">【镜头推近 · 沈疏影】</div>
+                <div class="l1-line" id="l1-line">“今晚的最后一支爵士停下之前，这大厅里活着的七个人，有一个已经死了。”</div>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <span style="font-size:12px; opacity:0.75;">不弹窗、不打断、保留短剧短平快的强情绪心流</span>
+                <button class="quick-chip" id="btn-l1-next">切换下一句高潮对白 →</button>
+                <button class="quick-chip" style="border-color:var(--c-red-bright);" data-jump-tier="2">升维进入 L2 半沉浸 →</button>
+              </div>
+            </div>
+
+            <!-- L2: SEMI-IMMERSION -->
+            <div id="layer-l2" class="s7-layer l2-layer">
+              <div style="position:absolute; top:16px; left:22px; font-family:var(--font-mono); font-size:11px; color:var(--c-gold); background:rgba(8,10,16,0.78); padding:6px 12px; border:1px solid rgba(230,181,102,0.3);">
+                L2 半沉浸视角 · 移动鼠标自由摇移机位 · 点击片场热区窃听或轻度干预
+              </div>
+
+              <button class="l2-hotspot" style="left:28%; top:46%;" data-spot="bar">
+                <span>①</span> <span>窃听：吧台酒保的颤抖手腕</span>
+              </button>
+              <button class="l2-hotspot" style="left:58%; top:31%;" data-spot="balcony">
+                <span>②</span> <span>切镜：二楼百叶窗后的枪影</span>
+              </button>
+              <button class="l2-hotspot is-action" style="left:72%; top:56%;" data-spot="wine">
+                <span>⚡</span> <span>轻干预：故意碰翻三号桌红酒杯</span>
+              </button>
+
+              <div class="l2-whisper-card">
+                <div>
+                  <div id="l2-card-tag" style="font-family:var(--font-mono); font-size:10.5px; color:var(--c-gold); margin-bottom:4px;">
+                    待探索片场线索 · 已发现 0 / 3
+                  </div>
+                  <div id="l2-card-text" style="font-size:13.5px; line-height:1.55;">
+                    点击上方任意片场热区，在不打断主线剧情流的情况下，偷听隐藏暗线或触发蝴蝶效应轻干预。
+                  </div>
+                </div>
+                <button class="shatter-cta" style="padding:9px 16px; font-size:12.5px; white-space:nowrap;" data-jump-tier="3">
+                  推门入局 · L3 →
+                </button>
+              </div>
+            </div>
+
+            <!-- L3: FULL IMMERSION AI ROLEPLAY -->
+            <div id="layer-l3" class="s7-layer l3-layer">
+              <div class="l3-chat-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:8px;">
+                  <div>
+                    <strong style="font-family:var(--font-serif); font-size:16px; color:var(--c-gold);">沈疏影 · 百乐门头牌歌女（受控自主 AI 角色）</strong>
+                    <span style="font-size:11px; opacity:0.65; margin-left:8px;">直接打字或点下方话术与她飙戏</span>
+                  </div>
+                  <span style="font-family:var(--font-mono); font-size:10px; color:#6CE5FF;">GUARDRAIL: ACTIVE</span>
+                </div>
+
+                <div class="l3-log" id="l3-log">
+                  <div class="chat-msg npc">
+                    <span class="msg-who">沈疏影 · 化妆间半掩的门后</span>
+                    “外面雨这么大，陌生先生闯进女演员的化妆间，是替巡捕房来抓我，还是冲着那半张烧焦的密电来的？”
+                  </div>
+                </div>
+
+                <div class="l3-quick-prompts">
+                  <button class="quick-chip" data-say="我刚打翻了三号桌的毒酒，二楼有人拿枪指着你。">亮底牌：揭穿毒酒与二楼枪手</button>
+                  <button class="quick-chip" data-say="密电我已经拿到了，跟我从后门渡口走。">施压：直接要求带她撤离</button>
+                  <button class="quick-chip" data-say="你为什么明知道有埋伏，还要上台唱最后一首歌？">共情：追问她留下的真实动机</button>
+                </div>
+
+                <form id="l3-form" class="l3-input-row">
+                  <input id="l3-input" class="l3-input" type="text" maxlength="160" placeholder="输入你想对沈疏影说的任意台词（问暗号、谈条件、甚至试探出戏）…" autocomplete="off" />
+                  <button type="submit" class="nav-btn primary" style="height:auto; padding:0 16px;">发送台词</button>
+                </form>
+              </div>
+
+              <div class="l3-monitor">
+                <div>
+                  <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--c-gold); letter-spacing:0.12em; margin-bottom:12px;">
+                    AI CHARACTER MIND MONITOR
+                  </div>
+                  <div class="meter-row">
+                    <div class="meter-head"><span>信任度 TRUST</span><span id="m-trust-val">42%</span></div>
+                    <div class="meter-bar"><div id="m-trust-fill" class="meter-fill" style="width:42%; background:#E6B566;"></div></div>
+                  </div>
+                  <div class="meter-row">
+                    <div class="meter-head"><span>警觉度 ALERT</span><span id="m-alert-val">58%</span></div>
+                    <div class="meter-bar"><div id="m-alert-fill" class="meter-fill" style="width:58%; background:#EE4236;"></div></div>
+                  </div>
+                  <div class="meter-row">
+                    <div class="meter-head"><span>剧情护栏约束度</span><span id="m-guard-val">96%</span></div>
+                    <div class="meter-bar"><div id="m-guard-fill" class="meter-fill" style="width:96%; background:#3B82F6;"></div></div>
+                  </div>
+                </div>
+
+                <div class="subtext-box">
+                  <div style="font-family:var(--font-mono); font-size:10px; color:#FF8E87; margin-bottom:4px;">
+                    [ 角色隐藏潜台词 · INTERNAL SUBTEXT ]
+                  </div>
+                  <div id="l3-subtext">
+                    她在用微笑掩饰右手袖口里的微型胶卷。如果对方能说出“毒酒”或证明诚意，她愿意赌上性命把真正的情报托付出去。
+                  </div>
+                </div>
+
+                <button class="shatter-cta" style="width:100%; justify-content:center; padding:10px 14px; font-size:13px;" data-jump-tier="4">
+                  进入 L4 · 改写她的命运 →
+                </button>
+              </div>
+            </div>
+
+            <!-- L4: TOTAL INTEGRATION & FATE REWRITTEN -->
+            <div id="layer-l4" class="s7-layer l4-layer">
+              <div class="fate-tracks">
+                <div style="font-family:var(--font-mono); font-size:11px; color:var(--c-gold); letter-spacing:0.14em;">
+                  L4 完美融入 · 蝴蝶效应改写因果时间线
+                </div>
+                <div class="fate-track is-original">
+                  <div style="font-family:var(--font-mono); font-size:10.5px; color:#9CA3AF; margin-bottom:4px;">ORIGINAL TIMELINE // 原定悲剧剧本</div>
+                  <strong style="font-size:15px;">01:15 · 沈疏影孤身掩护，死于百乐门乱枪</strong>
+                  <p style="font-size:12.5px; opacity:0.78; margin-top:4px;">密电随江水沉没，所有人在天亮前遗忘这场雨夜。</p>
+                </div>
+
+                <div class="fate-track is-rewritten">
+                  <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--c-gold); margin-bottom:4px;" id="l4-branch-tag">
+                    YOUR TIMELINE // 平行隐藏结局 · 仅 14.3% 玩家解锁
+                  </div>
+                  <strong style="font-family:var(--font-serif); font-size:18px; color:#fff;" id="l4-branch-title">
+                    01:08 · 截断信号，带她从暴雨十六铺渡口脱身
+                  </strong>
+                  <p style="font-size:12.8px; opacity:0.9; margin-top:6px; line-height:1.55;" id="l4-branch-desc">
+                    因为你提前识破毒酒并赢得沈疏影信任，她放弃了赴死计划。你们用假电报调虎离山，在午夜汽笛声中改写了整个上海滩的命运走向。
+                  </p>
+                  <div class="fate-branch-btns">
+                    <button class="quick-chip is-selected" data-fate="escape">结局 A：暴雨渡口双人脱身</button>
+                    <button class="quick-chip" data-fate="double">结局 B：反杀幕后黑手接管电台</button>
+                    <button class="quick-chip" data-fate="sacrifice">结局 C：替她登台成为新传奇</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fate-ticket">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--c-gold); margin-bottom:12px;">
+                  <span>WORLD #01 · 雾锁百乐门</span>
+                  <span id="ticket-id">NO. 2026-0419</span>
+                </div>
+                <div style="font-family:var(--font-serif); font-size:22px; font-weight:900; margin-bottom:8px;" id="ticket-headline">
+                  “她活下来了，因为你推开了那扇门。”
+                </div>
+                <p style="font-size:12.5px; line-height:1.62; opacity:0.84; margin-bottom:14px;" id="ticket-body">
+                  你的每一个真实抉择，都会被永久镌刻在这座平行世界里——并成为你进入同好社群、与他人辩论“你救下沈疏影了吗？”的社交入场券。
+                </p>
+                <div style="border-top:1px dashed rgba(230,181,102,0.4); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-family:var(--font-mono); font-size:11px; opacity:0.75;">社群共振人数：<strong id="ticket-peers" style="color:var(--c-gold);">14,280</strong> 位同线旅人</span>
+                  <button id="btn-copy-ticket" class="nav-btn primary" style="height:30px; font-size:11.5px;">复制命运凭证</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 08: BACK TO THE HUMAN — SOCIAL CONSTELLATION
+         ==================================================================== -->
+    <section id="scene-8" class="scene" data-theme="dark" data-act="08" data-title="回到“人”：社群与数字明星复利">
+      <canvas id="canvas-s8" class="scene-canvas"></canvas>
+      <div class="scene-inner">
+        <div class="s8-wrap">
+          <div>
+            <div class="eyebrow reveal d1" style="color:var(--c-gold);">ACT 08 · 哲学终极闭环</div>
+            <h2 class="h-hero reveal d2" style="margin-bottom:18px;">
+              AI 造世界，<br />人写命运，<br /><span class="accent-gold">社群造明星。</span>
+            </h2>
+            <p class="h-sub reveal d3" style="opacity:0.86;">
+              回扣第三幕的哲学叩问：为什么这种形态能彻底击败“虚假 AI 带来的孤立与虚无”？<br /><br />
+              因为当无数真实的观众在同一个活世界里爱过、怀疑过、亲手拯救过同一个角色，<strong>角色本身就变成了连接同属性人群的真实社会纽带。</strong>
+            </p>
+          </div>
+
+          <div class="s8-cards reveal d4">
+            <div class="s8-card">
+              <strong>01 · 从“看同一段录像”到“拥有共同经历”</strong>
+              <p>玩家在社群里交换攻略、晒出 L4 平行命运票根、争论谁才是真凶——短剧终于拥有了当年追大剧般脍炙人口的社会谈资。</p>
+            </div>
+            <div class="s8-card">
+              <strong>02 · 同属性社群锚定人的自我价值</strong>
+              <p>你在世界里做出的道德选择与机智博弈，会在同好社群中被看见、被讨论、被认同——人的社会属性在 AI 时代非但没有坍塌，反而被重新点亮。</p>
+            </div>
+            <div class="s8-card">
+              <strong>03 · 角色沉淀为高复利“数字明星资产”</strong>
+              <p>被千万人改写过命运的 AI 角色，不再是演完就扔的消耗品，而是拥有独立记忆、粉丝社群与衍生商业价值的长期超级 IP。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 09: STORYWORLD FACTORY & MONOLITH SCALE
+         ==================================================================== -->
+    <section id="scene-9" class="scene" data-theme="stone" data-act="09" data-title="剧本杀式爆款世界工厂">
+      <canvas id="canvas-s9" class="scene-canvas"></canvas>
+      <div class="scene-inner">
+        <div class="s9-layout">
+          <div class="reveal d1" style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+            <div>
+              <div class="eyebrow" style="color:#141416;">ACT 09 · 工业化量产飞轮</div>
+              <h2 class="h-display">跑通一座底座，<span class="accent-red">量产百座短剧世界。</span></h2>
+            </div>
+            <p style="max-width:410px; font-size:13.5px; line-height:1.58; opacity:0.82;">
+              充分释放 AI 的工业化爆发力：一旦第一个世界跑通验证，即可像剧本杀的本子一样源源不断上新——<strong>又快、又多、且每一本都更好。</strong>
+            </p>
+          </div>
+
+          <div class="s9-worlds reveal d2" id="s9-worlds">
+            <article class="world-book w1 is-selected" data-world="0">
+              <div>
+                <div class="wb-vol">WORLD VOL.01 // 样板旗舰</div>
+                <div class="wb-title">雾锁百乐门</div>
+                <div class="wb-genre">1937 民国谍战 · 暴雨夜密电失踪案</div>
+              </div>
+              <div class="wb-motif">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#E6B566" stroke-width="1.6"><path d="M12 56V28a20 20 0 0 1 40 0v28"/><path d="M20 56V30a12 12 0 0 1 24 0v26"/><line x1="6" y1="56" x2="58" y2="56"/><circle cx="32" cy="24" r="3" fill="#E6B566"/></svg>
+                <div class="wb-hook">“最后一支爵士停下前，七位来宾中有一人已经死了。”</div>
+              </div>
+              <div class="wb-meta"><span>7 位自主 NPC</span><span>12 命运线</span></div>
+            </article>
+
+            <article class="world-book w2" data-world="1">
+              <div>
+                <div class="wb-vol">WORLD VOL.02 // 都市悬疑</div>
+                <div class="wb-title">霓虹继承者</div>
+                <div class="wb-genre">赛博东方豪门 · 百亿遗嘱宣读之夜</div>
+              </div>
+              <div class="wb-motif">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#6CE5FF" stroke-width="1.6"><rect x="20" y="10" width="24" height="46"/><rect x="10" y="24" width="10" height="32"/><rect x="44" y="20" width="10" height="36"/><line x1="25" y1="18" x2="39" y2="18"/><line x1="25" y1="26" x2="39" y2="26"/><line x1="25" y1="34" x2="39" y2="34"/></svg>
+                <div class="wb-hook">“雨夜云端塔楼封锁，九张笑脸背后藏着九份假遗嘱。”</div>
+              </div>
+              <div class="wb-meta"><span>9 位自主 NPC</span><span>18 命运线</span></div>
+            </article>
+
+            <article class="world-book w3" data-world="2">
+              <div>
+                <div class="wb-vol">WORLD VOL.03 // 古风权谋</div>
+                <div class="wb-title">长安十二夜</div>
+                <div class="wb-genre">盛唐雪夜奇案 · 朱雀大街失窃鱼符</div>
+              </div>
+              <div class="wb-motif">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#EE6B5B" stroke-width="1.6"><path d="M8 26c10-2 18-7 24-15 6 8 14 13 24 15"/><rect x="18" y="26" width="28" height="22"/><line x1="12" y1="54" x2="52" y2="54"/><circle cx="32" cy="37" r="4"/></svg>
+                <div class="wb-hook">“大雪封城十二夜，每一盏宫灯熄灭都有一位重臣倒下。”</div>
+              </div>
+              <div class="wb-meta"><span>11 位自主 NPC</span><span>16 命运线</span></div>
+            </article>
+
+            <article class="world-book w4" data-world="3">
+              <div>
+                <div class="wb-vol">WORLD VOL.04 // 暴风雪山庄</div>
+                <div class="wb-title">零号游轮</div>
+                <div class="wb-genre">公海密室博弈 · 失联 48 小时真相</div>
+              </div>
+              <div class="wb-motif">
+                <svg viewBox="0 0 64 64" fill="none" stroke="#93C5FD" stroke-width="1.6"><circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="11" stroke-dasharray="3 3"/><line x1="32" y1="32" x2="47" y2="19"/><circle cx="32" cy="32" r="2.5" fill="#F4C438"/></svg>
+                <div class="wb-hook">“驶离雷达边界 48 小时，船长日志多出了一个不存在的舱号。”</div>
+              </div>
+              <div class="wb-meta"><span>8 位自主 NPC</span><span>21 命运线</span></div>
+            </article>
+          </div>
+
+          <div class="s9-detail-bar reveal d3">
+            <div>
+              <div id="s9-d-tag" style="font-family:var(--font-mono); font-size:10.5px; color:var(--c-gold); margin-bottom:4px;">
+                WORLD ENGINE REUSE // 底层架构复用率 92%
+              </div>
+              <div id="s9-d-desc" style="font-size:13.5px; line-height:1.58; opacity:0.9;">
+                《雾锁百乐门》：以 1937 雨夜爵士舞厅为密闭情绪熔炉，7 名各怀鬼胎的 AI 角色实时互动。观众可从 L1 爽看起步，随时升维入局改写歌女与情报网命运。
+              </div>
+            </div>
+            <div class="s9-stats">
+              <div class="s9-stat"><strong id="s9-d-days">首作底座</strong><span>新世界生产周期</span></div>
+              <div class="s9-stat"><strong id="s9-d-reuse">100% 沉淀</strong><span>底座引擎复用率</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ACT 10: FINALE MANIFESTO
+         ==================================================================== -->
+    <section id="scene-10" class="scene" data-theme="dark" data-act="10" data-title="终局宣言 · 欢迎入戏">
+      <div class="scene-inner">
+        <div class="s10-center">
+          <div class="eyebrow reveal d1" style="color:var(--c-gold);">ACT 10 · THE NEW ERA OF SHORT DRAMA</div>
+          <h1 class="h-hero reveal d2">
+            别再把观众关在<span style="opacity:0.45;">屏幕外面</span>。<br />
+            把短剧做成<span class="accent-red">世界</span>，把观众请进<span class="accent-gold">命运</span>。
+          </h1>
+          <p class="h-sub reveal d3" style="opacity:0.84; max-width:680px;">
+            纯观看保住下限与流量，半沉浸打开好奇与探索，完全沉浸释放大模型活人感，完美融入与改写命运引爆社群谈资——跑通一个世界，开启整个 AI 互动叙事宇宙。
+          </p>
+          <div class="s10-actions reveal d4">
+            <button id="btn-finale-brief" class="finale-btn primary">📄 查看 / 复制一页纸商业路演摘要</button>
+            <button id="btn-finale-replay" class="finale-btn">▶ 从幕 01 开启自动电影放映</button>
+            <button id="btn-finale-stage" class="finale-btn">🎭 回到幕 07 再玩一次片场原型</button>
+          </div>
+          <div class="reveal d5" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.18em; opacity:0.48; margin-top:12px;">
+            KEYS: [← / → / SPACE] 切幕 · [1–0] 跳转 · [MOUSE] 视差探索 · PURE REALTIME WEB CINEMA
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM CINEMA TIMELINE CHROME -->
+  <footer id="bottom-chrome">
+    <div id="autoplay-progress"></div>
+    <div class="act-indicator">
+      <span id="hud-act-num" class="act-num">01 / 10</span>
+      <span id="hud-act-label" class="act-label">最后一条竖屏短剧</span>
+    </div>
+
+    <nav class="timeline-dots" id="timeline-dots" aria-label="章节导航"></nav>
+
+    <div class="nav-controls">
+      <button id="btn-prev" class="nav-btn" disabled>← 上一幕</button>
+      <button id="btn-next" class="nav-btn primary">下一幕 →</button>
+    </div>
+  </footer>
+
+  <!-- EXECUTIVE PITCH BRIEF MODAL -->
+  <div id="brief-modal" role="dialog" aria-modal="true" aria-label="商业路演一页纸摘要">
+    <div class="brief-sheet">
+      <div class="brief-head">
+        <div>
+          <div style="font-family:var(--font-mono); font-size:10px; color:var(--c-gold); letter-spacing:0.16em;">EXECUTIVE PITCH BRIEF // ONE-PAGER</div>
+          <strong style="font-family:var(--font-serif); font-size:18px;">AI 可探索短剧世界（AI Interactive Story World）核心提案</strong>
+        </div>
+        <button id="btn-close-brief" class="nav-btn" style="color:#fff; border-color:rgba(255,255,255,0.3);">✕ 关闭</button>
+      </div>
+      <div class="brief-body" id="brief-content">
+        <h4>一、行业痛点：为什么现有短剧注定“量大却留不住”？</h4>
+        <p>短剧是当前中国唯一持续高热的内容蓝海，但早期粗制滥造、短平快，本质上仍是短视频式的强情绪消费——瞬时多巴胺极高，却无法像往日经典电影与电视剧那样沉淀为长期社会谈资，也无法衍生出“明星”这样的高复利社会符号。</p>
+
+        <h4>二、深层洞察：AI 时代的“人”与真实性危机</h4>
+        <p>“人是一切社会关系的总和。”在虚假内容泛滥的未来，如果 AI 内容总留有破绽不断提醒观众“这是假的”，观众终将厌倦；没有同属性社群的共鸣与互动，人无法证明自我价值，只会陷入虚无。</p>
+
+        <h4>三、被否决的两条弯路</h4>
+        <ul>
+          <li><strong>否决路径 A（AI 精品短剧 + 绑定现实真人）</strong>：AI 技术演进速度远超真人运营，模式过重且追不上范式迭代。</li>
+          <li><strong>否决路径 B（传统弹窗式交互短剧）</strong>：正常播放到关键节点强行弹窗选择，选错死亡、选对继续播放——这是典型的“两全不其美”，既打断了短剧原本短平快的强情绪流，又彻底失败于空间沉浸与互动自由。</li>
+        </ul>
+
+        <h4>四、终局新物种：把 AI 短剧做成“可探索的动态剧本杀世界”</h4>
+        <p>它不是高操作门槛的传统重度游戏，而是沉浸度拉满的 AI 活世界：</p>
+        <ul>
+          <li><strong>资产平权（Banana 3 级图生资产）</strong>：单图快速构建轻量化空间与场景资产，不卷 3A 毛孔精度，专注氛围、光影与叙事张力。</li>
+          <li><strong>灵魂平权（高智商 LLM + API + 世界观护栏约束）</strong>：赋予 NPC 自主意识与即兴飙戏能力，同时在剧情护栏内稳定推进高潮，做到“有活人感，但不失控”。</li>
+        </ul>
+
+        <h4>五、杀手级产品分层：L1–L4 四层渐进式沉浸光谱</h4>
+        <ul>
+          <li><strong>L1 纯观看</strong>：零门槛享受精品短剧的强情绪冲击，稳住大众基本盘。</li>
+          <li><strong>L2 半沉浸式</strong>：自由切镜、偷听暗线、触发轻度环境干预，不打断心流。</li>
+          <li><strong>L3 完全沉浸</strong>：以真实角色身份推门入局，与受控自主 AI 角色自由对话博弈。</li>
+          <li><strong>L4 完美融入 · 改写命运</strong>：深度介入因果、亲手改写角色结局并生成平行宇宙留痕凭证，反向引爆同好社群讨论与“数字明星”长期复利。</li>
+        </ul>
+
+        <h4>六、工业化商业飞轮</h4>
+        <p>跑通第一座短剧世界底座（资产管线 + 导演护栏引擎 + L1–L4 交互框架）后，即可以极低边际成本像剧本杀的本子一样持续高频量产全新世界观（民国谍战、赛博豪门、古风权谋、孤海密室……），实现“又快、又多、又更好”的规模化爆发。</p>
+      </div>
+      <div class="brief-foot">
+        <button id="btn-copy-brief" class="nav-btn primary">一键复制完整 Markdown 提案</button>
+        <button id="btn-close-brief-2" class="nav-btn">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* ==========================================================================
+   Procedural Cinema Web Audio Synthesizer (Zero External Dependencies)
+   Subtle warm sub-drone, rain ambiance, typewriter tick, glass shatter, stamp
+   ========================================================================== */
+
+window.CinemaAudio = (function () {
+  let ctx = null;
+  let enabled = false;
+  let masterGain = null;
+  let droneOsc1 = null;
+  let droneOsc2 = null;
+  let rainGain = null;
+
+  function ensureContext() {
+    if (ctx) return ctx;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    ctx = new AudioCtx();
+    masterGain = ctx.createGain();
+    masterGain.gain.value = 0.0;
+    masterGain.connect(ctx.destination);
+
+    const droneGain = ctx.createGain();
+    droneGain.gain.value = 0.085;
+    const droneFilter = ctx.createBiquadFilter();
+    droneFilter.type = 'lowpass';
+    droneFilter.frequency.value = 175;
+
+    droneOsc1 = ctx.createOscillator();
+    droneOsc1.type = 'sine';
+    droneOsc1.frequency.value = 55;
+
+    droneOsc2 = ctx.createOscillator();
+    droneOsc2.type = 'triangle';
+    droneOsc2.frequency.value = 82.41;
+
+    droneOsc1.connect(droneFilter);
+    droneOsc2.connect(droneFilter);
+    droneFilter.connect(droneGain);
+    droneGain.connect(masterGain);
+    droneOsc1.start();
+    droneOsc2.start();
+
+    const bufferSize = ctx.sampleRate * 2;
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const rainNode = ctx.createBufferSource();
+    rainNode.buffer = noiseBuffer;
+    rainNode.loop = true;
+
+    const rainFilter = ctx.createBiquadFilter();
+    rainFilter.type = 'bandpass';
+    rainFilter.frequency.value = 1050;
+    rainFilter.Q.value = 0.7;
+
+    rainGain = ctx.createGain();
+    rainGain.gain.value = 0.0;
+
+    rainNode.connect(rainFilter);
+    rainFilter.connect(rainGain);
+    rainGain.connect(masterGain);
+    rainNode.start();
+
+    return ctx;
+  }
+
+  function setEnabled(flag) {
+    enabled = !!flag;
+    if (enabled) {
+      const c = ensureContext();
+      if (!c) return false;
+      if (c.state === 'suspended') c.resume();
+      masterGain.gain.cancelScheduledValues(c.currentTime);
+      masterGain.gain.setTargetAtTime(0.42, c.currentTime, 0.25);
+    } else if (ctx && masterGain) {
+      masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      masterGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.14);
+    }
+    return enabled;
+  }
+
+  function setMood(sceneIndex) {
+    if (!ctx || !enabled) return;
+    const now = ctx.currentTime;
+    const rainOn = (sceneIndex === 4 || sceneIndex === 6);
+    rainGain.gain.setTargetAtTime(rainOn ? 0.065 : 0.0, now, 0.6);
+
+    const freqs = [55, 61.74, 49, 65.41, 55, 73.42, 55, 65.41, 61.74, 55];
+    const base = freqs[sceneIndex] || 55;
+    droneOsc1.frequency.setTargetAtTime(base, now, 0.8);
+    droneOsc2.frequency.setTargetAtTime(base * 1.5, now, 0.8);
+  }
+
+  function playTick(pitch = 680) {
+    if (!enabled || !ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(pitch, now);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + 0.045);
+    g.gain.setValueAtTime(0.08, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  }
+
+  function playShutter() {
+    if (!enabled || !ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(195, now);
+    osc.frequency.exponentialRampToValueAtTime(60, now + 0.12);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.15);
+  }
+
+  function playShatter() {
+    if (!enabled || !ctx) return;
+    const now = ctx.currentTime;
+    const boom = ctx.createOscillator();
+    const bg = ctx.createGain();
+    boom.type = 'sine';
+    boom.frequency.setValueAtTime(135, now);
+    boom.frequency.exponentialRampToValueAtTime(32, now + 0.65);
+    bg.gain.setValueAtTime(0.36, now);
+    bg.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+    boom.connect(bg);
+    bg.connect(masterGain);
+    boom.start(now);
+    boom.stop(now + 0.72);
+
+    [1680, 2340, 3120, 4190].forEach((f, idx) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, now + idx * 0.024);
+      o.frequency.exponentialRampToValueAtTime(f * 0.72, now + 0.35 + idx * 0.04);
+      g.gain.setValueAtTime(0.05, now + idx * 0.024);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      o.connect(g);
+      g.connect(masterGain);
+      o.start(now + idx * 0.024);
+      o.stop(now + 0.42);
+    });
+  }
+
+  function playChime() {
+    if (!enabled || !ctx) return;
+    const now = ctx.currentTime;
+    [440, 554.37, 659.25].forEach((f, idx) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, now + idx * 0.05);
+      g.gain.setValueAtTime(0.075, now + idx * 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+      o.connect(g);
+      g.connect(masterGain);
+      o.start(now + idx * 0.05);
+      o.stop(now + 0.8);
+    });
+  }
+
+  function playErrorBuzz() {
+    if (!enabled || !ctx) return;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(140, now);
+    o.frequency.linearRampToValueAtTime(88, now + 0.24);
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    o.connect(g);
+    g.connect(masterGain);
+    o.start(now);
+    o.stop(now + 0.3);
+  }
+
+  return {
+    isEnabled: () => enabled,
+    toggle: () => setEnabled(!enabled),
+    setEnabled,
+    setMood,
+    playTick,
+    playShutter,
+    playShatter,
+    playChime,
+    playErrorBuzz
+  };
+})();
+
+</script>
+  <script>
+/* ==========================================================================
+   Real-Time Gallery & Cinema Canvas Renderers (HiDPI 60fps, Active-Act Only)
+   Acts: 01 Shatter, 02 Swiss Memory Rings, 03 Gallery Sunlight, 05 2.5D Stage,
+         06 Autonomy Wave, 07 Live L1-L4 Stage, 08 Social Constellation,
+         09 Monolith Scale Perspective
+   ========================================================================== */
+
+window.CinemaCanvases = (function () {
+  let activeIndex = 0;
+  let mouseX = 0.5;
+  let mouseY = 0.5;
+  let smoothX = 0.5;
+  let smoothY = 0.5;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / Math.max(1, window.innerWidth);
+    mouseY = e.clientY / Math.max(1, window.innerHeight);
+  });
+
+  function fitCanvas(canvas) {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(rect.width));
+    const h = Math.max(1, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 01: GLASS SHATTER & WIDESCREEN EXPANSION
+     ------------------------------------------------------------------------ */
+  const shatterState = { shards: [], triggered: false };
+
+  function triggerShatter() {
+    const canvas = document.getElementById('canvas-s1');
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cx = rect.width * 0.28;
+    const cy = rect.height * 0.5;
+    shatterState.triggered = true;
+    shatterState.shards = [];
+
+    const labels = ['第88集', '♥ 99万', '龙王归来', '跳过', '连播', '9:16', '爽！'];
+    for (let i = 0; i < 64; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 3.5 + Math.random() * 14;
+      shatterState.shards.push({
+        x: cx + (Math.random() - 0.5) * 180,
+        y: cy + (Math.random() - 0.5) * 320,
+        vx: Math.cos(angle) * speed + 2.5,
+        vy: Math.sin(angle) * speed - 3.2,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.24,
+        size: 8 + Math.random() * 24,
+        alpha: 1,
+        color: i % 5 === 0 ? '#EE4236' : (i % 7 === 0 ? '#FFE44D' : 'rgba(244,239,230,0.78)'),
+        label: i < 14 ? labels[i % labels.length] : null
+      });
+    }
+  }
+
+  function resetShatter() {
+    shatterState.triggered = false;
+    shatterState.shards = [];
+  }
+
+  function renderAct1(t) {
+    const canvas = document.getElementById('canvas-s1');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    if (!shatterState.triggered) return;
+
+    const barY1 = h * 0.13;
+    const barY2 = h * 0.87;
+    ctx.strokeStyle = 'rgba(238, 66, 54, 0.26)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, barY1); ctx.lineTo(w, barY1);
+    ctx.moveTo(0, barY2); ctx.lineTo(w, barY2);
+    ctx.stroke();
+
+    for (let i = 0; i < 26; i++) {
+      const ex = ((i * 197 + t * 18) % (w + 40)) - 20;
+      const ey = h * 0.18 + Math.sin(t * 0.7 + i * 1.4) * (h * 0.32) + h * 0.32;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(230,181,102,0.38)' : 'rgba(238,66,54,0.28)';
+      ctx.beginPath();
+      ctx.arc(ex, ey, 1.4 + (i % 3) * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    shatterState.shards.forEach((s) => {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.24;
+      s.vx *= 0.992;
+      s.rot += s.vr;
+      s.alpha = Math.max(0, s.alpha - 0.012);
+      if (s.alpha <= 0.01) return;
+
+      ctx.save();
+      ctx.globalAlpha = s.alpha;
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot);
+      if (s.label) {
+        ctx.font = '700 13px sans-serif';
+        ctx.fillStyle = s.color;
+        ctx.fillText(s.label, 0, 0);
+      } else {
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.moveTo(-s.size * 0.5, -s.size * 0.35);
+        ctx.lineTo(s.size * 0.6, -s.size * 0.12);
+        ctx.lineTo(s.size * 0.15, s.size * 0.55);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 02: SWISS MEMORY RINGS vs DOPAMINE SPIKE
+     ------------------------------------------------------------------------ */
+  let s2Progress = 0.72;
+  function setAct2Progress(v) { s2Progress = Math.max(0, Math.min(1, v)); }
+
+  function renderAct2(t) {
+    const cLeft = document.getElementById('canvas-s2-classic');
+    const cRight = document.getElementById('canvas-s2-short');
+    const left = fitCanvas(cLeft);
+    const right = fitCanvas(cRight);
+    if (!left || !right) return;
+
+    {
+      const { ctx, w, h } = left;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const maxR = Math.min(w, h) * 0.44;
+      const activeR = maxR * (0.26 + s2Progress * 0.74);
+
+      ctx.strokeStyle = 'rgba(20, 19, 17, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - maxR - 20, cy); ctx.lineTo(cx + maxR + 20, cy);
+      ctx.moveTo(cx, cy - maxR - 14); ctx.lineTo(cx, cy + maxR + 14);
+      ctx.stroke();
+
+      const layers = [
+        { ratio: 1.0, color: 'rgba(217, 51, 38, 0.16)' },
+        { ratio: 0.76, color: 'rgba(217, 51, 38, 0.34)' },
+        { ratio: 0.52, color: 'rgba(217, 51, 38, 0.62)' },
+        { ratio: 0.28, color: '#D93326' }
+      ];
+
+      layers.forEach((L, idx) => {
+        const r = activeR * L.ratio;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = L.color;
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(t * (idx % 2 === 0 ? 0.14 : -0.11));
+        ctx.strokeStyle = idx === 3 ? '#F4EFE6' : 'rgba(20,19,17,0.28)';
+        ctx.setLineDash([4, 6]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = '700 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('ASSET', cx, cy + 3);
+    }
+
+    {
+      const { ctx, w, h } = right;
+      ctx.clearRect(0, 0, w, h);
+      const baseY = h * 0.82;
+      const leftX = 24;
+      const rightX = w - 24;
+
+      ctx.strokeStyle = 'rgba(20, 19, 17, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(leftX, baseY);
+      ctx.lineTo(rightX, baseY);
+      ctx.stroke();
+
+      const spikeH = Math.max(4, (h * 0.66) * Math.pow(1 - s2Progress, 2.4));
+      const spikeX = leftX + (rightX - leftX) * (0.5 - s2Progress * 0.36);
+
+      ctx.beginPath();
+      ctx.moveTo(leftX, baseY);
+      ctx.lineTo(spikeX - 18, baseY);
+      ctx.lineTo(spikeX, baseY - spikeH);
+      ctx.lineTo(spikeX + 18, baseY);
+      ctx.lineTo(rightX, baseY);
+      ctx.fillStyle = 'rgba(217, 51, 38, 0.22)';
+      ctx.fill();
+
+      ctx.strokeStyle = '#D93326';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(spikeX, baseY - spikeH, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#D93326';
+      ctx.fill();
+
+      if (s2Progress > 0.25) {
+        const flatAlpha = Math.min(1, (s2Progress - 0.25) * 1.8);
+        ctx.save();
+        ctx.globalAlpha = flatAlpha;
+        ctx.fillStyle = '#141311';
+        ctx.font = '700 12px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('—— 记忆归零 · 阅后即焚 ——', (spikeX + rightX) * 0.54, baseY - 16);
+        ctx.restore();
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 03: DARKROOM GALLERY SUNLIGHT & FRACTURED REALITY GLASS
+     ------------------------------------------------------------------------ */
+  let s3Mode = 'split';
+  function setAct3Mode(mode) { s3Mode = mode; }
+
+  const s3Dust = Array.from({ length: 58 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 0.9 + Math.random() * 2.1,
+    vx: 0.00018 + Math.random() * 0.00035,
+    vy: -0.0001 + (Math.random() - 0.5) * 0.00025,
+    p: i * 0.7
+  }));
+
+  const s3Nodes = Array.from({ length: 24 }, (_, i) => ({
+    x: 0.54 + (i % 6) * 0.072 + Math.sin(i * 3.1) * 0.025,
+    y: 0.2 + Math.floor(i / 6) * 0.14 + Math.cos(i * 2.3) * 0.03,
+    phase: i * 0.65
+  }));
+
+  function renderAct3(t) {
+    const canvas = document.getElementById('canvas-s3');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#07090E');
+    bg.addColorStop(0.55, '#0D1018');
+    bg.addColorStop(1, '#12100E');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const targetSplit = s3Mode === 'fake' ? 0.78 : (s3Mode === 'social' ? 0.22 : (0.38 + smoothX * 0.26));
+    const splitX = w * targetSplit;
+
+    ctx.save();
+    const beamGrad = ctx.createLinearGradient(w * 0.88, 0, w * 0.28, h);
+    beamGrad.addColorStop(0, 'rgba(246, 210, 140, 0.26)');
+    beamGrad.addColorStop(0.5, 'rgba(232, 181, 102, 0.11)');
+    beamGrad.addColorStop(1, 'rgba(232, 181, 102, 0.0)');
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.68, 0);
+    ctx.lineTo(w * 1.0, 0);
+    ctx.lineTo(w * 0.62, h);
+    ctx.lineTo(w * 0.18, h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, splitX, h);
+    ctx.clip();
+
+    ctx.strokeStyle = 'rgba(130, 170, 255, 0.07)';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < splitX; x += 48) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let i = 0; i < 12; i++) {
+      const nx = w * (0.08 + ((i * 0.067) % 0.56));
+      const ny = h * (0.18 + ((i * 0.17) % 0.65));
+      const jitter = Math.sin(t * 7 + i * 2) > 0.92 ? (Math.random() - 0.5) * 6 : 0;
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(238, 66, 54, 0.45)' : 'rgba(160, 185, 220, 0.24)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(nx + jitter, ny, 7 + (i % 3) * 4, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (i % 4 === 0) {
+        ctx.fillStyle = 'rgba(238, 66, 54, 0.58)';
+        ctx.font = '700 9px monospace';
+        ctx.fillText('UNCANNY_FLAW', nx + 14, ny + 3);
+      }
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(splitX, 0, w - splitX, h);
+    ctx.clip();
+
+    for (let i = 0; i < s3Nodes.length; i++) {
+      const a = s3Nodes[i];
+      const ax = a.x * w + Math.sin(t * 0.6 + a.phase) * 10;
+      const ay = a.y * h + Math.cos(t * 0.5 + a.phase) * 8;
+      for (let j = i + 1; j < s3Nodes.length; j++) {
+        const b = s3Nodes[j];
+        const bx = b.x * w + Math.sin(t * 0.6 + b.phase) * 10;
+        const by = b.y * h + Math.cos(t * 0.5 + b.phase) * 8;
+        const dist = Math.hypot(ax - bx, ay - by);
+        if (dist < 175) {
+          ctx.strokeStyle = `rgba(236, 192, 118, ${(1 - dist / 175) * 0.42})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#F3CC86';
+      ctx.beginPath();
+      ctx.arc(ax, ay, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(244, 239, 230, 0.36)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(splitX, 0);
+    ctx.lineTo(splitX - 8, h * 0.34);
+    ctx.lineTo(splitX + 6, h * 0.62);
+    ctx.lineTo(splitX, h);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(244, 239, 230, 0.55)';
+    ctx.font = '700 10px monospace';
+    ctx.fillText('FAKE / ISOLATED', Math.max(24, splitX - 120), 78);
+    ctx.fillStyle = 'rgba(236, 192, 118, 0.85)';
+    ctx.fillText('SOCIAL / RESONANCE', Math.min(w - 150, splitX + 14), 78);
+    ctx.restore();
+
+    s3Dust.forEach((d) => {
+      d.x = (d.x + d.vx) % 1;
+      d.y = (d.y + d.vy + 1) % 1;
+      const alpha = 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(t * 1.4 + d.p));
+      ctx.fillStyle = `rgba(246, 214, 150, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 05: 2.5D RAINY SHANGHAI NOIR CINEMA STAGE + X-RAY ASSET BLUEPRINT
+     ------------------------------------------------------------------------ */
+  let s5Xray = false;
+  function setAct5Xray(flag) { s5Xray = !!flag; }
+
+  const rainDrops = Array.from({ length: 130 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    len: 12 + Math.random() * 24,
+    spd: 0.011 + Math.random() * 0.016,
+    depth: 0.35 + Math.random() * 0.65
+  }));
+
+  function drawNoirBallroom(ctx, w, h, t, panX, panY, xray, spotlight) {
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.78);
+    sky.addColorStop(0, '#05070C');
+    sky.addColorStop(0.55, '#101420');
+    sky.addColorStop(1, '#1E1418');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const horizonY = h * 0.72 + panY * 14;
+    const oxFar = panX * 16;
+    const oxMid = panX * 38;
+    const oxNear = panX * 68;
+
+    const glow = ctx.createRadialGradient(w * 0.64 - oxFar, horizonY - 60, 10, w * 0.64 - oxFar, horizonY - 60, w * 0.45);
+    glow.addColorStop(0, 'rgba(233, 168, 76, 0.25)');
+    glow.addColorStop(0.45, 'rgba(184, 41, 47, 0.14)');
+    glow.addColorStop(1, 'rgba(7, 9, 13, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = '#0C0F17';
+    const buildings = [
+      [0.02, 0.14, 0.34], [0.15, 0.11, 0.45], [0.28, 0.15, 0.38],
+      [0.46, 0.18, 0.54], [0.66, 0.14, 0.44], [0.81, 0.18, 0.36]
+    ];
+    buildings.forEach(([bx, bw, bh]) => {
+      const x = bx * w - oxFar;
+      const bwPx = bw * w;
+      const bhPx = bh * h;
+      ctx.fillRect(x, horizonY - bhPx, bwPx, bhPx);
+      ctx.fillRect(x + bwPx * 0.22, horizonY - bhPx - 24, bwPx * 0.56, 24);
+      ctx.fillRect(x + bwPx * 0.44, horizonY - bhPx - 44, bwPx * 0.12, 20);
+    });
+
+    const archCenterX = w * 0.66 - oxMid;
+    const archW = Math.min(340, w * 0.28);
+    const archH = h * 0.44;
+    const archLeft = archCenterX - archW * 0.5;
+    const archTop = horizonY - archH;
+
+    ctx.fillStyle = '#121118';
+    ctx.fillRect(archLeft - 70, archTop - 28, archW + 140, archH + 28);
+
+    const doorGlow = ctx.createRadialGradient(archCenterX, horizonY - 40, 12, archCenterX, horizonY - 90, archW * 0.8);
+    doorGlow.addColorStop(0, 'rgba(255, 208, 128, 0.92)');
+    doorGlow.addColorStop(0.45, 'rgba(217, 102, 48, 0.55)');
+    doorGlow.addColorStop(1, 'rgba(130, 22, 32, 0.08)');
+    ctx.fillStyle = doorGlow;
+    ctx.beginPath();
+    ctx.arc(archCenterX, archTop + archW * 0.36, archW * 0.36, Math.PI, 0);
+    ctx.lineTo(archCenterX + archW * 0.36, horizonY);
+    ctx.lineTo(archCenterX - archW * 0.36, horizonY);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#5E131D';
+    ctx.fillRect(archCenterX - archW * 0.36, archTop + archW * 0.34, archW * 0.12, archH - archW * 0.34);
+    ctx.fillRect(archCenterX + archW * 0.24, archTop + archW * 0.34, archW * 0.12, archH - archW * 0.34);
+
+    for (let i = -2; i <= 2; i++) {
+      if (i === 0) continue;
+      const wx = archCenterX + i * 74 - 16;
+      const wy = archTop + 34;
+      ctx.fillStyle = 'rgba(235, 178, 92, 0.42)';
+      ctx.fillRect(wx, wy, 32, 54);
+      ctx.strokeStyle = '#121118';
+      ctx.lineWidth = 2;
+      for (let b = 0; b < 5; b++) {
+        ctx.beginPath();
+        ctx.moveTo(wx, wy + b * 11);
+        ctx.lineTo(wx + 32, wy + b * 11);
+        ctx.stroke();
+      }
+    }
+
+    const figX = archCenterX - archW * 0.08;
+    const figY = horizonY;
+    ctx.fillStyle = '#07070B';
+    ctx.beginPath();
+    ctx.moveTo(figX - 11, figY - 62);
+    ctx.lineTo(figX + 11, figY - 62);
+    ctx.lineTo(figX + 18, figY);
+    ctx.lineTo(figX - 18, figY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(figX, figY - 72, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(figX + 3, figY - 82, 34, Math.PI * 1.04, Math.PI * 1.96);
+    ctx.closePath();
+    ctx.fill();
+
+    [0.24, 0.66, 0.88].forEach((pos, idx) => {
+      const lx = w * pos - oxMid;
+      const cone = ctx.createLinearGradient(lx, h * 0.08, lx + 40, horizonY + 80);
+      cone.addColorStop(0, idx === 1 ? 'rgba(246, 200, 120, 0.22)' : 'rgba(220, 150, 90, 0.11)');
+      cone.addColorStop(1, 'rgba(246, 200, 120, 0)');
+      ctx.fillStyle = cone;
+      ctx.beginPath();
+      ctx.moveTo(lx - 12, h * 0.06);
+      ctx.lineTo(lx + 12, h * 0.06);
+      ctx.lineTo(lx + 140, horizonY + 90);
+      ctx.lineTo(lx - 90, horizonY + 90);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    const roadGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+    roadGrad.addColorStop(0, '#121016');
+    roadGrad.addColorStop(1, '#050609');
+    ctx.fillStyle = roadGrad;
+    ctx.fillRect(0, horizonY, w, h - horizonY);
+
+    for (let i = 0; i < 22; i++) {
+      const ry = horizonY + 8 + i * ((h - horizonY) / 22);
+      const rw = (120 + Math.sin(t * 2.2 + i * 0.9) * 32) * (1 - i * 0.025);
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(217, 51, 38, 0.22)' : 'rgba(240, 184, 96, 0.24)';
+      ctx.fillRect(archCenterX - rw * 0.5 + Math.sin(t * 1.6 + i) * 6, ry, rw, 3);
+    }
+
+    ctx.strokeStyle = 'rgba(255, 224, 178, 0.06)';
+    ctx.lineWidth = 1;
+    for (let i = -5; i <= 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(archCenterX + i * 36, horizonY);
+      ctx.lineTo(archCenterX + i * 210 - oxNear, h);
+      ctx.stroke();
+    }
+
+    if (spotlight) {
+      const sx = spotlight.x * w;
+      const sy = spotlight.y * h;
+      const sp = ctx.createRadialGradient(sx, sy, 12, sx, sy, 210);
+      sp.addColorStop(0, 'rgba(230, 181, 102, 0.28)');
+      sp.addColorStop(1, 'rgba(230, 181, 102, 0)');
+      ctx.fillStyle = sp;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    ctx.lineCap = 'round';
+    rainDrops.forEach((r) => {
+      r.y += r.spd;
+      r.x -= r.spd * 0.16;
+      if (r.y > 1) { r.y = -0.05; r.x = Math.random() * 1.15; }
+      const rx = r.x * w;
+      const ry = r.y * h;
+      ctx.strokeStyle = `rgba(218, 226, 240, ${0.08 + r.depth * 0.2})`;
+      ctx.lineWidth = 0.6 + r.depth * 0.7;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - r.len * 0.18, ry + r.len);
+      ctx.stroke();
+    });
+
+    if (xray) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(10, 22, 42, 0.36)';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(92, 214, 255, 0.36)';
+      ctx.lineWidth = 1;
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(archCenterX + i * 32, horizonY);
+        ctx.lineTo(archCenterX + i * 240 - oxNear, h);
+        ctx.stroke();
+      }
+      for (let r = 1; r <= 7; r++) {
+        const y = horizonY + Math.pow(r / 7, 1.7) * (h - horizonY);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#6CE5FF';
+      ctx.setLineDash([5, 4]);
+      ctx.strokeRect(archLeft, archTop, archW, archH);
+      ctx.strokeStyle = '#F4C438';
+      ctx.strokeRect(figX - 38, figY - 102, 76, 102);
+
+      const scanX = ((t * 140) % (w + 120)) - 60;
+      const scanG = ctx.createLinearGradient(scanX - 45, 0, scanX + 4, 0);
+      scanG.addColorStop(0, 'rgba(108, 229, 255, 0)');
+      scanG.addColorStop(1, 'rgba(108, 229, 255, 0.35)');
+      ctx.fillStyle = scanG;
+      ctx.fillRect(scanX - 45, 0, 49, h);
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#6CE5FF';
+      ctx.font = '700 11px monospace';
+      ctx.fillText('[ASSET_NODE: PARAMOUNT_FACADE · LIGHTWEIGHT MESH]', archLeft, archTop - 8);
+      ctx.fillStyle = '#F4C438';
+      ctx.fillText('[AI_AGENT: SHEN_SHUYING · AUTONOMOUS]', figX - 58, figY - 110);
+      ctx.restore();
+    }
+  }
+
+  function renderAct5(t) {
+    const canvas = document.getElementById('canvas-s5');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    drawNoirBallroom(info.ctx, info.w, info.h, t, smoothX - 0.5, smoothY - 0.5, s5Xray, null);
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 06: CONTROLLED AUTONOMY WAVEFORM OSCILLOSCOPE
+     ------------------------------------------------------------------------ */
+  let s6Autonomy = 68;
+  function setAct6Autonomy(val) { s6Autonomy = val; }
+
+  function renderAct6(t) {
+    const canvas = document.getElementById('canvas-s6-wave');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const midY = h * 0.5;
+    const guardH = h * 0.29;
+
+    ctx.fillStyle = 'rgba(29, 58, 184, 0.25)';
+    ctx.fillRect(0, midY - guardH, w, guardH * 2);
+
+    ctx.strokeStyle = 'rgba(147, 179, 255, 0.65)';
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(0, midY - guardH); ctx.lineTo(w, midY - guardH);
+    ctx.moveTo(0, midY + guardH); ctx.lineTo(w, midY + guardH);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(190, 210, 255, 0.78)';
+    ctx.font = '700 10px monospace';
+    ctx.fillText('UPPER NARRATIVE GUARDRAIL', 10, midY - guardH - 5);
+    ctx.fillText('LOWER NARRATIVE GUARDRAIL', 10, midY + guardH + 13);
+
+    const norm = s6Autonomy / 100;
+    const isRigid = s6Autonomy < 30;
+    const isChaos = s6Autonomy > 82;
+    ctx.strokeStyle = isChaos ? '#FF4D4D' : (isRigid ? '#94A3B8' : '#F4C438');
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+
+    for (let x = 0; x <= w; x += 3) {
+      const p = x / w;
+      let y = midY;
+      if (isRigid) {
+        y = midY + Math.sin(p * 16 - t * 2) * (2 + norm * 16);
+      } else if (!isChaos) {
+        const amp = guardH * (0.48 + (norm - 0.3) * 0.85);
+        y = midY + Math.sin(p * 18 - t * 3.6) * amp * 0.65 + Math.sin(p * 37 + t * 2.1) * amp * 0.32;
+      } else {
+        const amp = h * 0.48;
+        y = midY + Math.sin(p * 42 - t * 8.5) * amp * 0.62 + Math.cos(p * 89 + t * 11) * amp * 0.38;
+      }
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 07: LIVE PROTOTYPE STAGE (L1 / L2 / L3 / L4)
+     ------------------------------------------------------------------------ */
+  const s7State = {
+    tier: 1,
+    spotlight: null,
+    splashParticles: [],
+    trust: 42,
+    alert: 35
+  };
+
+  function setAct7Tier(tier) { s7State.tier = tier; }
+  function setAct7Spotlight(pt) { s7State.spotlight = pt; }
+  function setAct7Meters(trust, alert) { s7State.trust = trust; s7State.alert = alert; }
+  function triggerWineSplash() {
+    s7State.splashParticles = [];
+    for (let i = 0; i < 36; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 2 + Math.random() * 8;
+      s7State.splashParticles.push({
+        x: 0.72, y: 0.56,
+        vx: Math.cos(a) * spd * 0.003,
+        vy: Math.sin(a) * spd * 0.004 - 0.008,
+        life: 1
+      });
+    }
+  }
+
+  function renderAct7(t) {
+    const canvas = document.getElementById('canvas-s7');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+
+    if (s7State.tier === 1 || s7State.tier === 2) {
+      const panX = s7State.tier === 1 ? Math.sin(t * 0.35) * 0.16 : (smoothX - 0.5) * 0.9;
+      const panY = s7State.tier === 1 ? 0 : (smoothY - 0.5) * 0.4;
+      drawNoirBallroom(ctx, w, h, t, panX, panY, false, s7State.tier === 2 ? s7State.spotlight : null);
+
+      s7State.splashParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.0007;
+        p.life -= 0.02;
+        if (p.life <= 0) return;
+        ctx.fillStyle = `rgba(220, 38, 56, ${p.life})`;
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      return;
+    }
+
+    if (s7State.tier === 3) {
+      ctx.fillStyle = '#090A10';
+      ctx.fillRect(0, 0, w, h);
+
+      const trustRatio = s7State.trust / 100;
+      const alertRatio = s7State.alert / 100;
+
+      const warmG = ctx.createRadialGradient(w * 0.32, h * 0.45, 20, w * 0.32, h * 0.45, w * 0.55);
+      warmG.addColorStop(0, `rgba(236, 182, 96, ${0.14 + trustRatio * 0.22})`);
+      warmG.addColorStop(0.5, `rgba(188, 42, 48, ${0.06 + alertRatio * 0.18})`);
+      warmG.addColorStop(1, 'rgba(9, 10, 16, 0)');
+      ctx.fillStyle = warmG;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 18; i++) {
+        const bx = w * (0.08 + ((i * 0.19) % 0.88)) + Math.sin(t * 0.4 + i) * 14;
+        const by = h * (0.14 + ((i * 0.27) % 0.72));
+        const br = 18 + (i % 4) * 14;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(230, 181, 102, 0.07)' : 'rgba(217, 51, 38, 0.055)';
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+
+    ctx.fillStyle = '#07080E';
+    ctx.fillRect(0, 0, w, h);
+
+    for (let i = 0; i < 2; i++) {
+      ctx.beginPath();
+      const isGold = i === 1;
+      ctx.strokeStyle = isGold ? 'rgba(236, 184, 96, 0.75)' : 'rgba(148, 163, 184, 0.28)';
+      ctx.lineWidth = isGold ? 3 : 1.5;
+      for (let x = 0; x <= w; x += 8) {
+        const p = x / w;
+        const fork = Math.max(0, p - 0.22);
+        const y = h * 0.5 + (isGold ? -1 : 1) * Math.pow(fork, 1.35) * h * 0.46 + Math.sin(p * 12 - t * 2.5) * 6;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    const rx = w * 0.22;
+    const ry = h * 0.5;
+    const rift = ctx.createRadialGradient(rx, ry, 4, rx, ry, 140);
+    rift.addColorStop(0, 'rgba(255, 224, 150, 0.85)');
+    rift.addColorStop(0.35, 'rgba(217, 51, 38, 0.35)');
+    rift.addColorStop(1, 'rgba(7, 8, 14, 0)');
+    ctx.fillStyle = rift;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 08: SOCIAL CONSTELLATION — COMMUNITY OF SHARED FATES
+     ------------------------------------------------------------------------ */
+  const stars = Array.from({ length: 68 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00035,
+    vy: (Math.random() - 0.5) * 0.00035,
+    group: i % 3,
+    r: 1.8 + (i % 3) * 0.9
+  }));
+
+  function renderAct8(t) {
+    const canvas = document.getElementById('canvas-s8');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const mx = smoothX * w;
+    const my = smoothY * h;
+
+    stars.forEach((s) => {
+      s.x = (s.x + s.vx + 1) % 1;
+      s.y = (s.y + s.vy + 1) % 1;
+    });
+
+    for (let i = 0; i < stars.length; i++) {
+      const a = stars[i];
+      const ax = a.x * w;
+      const ay = a.y * h;
+      for (let j = i + 1; j < stars.length; j++) {
+        const b = stars[j];
+        if (a.group !== b.group) continue;
+        const bx = b.x * w;
+        const by = b.y * h;
+        const d = Math.hypot(ax - bx, ay - by);
+        if (d < 160) {
+          const boost = Math.hypot((ax + bx) * 0.5 - mx, (ay + by) * 0.5 - my) < 200 ? 1.8 : 1;
+          ctx.strokeStyle = a.group === 0
+            ? `rgba(240, 198, 116, ${Math.min(0.65, (1 - d / 160) * 0.34 * boost)})`
+            : `rgba(238, 82, 72, ${Math.min(0.55, (1 - d / 160) * 0.24 * boost)})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = a.group === 0 ? '#F2CA7B' : (a.group === 1 ? '#F07167' : '#CBD5E1');
+      ctx.beginPath();
+      ctx.arc(ax, ay, a.r + Math.sin(t * 2 + i) * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ACT 09: ARCHITECTURAL MONOLITH SCALE BACKDROP (Homage to Thirty Steps)
+     ------------------------------------------------------------------------ */
+  function renderAct9(t) {
+    const canvas = document.getElementById('canvas-s9');
+    const info = fitCanvas(canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const baseY = h;
+    const pillars = [
+      { x: 0.06, bw: 44, bh: 90, alpha: 0.08 },
+      { x: 0.14, bw: 56, bh: 145, alpha: 0.10 },
+      { x: 0.72, bw: 90, bh: 280, alpha: 0.12 },
+      { x: 0.84, bw: 150, bh: h * 0.86, alpha: 0.16 }
+    ];
+
+    pillars.forEach((p, idx) => {
+      const px = w * p.x + Math.sin(t * 0.3 + idx) * 2;
+      const py = baseY - p.bh;
+      ctx.fillStyle = idx === 3 ? 'rgba(255, 255, 255, 0.75)' : `rgba(20, 20, 22, ${p.alpha})`;
+      ctx.fillRect(px, py, p.bw, p.bh);
+
+      ctx.fillStyle = 'rgba(20, 20, 22, 0.07)';
+      ctx.beginPath();
+      ctx.moveTo(px + p.bw, py);
+      ctx.lineTo(px + p.bw + 36, py + 24);
+      ctx.lineTo(px + p.bw + 36, baseY);
+      ctx.lineTo(px + p.bw, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      if (idx === 3) {
+        ctx.fillStyle = 'rgba(20, 20, 22, 0.16)';
+        ctx.font = '900 52px sans-serif';
+        ctx.fillText('100×', px + 14, py + 72);
+      }
+    });
+  }
+
+  function loop(now) {
+    const t = now * 0.001;
+    smoothX += (mouseX - smoothX) * 0.08;
+    smoothY += (mouseY - smoothY) * 0.08;
+
+    if (activeIndex === 0) renderAct1(t);
+    else if (activeIndex === 1) renderAct2(t);
+    else if (activeIndex === 2) renderAct3(t);
+    else if (activeIndex === 4) renderAct5(t);
+    else if (activeIndex === 5) renderAct6(t);
+    else if (activeIndex === 6) renderAct7(t);
+    else if (activeIndex === 7) renderAct8(t);
+    else if (activeIndex === 8) renderAct9(t);
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  return {
+    setActiveIndex: (idx) => { activeIndex = idx; },
+    triggerShatter,
+    resetShatter,
+    setAct2Progress,
+    setAct3Mode,
+    setAct5Xray,
+    setAct6Autonomy,
+    setAct7Tier,
+    setAct7Spotlight,
+    setAct7Meters,
+    triggerWineSplash
+  };
+})();
+
+</script>
+  <script>
+/* ==========================================================================
+   THE LAST VERTICAL DRAMA — Interactive Director & 10-Act Orchestrator
+   Keyboard / Wheel / Timeline / Auto-Cinema / Satire Mock / L1-L4 Live Stage
+   ========================================================================== */
+
+(function () {
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const total = scenes.length;
+  let current = 0;
+  let isTransitioning = false;
+
+  const hudActNum = document.getElementById('hud-act-num');
+  const hudActLabel = document.getElementById('hud-act-label');
+  const dotsWrap = document.getElementById('timeline-dots');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnAudio = document.getElementById('btn-audio');
+  const audioIcon = document.getElementById('audio-icon');
+  const btnAutoplay = document.getElementById('btn-autoplay');
+  const autoplayText = document.getElementById('autoplay-text');
+  const autoplayProgress = document.getElementById('autoplay-progress');
+  const toastEl = document.getElementById('toast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2500);
+  }
+
+  async function safeCopyText(str) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(str);
+        return true;
+      } catch (_) {}
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  let lastTickAt = 0;
+  function playSliderTick(pitch) {
+    const now = performance.now();
+    if (now - lastTickAt < 65) return;
+    lastTickAt = now;
+    window.CinemaAudio.playTick(pitch);
+  }
+
+  /* ------------------------------------------------------------------------
+     TIMELINE DOTS & SCENE NAVIGATION
+     ------------------------------------------------------------------------ */
+  const dots = scenes.map((sc, idx) => {
+    const b = document.createElement('button');
+    b.className = 't-dot' + (idx === 0 ? ' is-current' : '');
+    b.title = `${sc.dataset.act} · ${sc.dataset.title}`;
+    b.setAttribute('aria-label', b.title);
+    b.addEventListener('click', () => {
+      stopAutoplay();
+      goTo(idx);
+    });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function applyTheme(sceneEl) {
+    let theme = sceneEl.dataset.theme || 'dark';
+    if (sceneEl.id === 'scene-1' && sceneEl.classList.contains('is-shattered')) {
+      theme = 'dark';
+    }
+    document.body.className = `theme-${theme}`;
+  }
+
+  function goTo(idx, force = false) {
+    if (idx < 0 || idx >= total || idx === current || (isTransitioning && !force)) return;
+    isTransitioning = true;
+
+    const prevEl = scenes[current];
+    const nextEl = scenes[idx];
+    prevEl.classList.remove('is-active');
+    prevEl.classList.add('is-exiting');
+    nextEl.classList.add('is-active');
+
+    current = idx;
+    applyTheme(nextEl);
+    window.CinemaCanvases.setActiveIndex(current);
+    window.CinemaAudio.setMood(current);
+    window.CinemaAudio.playShutter();
+
+    hudActNum.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    hudActLabel.textContent = nextEl.dataset.title;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+    btnNext.textContent = current === total - 1 ? '已至终幕' : '下一幕 →';
+
+    dots.forEach((d, i) => {
+      d.classList.toggle('is-current', i === current);
+      d.classList.toggle('is-passed', i < current);
+    });
+
+    setTimeout(() => {
+      prevEl.classList.remove('is-exiting');
+      isTransitioning = false;
+    }, 620);
+  }
+
+  btnPrev.addEventListener('click', () => { stopAutoplay(); goTo(current - 1); });
+  btnNext.addEventListener('click', () => {
+    stopAutoplay();
+    if (current === 0 && !scene1El.classList.contains('is-shattered')) performShatter();
+    else goTo(current + 1);
+  });
+
+  /* Keyboard shortcuts (safe for IME, modifiers, and range sliders) */
+  window.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.getElementById('brief-modal').classList.contains('is-open')) {
+      if (e.key === 'Escape') closeBrief();
+      return;
+    }
+    const activeEl = document.activeElement;
+    const isTextInput = activeEl && (
+      activeEl.tagName === 'TEXTAREA' ||
+      (activeEl.tagName === 'INPUT' && activeEl.type !== 'range')
+    );
+    if (isTextInput) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      stopAutoplay();
+      if (current === 0 && !scene1El.classList.contains('is-shattered')) {
+        performShatter();
+      } else {
+        goTo(current + 1);
+      }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      stopAutoplay();
+      goTo(current - 1);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      stopAutoplay();
+      if (current === 0 && !scene1El.classList.contains('is-shattered')) {
+        performShatter();
+      } else {
+        goTo(current + 1);
+      }
+    } else if (e.key >= '1' && e.key <= '9') {
+      stopAutoplay();
+      goTo(Number(e.key) - 1);
+    } else if (e.key === '0') {
+      stopAutoplay();
+      goTo(9);
+    }
+  });
+
+  /* Subtle wheel navigation (debounced, ignores scroll inside chat/modal) */
+  let wheelLock = 0;
+  window.addEventListener('wheel', (e) => {
+    if (document.getElementById('brief-modal').classList.contains('is-open')) return;
+    if (e.target.closest && e.target.closest('.l3-log, .brief-body')) return;
+    const now = Date.now();
+    if (now - wheelLock < 780) return;
+    if (Math.abs(e.deltaY) < 35) return;
+    wheelLock = now;
+    stopAutoplay();
+    if (e.deltaY > 0) {
+      if (current === 0 && !scene1El.classList.contains('is-shattered')) performShatter();
+      else goTo(current + 1);
+    } else {
+      goTo(current - 1);
+    }
+  }, { passive: true });
+
+  /* Touch swipe navigation for mobile phones and tablets */
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchLocked = false;
+  window.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, .l3-log, .brief-body')) {
+      touchLocked = true;
+      return;
+    }
+    touchLocked = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (touchLocked || !e.changedTouches || e.changedTouches.length !== 1) return;
+    if (document.getElementById('brief-modal').classList.contains('is-open')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < 58 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+    stopAutoplay();
+    if (dx < 0) {
+      if (current === 0 && !scene1El.classList.contains('is-shattered')) performShatter();
+      else goTo(current + 1);
+    } else {
+      goTo(current - 1);
+    }
+  }, { passive: true });
+
+  /* Audio toggle */
+  btnAudio.addEventListener('click', () => {
+    const on = window.CinemaAudio.toggle();
+    btnAudio.classList.toggle('is-on', on);
+    audioIcon.textContent = on ? '🔊' : '🔇';
+    if (on) {
+      window.CinemaAudio.setMood(current);
+      window.CinemaAudio.playChime();
+      showToast('电影氛围声景已开启');
+    } else {
+      showToast('已静音');
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     AUTO CINEMA PLAYBACK MODE
+     ------------------------------------------------------------------------ */
+  let autoTimer = null;
+  let autoStart = 0;
+  const autoDuration = 7200;
+  let isAutoPlaying = false;
+
+  function startAutoplay(fromStart = false) {
+    if (fromStart) {
+      goTo(0, true);
+      resetScene1();
+    }
+    isAutoPlaying = true;
+    btnAutoplay.classList.add('is-on');
+    autoplayText.textContent = '暂停放映';
+    autoStart = performance.now();
+
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      if (!isAutoPlaying) return;
+      const elapsed = performance.now() - autoStart;
+      const pct = Math.min(100, (elapsed / autoDuration) * 100);
+      autoplayProgress.style.width = `${pct}%`;
+
+      if (elapsed >= autoDuration) {
+        autoStart = performance.now();
+        autoplayProgress.style.width = '0%';
+        if (current === 0 && !scene1El.classList.contains('is-shattered')) {
+          performShatter();
+        } else if (current < total - 1) {
+          goTo(current + 1);
+        } else {
+          stopAutoplay();
+          showToast('电影放映完毕 · 欢迎自由体验任意交互幕');
+        }
+      }
+    }, 90);
+  }
+
+  function stopAutoplay() {
+    isAutoPlaying = false;
+    clearInterval(autoTimer);
+    btnAutoplay.classList.remove('is-on');
+    autoplayText.textContent = '自动放映';
+    autoplayProgress.style.width = '0%';
+  }
+
+  btnAutoplay.addEventListener('click', () => {
+    if (isAutoPlaying) stopAutoplay();
+    else startAutoplay(false);
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 01: META TYPEWRITER REWRITE & GLASS SHATTER
+     ------------------------------------------------------------------------ */
+  const scene1El = document.getElementById('scene-1');
+  const typedEl = document.getElementById('s1-typed');
+  const btnShatter = document.getElementById('btn-shatter');
+  const btnEnterAct2 = document.getElementById('btn-enter-act2');
+  const btnReplayShatter = document.getElementById('btn-replay-shatter');
+
+  const phrases = [
+    '这条短剧，很爽。',
+    '但明天，你一个字都记不住。',
+    '因为你一直被关在 9:16 屏幕外面。'
+  ];
+  let phraseIdx = 0;
+  let charIdx = phrases[0].length;
+  let deleting = false;
+  let pauseTicks = 18;
+
+  setInterval(() => {
+    if (current !== 0 || scene1El.classList.contains('is-shattered')) return;
+    if (pauseTicks > 0) {
+      pauseTicks--;
+      return;
+    }
+    const target = phrases[phraseIdx];
+    if (!deleting) {
+      if (charIdx < target.length) {
+        charIdx++;
+        typedEl.textContent = target.slice(0, charIdx);
+      } else {
+        deleting = true;
+        pauseTicks = 20;
+      }
+    } else {
+      if (charIdx > 0) {
+        charIdx--;
+        typedEl.textContent = target.slice(0, charIdx);
+      } else {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        pauseTicks = 5;
+      }
+    }
+  }, 85);
+
+  function performShatter() {
+    if (scene1El.classList.contains('is-shattered')) return;
+    window.CinemaAudio.playShatter();
+    window.CinemaCanvases.triggerShatter();
+    scene1El.classList.add('is-shattered');
+    applyTheme(scene1El);
+  }
+
+  function resetScene1() {
+    scene1El.classList.remove('is-shattered');
+    window.CinemaCanvases.resetShatter();
+    applyTheme(scene1El);
+  }
+
+  btnShatter.addEventListener('click', () => { stopAutoplay(); performShatter(); });
+  btnEnterAct2.addEventListener('click', () => { stopAutoplay(); goTo(1); });
+  btnReplayShatter.addEventListener('click', () => {
+    stopAutoplay();
+    resetScene1();
+    window.CinemaAudio.playTick(520);
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 02: SWISS TIME SLIDER
+     ------------------------------------------------------------------------ */
+  const s2Range = document.getElementById('s2-range');
+  const s2TimeReadout = document.getElementById('s2-time-readout');
+  const s2ClassicVal = document.getElementById('s2-classic-val');
+  const s2ShortVal = document.getElementById('s2-short-val');
+  const s2ClassicTags = document.querySelectorAll('#s2-classic-tags .s2-tag');
+  const s2ShortTags = document.querySelectorAll('#s2-short-tags .s2-tag');
+
+  function updateAct2(raw) {
+    const p = raw / 100;
+    window.CinemaCanvases.setAct2Progress(p);
+
+    if (p < 0.2) s2TimeReadout.textContent = '30 秒内';
+    else if (p < 0.5) s2TimeReadout.textContent = '24 小时后';
+    else if (p < 0.82) s2TimeReadout.textContent = '1 年后';
+    else s2TimeReadout.textContent = '10 年后';
+
+    const mult = (1.2 + Math.pow(p, 1.5) * 32).toFixed(1);
+    s2ClassicVal.textContent = p < 0.15 ? '情绪起势' : `× ${mult} 复利`;
+
+    const ret = Math.max(0.2, 98.4 * Math.pow(1 - p, 2.7)).toFixed(1);
+    s2ShortVal.textContent = `${ret}% 留存`;
+
+    const litCount = p < 0.15 ? 1 : (p < 0.45 ? 2 : (p < 0.78 ? 3 : 4));
+    s2ClassicTags.forEach((el, idx) => {
+      el.classList.toggle('is-lit', idx < litCount);
+    });
+    s2ShortTags.forEach((el, idx) => {
+      if (idx === 0) el.classList.toggle('is-lit', p < 0.35);
+      else el.classList.toggle('is-dead', p > 0.18);
+    });
+  }
+  s2Range.addEventListener('input', (e) => {
+    stopAutoplay();
+    updateAct2(Number(e.target.value));
+    playSliderTick(480 + Number(e.target.value) * 3);
+  });
+  updateAct2(72);
+
+  /* ------------------------------------------------------------------------
+     ACT 03: GALLERY LENS TABS
+     ------------------------------------------------------------------------ */
+  const lensTabs = document.querySelectorAll('.lens-tab');
+  const s3LensDesc = document.getElementById('s3-lens-desc');
+  const s3Copy = {
+    fake: '当 AI 内容总带着明显破绽不断提醒“这是假的”，观众被孤立在冰冷单机幻象中，最终只会失去兴趣与自我价值锚点。',
+    split: '左侧是孤立、充满破绽提示的虚假单机幻象；右侧是由共同记忆与同好共鸣编织的真实社会连接。',
+    social: '只有当作品变成能汇聚同属性社群的共同场域，观众在互动与共鸣中锚定社会价值，作品才真正拥有生命力。'
+  };
+  lensTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.s3;
+      lensTabs.forEach((x) => x.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      window.CinemaCanvases.setAct3Mode(m);
+      s3LensDesc.textContent = s3Copy[m];
+      window.CinemaAudio.playTick(620);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 04: SATIRE POPUP-DRAMA INTERACTION
+     ------------------------------------------------------------------------ */
+  const satirePopup = document.getElementById('satire-popup');
+  const satireResult = document.getElementById('satire-result');
+  const satireResTitle = document.getElementById('satire-res-title');
+  const satireResDesc = document.getElementById('satire-res-desc');
+  const satireBtnA = document.getElementById('satire-btn-a');
+  const satireBtnB = document.getElementById('satire-btn-b');
+  const satireReset = document.getElementById('satire-reset');
+
+  satireBtnB.addEventListener('click', () => {
+    window.CinemaAudio.playErrorBuzz();
+    satirePopup.classList.add('is-hidden');
+    satireResult.className = 'satire-result is-show is-dead';
+    satireResTitle.textContent = '✕ 选错了 · 你死了（BE 结局 #04）';
+    satireResDesc.textContent = '刚酝酿起来的紧张情绪瞬间清零。系统强制弹窗让你重看前 45 秒录像——这就是传统弹窗交互短剧的割裂感。';
+  });
+
+  satireBtnA.addEventListener('click', () => {
+    window.CinemaAudio.playTick(400);
+    satirePopup.classList.add('is-hidden');
+    satireResult.className = 'satire-result is-show is-boring';
+    satireResTitle.textContent = '✓ 选对了 · 继续播放固定录像';
+    satireResDesc.textContent = '你以为你在主导命运，其实只是替播放器按了一次“继续”。没有空间探索，也没有真正自由的互动感。';
+  });
+
+  satireReset.addEventListener('click', () => {
+    window.CinemaAudio.playTick(640);
+    satireResult.className = 'satire-result';
+    satirePopup.classList.remove('is-hidden');
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 05: X-RAY WORLD ASSET TOGGLE
+     ------------------------------------------------------------------------ */
+  const btnXray = document.getElementById('btn-xray');
+  let xrayOn = false;
+  btnXray.addEventListener('click', () => {
+    xrayOn = !xrayOn;
+    btnXray.classList.toggle('is-on', xrayOn);
+    btnXray.textContent = xrayOn ? '◈ 关闭蓝图 · 回到电影光影' : '◈ 透视世界资产蓝图 (X-RAY)';
+    window.CinemaCanvases.setAct5Xray(xrayOn);
+    window.CinemaAudio.playChime();
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 06: CONTROLLED AUTONOMY TUNER
+     ------------------------------------------------------------------------ */
+  const s6Slider = document.getElementById('s6-slider');
+  const s6Status = document.getElementById('s6-npc-status');
+  const s6Line = document.getElementById('s6-npc-line');
+  const s6Box = document.getElementById('s6-dialogue');
+
+  function updateAct6(val) {
+    window.CinemaCanvases.setAct6Autonomy(val);
+    if (val < 30) {
+      s6Status.textContent = `▪ 死板脚本区（${val}% 自主）· 无聊复读、毫无灵魂`;
+      s6Status.style.color = '#64748B';
+      s6Box.style.borderLeftColor = '#64748B';
+      s6Line.textContent = '“你好，欢迎来到百乐门。请点击选项 A 买酒，或点击选项 B 离开。”';
+    } else if (val <= 82) {
+      s6Status.textContent = `✦ 黄金甜点区（${val}% 受控自主）· 活人感 + 强戏剧护栏`;
+      s6Status.style.color = '#1D3AB8';
+      s6Box.style.borderLeftColor = '#1D3AB8';
+      s6Line.textContent = '“你鞋跟沾着码头的红泥——巡捕房刚封了江，你不是来听歌的。坐下吧，三分钟后二楼的人会下来搜身。”';
+    } else {
+      s6Status.textContent = `⚠ 失控出戏区（${val}% 无约束）· 冲破世界观、胡言乱语`;
+      s6Status.style.color = '#D93326';
+      s6Box.style.borderLeftColor = '#D93326';
+      s6Line.textContent = '“哈哈别演民国了！顺便问一下你今天点外卖了吗？要不我给你写一段 Python 冒泡排序吧？”';
+    }
+  }
+  s6Slider.addEventListener('input', (e) => {
+    stopAutoplay();
+    const v = Number(e.target.value);
+    updateAct6(v);
+    playSliderTick(420 + v * 4);
+  });
+  updateAct6(68);
+
+  /* ------------------------------------------------------------------------
+     ACT 07: LIVE L1 -> L4 PROTOTYPE STAGE
+     ------------------------------------------------------------------------ */
+  const s7Viewport = document.getElementById('s7-viewport');
+  const tierBtns = document.querySelectorAll('.tier-btn');
+  const layers = {
+    1: document.getElementById('layer-l1'),
+    2: document.getElementById('layer-l2'),
+    3: document.getElementById('layer-l3'),
+    4: document.getElementById('layer-l4')
+  };
+
+  function setTier(t) {
+    stopAutoplay();
+    tierBtns.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.tier) === t));
+    Object.keys(layers).forEach((k) => {
+      layers[k].classList.toggle('is-active', Number(k) === t);
+    });
+    s7Viewport.classList.toggle('mode-l1', t === 1);
+    window.CinemaCanvases.setAct7Tier(t);
+    window.CinemaAudio.playShutter();
+  }
+
+  tierBtns.forEach((b) => b.addEventListener('click', () => setTier(Number(b.dataset.tier))));
+  document.querySelectorAll('[data-jump-tier]').forEach((b) => {
+    b.addEventListener('click', () => setTier(Number(b.dataset.jumpTier)));
+  });
+
+  // L1 Pure Watch Drama Beat Cycling
+  const l1Beats = [
+    { sp: '【镜头推近 · 沈疏影】', line: '“今晚的最后一支爵士停下之前，这大厅里活着的七个人，有一个已经死了。”' },
+    { sp: '【特写 · 巡捕房探长】', line: '“封锁百乐门所有出口！那半张关乎全城布防的密电，绝不可能长翅膀飞出去！”' },
+    { sp: '【反打 · 神秘来客】', line: '“探长，你盯着歌女袖口的时候，有没有注意到——二楼包厢的枪口正对着你？”' }
+  ];
+  let l1Idx = 0;
+  const l1Speaker = document.getElementById('l1-speaker');
+  const l1Line = document.getElementById('l1-line');
+  document.getElementById('btn-l1-next').addEventListener('click', () => {
+    l1Idx = (l1Idx + 1) % l1Beats.length;
+    l1Speaker.textContent = l1Beats[l1Idx].sp;
+    l1Line.textContent = l1Beats[l1Idx].line;
+    window.CinemaAudio.playTick(560);
+  });
+
+  // L2 Semi-Immersion Hotspots & Light Intervention
+  const l2Found = new Set();
+  const l2Tag = document.getElementById('l2-card-tag');
+  const l2Text = document.getElementById('l2-card-text');
+  const l2Clues = {
+    bar: {
+      pt: { x: 0.28, y: 0.46 },
+      title: '隐藏暗线 01 · 吧台酒保',
+      text: '你拉近焦距听到酒保压低声音自语：“三号卡座那杯红酒刚下了无色药粉，只要沈小姐喝下去，今晚密电就归二楼老板了……”'
+    },
+    balcony: {
+      pt: { x: 0.58, y: 0.31 },
+      title: '隐藏暗线 02 · 二楼百叶窗',
+      text: '你切到上帝仰角机位：半掩的百叶窗后闪过一道冷冽枪管反光，狙击手正在等待爵士鼓点落下的最后一拍。'
+    },
+    wine: {
+      pt: { x: 0.72, y: 0.56 },
+      title: '⚡ 轻干预生效 · 打翻毒酒杯！',
+      text: '你借着人群错身碰翻了三号桌红酒！猩红酒液泼满桌布，全场目光瞬间转向你——毒杀计划被迫中断，沈疏影深深看了你一眼！'
+    }
+  };
+  document.querySelectorAll('.l2-hotspot').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.spot;
+      const clue = l2Clues[id];
+      l2Found.add(id);
+      btn.classList.add('is-found');
+      window.CinemaCanvases.setAct7Spotlight(clue.pt);
+      if (id === 'wine') {
+        window.CinemaCanvases.triggerWineSplash();
+        window.CinemaAudio.playShatter();
+      } else {
+        window.CinemaAudio.playChime();
+      }
+      l2Tag.textContent = `${clue.title} · 已探索 ${l2Found.size} / 3`;
+      l2Text.textContent = clue.text;
+    });
+  });
+
+  // L3 Full Immersion Controlled-Autonomy AI Dialogue State Machine
+  const l3Log = document.getElementById('l3-log');
+  const l3Form = document.getElementById('l3-form');
+  const l3Input = document.getElementById('l3-input');
+  const mTrustVal = document.getElementById('m-trust-val');
+  const mTrustFill = document.getElementById('m-trust-fill');
+  const mAlertVal = document.getElementById('m-alert-val');
+  const mAlertFill = document.getElementById('m-alert-fill');
+  const mGuardVal = document.getElementById('m-guard-val');
+  const mGuardFill = document.getElementById('m-guard-fill');
+  const l3Subtext = document.getElementById('l3-subtext');
+
+  let trust = 42;
+  let alertLvl = 58;
+
+  function appendMsg(role, who, text) {
+    const div = document.createElement('div');
+    div.className = `chat-msg ${role}`;
+    const span = document.createElement('span');
+    span.className = 'msg-who';
+    span.textContent = who;
+    div.appendChild(span);
+    div.appendChild(document.createTextNode(text));
+    l3Log.appendChild(div);
+    l3Log.scrollTop = l3Log.scrollHeight;
+  }
+
+  let l3Pending = false;
+  function respondAsShen(userText) {
+    const t = userText.trim();
+    if (!t || l3Pending) return;
+    stopAutoplay();
+    l3Pending = true;
+    appendMsg('user', '你 · 入局者', t);
+
+    let reply = '';
+    let subtext = '';
+    let guard = 96;
+
+    if (/外卖|股票|代码|AI|人工智能|天气|python|量子/i.test(t)) {
+      // Guardrail demonstration! Stays gracefully in-character when player tries to break immersion
+      guard = 100;
+      alertLvl = Math.min(95, alertLvl + 12);
+      reply = '“先生说的是哪国的暗语？巡捕房的人已经上了二楼楼梯，这个时候跟我装疯卖傻，可救不了你的命。”';
+      subtext = '【剧情护栏触发】检测到越界出戏输入，角色自动以 1937 民国语境消化为“奇怪的暗号”，强力把对话拉回悬疑主线！';
+    } else if (/酒|毒|枪|二楼|包厢|狙击/.test(t)) {
+      trust = Math.min(96, trust + 28);
+      alertLvl = Math.max(15, alertLvl - 22);
+      reply = '（她指尖微微一颤，迅速反锁化妆间木门）“那杯酒果真是你打翻的……你连二楼百叶窗后的枪手都看见了。把耳朵凑过来——真正的密电不在我袖口，在我唱的第三句歌词里。”';
+      subtext = '你的线索直接击中她的核心秘密！信任度飙升，她已决定放弃原定的赴死计划，L4 平行命运分支已被激活！';
+    } else if (/走|渡口|逃|撤离|后门|救/.test(t)) {
+      trust = Math.min(92, trust + 18);
+      alertLvl = Math.max(25, alertLvl - 10);
+      reply = '“跟我走？十六铺渡口今夜全是探长的人。除非……你敢跟我赌一把大的：用大厅里那张假电报，把他们全引去码头的反方向。”';
+      subtext = '她正在评估你的胆魄与布局能力。若你能顺势推进脱身方案，将直接改写原剧本 01:15 的枪战悲剧。';
+    } else if (/为什么|动机|唱歌|留|秘密|暗号/.test(t)) {
+      trust = Math.min(88, trust + 16);
+      alertLvl = Math.max(22, alertLvl - 14);
+      reply = '“因为只要乐队还在奏乐，江边接应的人就知道百乐门还没失守。若今晚我死了，总得有人把这首歌唱到天亮——现在，你愿意当那个接唱的人吗？”';
+      subtext = '情感防线松动。她从孤立的 NPC 转变为真正与你产生命运羁绊的“活角色”。';
+    } else {
+      trust = Math.min(85, trust + 10);
+      alertLvl = Math.max(28, alertLvl - 4);
+      reply = `“‘${t.slice(0, 14)}${t.length > 14 ? '…' : ''}’——有意思。外面脚步声只剩三十秒了，先生，别再试探，直接告诉我你是敌是友？”`;
+      subtext = '受控自主引擎正在基于你的自由台词动态推演立场，同时以“三十秒倒计时”维持短剧级强戏剧张力。';
+    }
+
+    setTimeout(() => {
+      l3Pending = false;
+      appendMsg('npc', '沈疏影 · 受控自主回应', reply);
+      mTrustVal.textContent = `${trust}%`;
+      mTrustFill.style.width = `${trust}%`;
+      mAlertVal.textContent = `${alertLvl}%`;
+      mAlertFill.style.width = `${alertLvl}%`;
+      mGuardVal.textContent = `${guard}%`;
+      mGuardFill.style.width = `${guard}%`;
+      l3Subtext.textContent = subtext;
+      window.CinemaCanvases.setAct7Meters(trust, alertLvl);
+      if (current === 6) window.CinemaAudio.playChime();
+    }, 340);
+  }
+
+  l3Form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = l3Input.value;
+    l3Input.value = '';
+    respondAsShen(val);
+  });
+
+  document.querySelectorAll('.l3-quick-prompts .quick-chip').forEach((chip) => {
+    chip.addEventListener('click', () => respondAsShen(chip.dataset.say));
+  });
+
+  // L4 Parallel Universe Fate Branches & Ticket Copy
+  const fateMap = {
+    escape: {
+      tag: 'YOUR TIMELINE // 平行隐藏结局 A · 仅 14.3% 玩家解锁',
+      title: '01:08 · 截断信号，带她从暴雨十六铺渡口脱身',
+      desc: '因为你提前识破毒酒并赢得沈疏影信任，她放弃了赴死计划。你们用假电报调虎离山，在午夜汽笛声中改写了整个上海滩的命运走向。',
+      headline: '“她活下来了，因为你推开了那扇门。”',
+      no: 'NO. 2026-0419',
+      peers: '14,280'
+    },
+    double: {
+      tag: 'YOUR TIMELINE // 稀有隐藏结局 B · 仅 6.8% 玩家解锁',
+      title: '01:12 · 反杀二楼幕后黑手，反客为主接管电台',
+      desc: '你借力打力引巡捕房与二楼枪手正面火拼，趁乱反制真凶，用百乐门地下电台发出了真正改写战局的密电。',
+      headline: '“你没有逃离剧本，你接管了整座片场。”',
+      no: 'NO. 2026-0882',
+      peers: '6,812'
+    },
+    sacrifice: {
+      tag: 'YOUR TIMELINE // 史诗传奇结局 C · 仅 3.1% 玩家解锁',
+      title: '01:15 · 你披上风衣替她引开追兵，她把歌名改成了你的代号',
+      desc: '沈疏影带着真密电安全渡江；十年后，每一座进入《雾锁百乐门》的新世界里，酒保都会向后来者提起那位暴雨夜的无名客。',
+      headline: '“你成了这座世界里被传颂十年的传说。”',
+      no: 'NO. 2026-0031',
+      peers: '3,104'
+    }
+  };
+  let activeFateKey = 'escape';
+
+  const fateBtns = document.querySelectorAll('[data-fate]');
+  fateBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      stopAutoplay();
+      activeFateKey = b.dataset.fate;
+      fateBtns.forEach((x) => x.classList.toggle('is-selected', x === b));
+      const f = fateMap[activeFateKey];
+      document.getElementById('l4-branch-tag').textContent = f.tag;
+      document.getElementById('l4-branch-title').textContent = f.title;
+      document.getElementById('l4-branch-desc').textContent = f.desc;
+      document.getElementById('ticket-headline').textContent = f.headline;
+      document.getElementById('ticket-id').textContent = f.no;
+      document.getElementById('ticket-peers').textContent = f.peers;
+      window.CinemaAudio.playChime();
+    });
+  });
+
+  document.getElementById('btn-copy-ticket').addEventListener('click', async () => {
+    const f = fateMap[activeFateKey];
+    const txt = `【AI 可探索短剧世界 · 平行命运凭证 ${f.no}】\n世界：《雾锁百乐门 · 1937》\n我的命运改写：${f.title}\n铭文：${f.headline}`;
+    const ok = await safeCopyText(txt);
+    window.CinemaAudio.playChime();
+    showToast(ok ? '平行命运凭证已复制，可直接分享至社群' : '当前环境限制自动写入剪贴板，请直接框选凭证文字复制');
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 09: WORLD FACTORY BOOK SHELF
+     ------------------------------------------------------------------------ */
+  const worlds = [
+    {
+      tag: 'WORLD VOL.01 // 样板旗舰 · 民国谍战',
+      desc: '《雾锁百乐门》：以 1937 雨夜爵士舞厅为密闭情绪熔炉，7 名各怀鬼胎的 AI 角色实时互动。观众可从 L1 爽看起步，随时升维入局改写歌女与情报网命运。',
+      days: '首作底座',
+      reuse: '100% 沉淀'
+    },
+    {
+      tag: 'WORLD VOL.02 // 赛博东方豪门悬疑',
+      desc: '《霓虹继承者》：百亿家族掌门离奇身亡的雨夜摩天塔，9 位继承人各自握着秘密账本。直接复用底层角色心智与 L1-L4 交互架构，像换剧本杀本子一样极速上线。',
+      days: '7 天',
+      reuse: '92%'
+    },
+    {
+      tag: 'WORLD VOL.03 // 盛唐暗黑权谋',
+      desc: '《长安十二夜》：大雪封城的朱雀大街，鱼符失窃案牵扯朝堂暗涌。轻量化图生古风灯影空间 + 权谋提示词护栏，每一周目都是全新的长安变局。',
+      days: '6 天',
+      reuse: '94%'
+    },
+    {
+      tag: 'WORLD VOL.04 // 暴风公海密室逃杀',
+      desc: '《零号游轮》：失联 48 小时的公海复古邮轮，8 位身份成谜的乘客实时形成动态猜疑链，极易在社交平台引爆“你活过第几小时”的全民二创讨论。',
+      days: '5 天',
+      reuse: '95%'
+    }
+  ];
+
+  const worldCards = document.querySelectorAll('.world-book');
+  worldCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const i = Number(card.dataset.world);
+      worldCards.forEach((c) => c.classList.remove('is-selected'));
+      card.classList.add('is-selected');
+      document.getElementById('s9-d-tag').textContent = worlds[i].tag;
+      document.getElementById('s9-d-desc').textContent = worlds[i].desc;
+      document.getElementById('s9-d-days').textContent = worlds[i].days;
+      document.getElementById('s9-d-reuse').textContent = worlds[i].reuse;
+      window.CinemaAudio.playTick(600 + i * 50);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     ACT 10 & EXECUTIVE BRIEF MODAL
+     ------------------------------------------------------------------------ */
+  const briefModal = document.getElementById('brief-modal');
+  function openBrief() {
+    stopAutoplay();
+    briefModal.classList.add('is-open');
+    window.CinemaAudio.playTick(700);
+  }
+  function closeBrief() {
+    briefModal.classList.remove('is-open');
+  }
+
+  document.getElementById('btn-brief').addEventListener('click', openBrief);
+  document.getElementById('btn-finale-brief').addEventListener('click', openBrief);
+  document.getElementById('btn-close-brief').addEventListener('click', closeBrief);
+  document.getElementById('btn-close-brief-2').addEventListener('click', closeBrief);
+  briefModal.addEventListener('click', (e) => { if (e.target === briefModal) closeBrief(); });
+
+  document.getElementById('btn-finale-replay').addEventListener('click', () => {
+    startAutoplay(true);
+    showToast('正在从幕 01 开启自动电影放映');
+  });
+  document.getElementById('btn-finale-stage').addEventListener('click', () => {
+    stopAutoplay();
+    goTo(6);
+  });
+
+  const markdownPitch = `# 《最后一条竖屏短剧》——AI 可探索短剧世界核心提案
+
+## 1. 行业痛点：强情绪快餐留不住记忆与复利
+短剧是当前中国唯一高热的内容蓝海，但早期粗制滥造、短平快，靠强情绪刺激让人欲罢不能，却像短视频一样阅后即焚，无法沉淀为经典社会谈资，也无法衍生出“明星”这样的长期升值符号。
+
+## 2. 哲学洞察：人是一切社会关系的总和
+在虚假内容泛滥的 AI 时代，若画面与行为总带着破绽不断提醒观众“这是假的”，观众终将失去兴趣；人的自我价值由社会决定，没有同属性社群的共鸣，人无法证明自我价值，只会走向崩溃。
+
+## 3. 两条被否决的弯路
+- 否决 A（精品 AI 短剧绑定现实个人）：AI 速度太快，纯真人绑定追不上迭代。
+- 否决 B（传统弹窗式交互短剧）：关键节点弹窗二选一，选错即死、选对续播——典型的“两全不其美”，既破坏了短剧短平快的强情绪冲击，又没有建立真正的沉浸感与自由互动。
+
+## 4. 新物种定义：沉浸度拉满的 AI 动态剧本杀世界
+- 非重度传统游戏，但具备探索自由与高沉浸剧本杀体验；
+- 资产平权（Banana 3 等图生世界资产）：不卷 3A 级过度精细，专注氛围、光影与戏剧张力；
+- 灵魂平权（高智商 LLM + API + 训练与提示词护栏）：赋予世界与角色“受控的自主性”——有活人感，但不失控。
+
+## 5. 产品架构：四层渐进式沉浸光谱
+- L1 纯观看：零门槛保住强情绪冲击与大众流量；
+- L2 半沉浸式：自由切镜、偷听隐藏暗线、触发轻度干预；
+- L3 完全沉浸：以真实角色推门入局，与自主 AI 角色自由对话博弈；
+- L4 完美融入 · 改写命运：改写角色结局并生成平行宇宙留痕凭证，反向引爆同好社群谈资与数字明星资产复利。
+
+## 6. 工业化飞轮
+跑通第一座世界底座后，发挥 AI 优势像剧本杀本子一样高速量产全新世界观——又快、又多、又更好。`;
+
+  document.getElementById('btn-copy-brief').addEventListener('click', async () => {
+    const ok = await safeCopyText(markdownPitch);
+    window.CinemaAudio.playChime();
+    showToast(ok ? '完整 Markdown 商业路演摘要已复制到剪贴板' : '当前环境限制自动写入剪贴板，请直接框选正文复制');
+  });
+})();
+
+</script>
+</body>
+</html>
