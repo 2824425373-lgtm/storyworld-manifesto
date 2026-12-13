@@ -538,7 +538,18 @@ body.theme-stone #bottom-chrome {
   width: 274px;
   height: min(480px, 68vh);
   margin: 0 auto;
+  border-radius: 30px;
+  background: #141418;
+  border: 7px solid #26262E;
+  box-shadow: 0 28px 65px rgba(0,0,0,0.22);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 15px 18px;
+  color: #fff;
   cursor: pointer;
+  transition: transform 0.35s var(--ease-cinema), box-shadow 0.35s ease, opacity 0.55s ease, filter 0.55s ease;
 }
 .tacky-phone:hover {
   transform: translateY(-3px) scale(1.015);
@@ -558,18 +569,6 @@ body.theme-stone #bottom-chrome {
   border: 1px dashed rgba(255, 228, 77, 0.55);
   border-radius: 99px;
   padding: 4px 10px;
-}
-  border-radius: 30px;
-  background: #141418;
-  border: 7px solid #26262E;
-  box-shadow: 0 28px 65px rgba(0,0,0,0.22);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 15px 18px;
-  color: #fff;
-  transition: transform 0.75s var(--ease-cinema), opacity 0.55s ease, filter 0.55s ease;
 }
 #scene-1.is-shattered .tacky-phone {
   transform: scale(1.38) rotate(-5deg);
@@ -767,7 +766,8 @@ body.theme-stone #bottom-chrome {
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
   padding: 13px 26px;
   border-radius: 6px;
   cursor: pointer;
@@ -2268,7 +2268,7 @@ body.theme-stone #bottom-chrome {
   .tacky-ep { font-size: 10px; padding: 2px 8px; margin-bottom: 8px; }
   .tacky-title { font-size: 18px; line-height: 1.24; margin-bottom: 8px; }
   .tacky-danmaku { padding-right: 0; gap: 5px; margin-top: 8px; font-size: 10.5px; }
-  .tacky-rail { right: 8px; bottom: 48px; gap: 8px; font-size: 9.5px; }
+  .tacky-rail { right: 8px; bottom: 84px; gap: 7px; font-size: 9.5px; }
   .tacky-rail-icon { width: 26px; height: 26px; font-size: 11.5px; }
   .s1-type-wrap { min-height: 82px; margin: 10px 0 14px; }
   .s1-headline { font-size: 25px; }
@@ -2307,7 +2307,8 @@ body.theme-stone #bottom-chrome {
   .autonomy-labels { font-size: 10px; }
 
   /* Act 07 mobile viewport — natural height, zero clipping */
-  .tier-switcher { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .tier-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 100%; }
+  .tier-btn { min-width: 0; padding: 7px 10px; }
   .s7-viewport { height: auto; min-height: 410px; overflow: visible; }
   .s7-layer.is-active { position: relative; min-height: 410px; padding: 14px; }
   .l1-layer.is-active { min-height: 360px; padding-top: 64px; padding-bottom: 64px; gap: 14px; }
