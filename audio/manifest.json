@@ -1,0 +1,185 @@
+{
+  "clips": [
+    {
+      "id": "a1_m1",
+      "act": 0,
+      "track": "main",
+      "speaker": "苏承安 · 纨绔表哥",
+      "text": "哟，这不是以前风光无限的苏家姑爷吗？怎么，现在连十两银子都拿不出来了？",
+      "file": "audio/a1_m1.mp3",
+      "duration": 7.01,
+      "bytes": 56676
+    },
+    {
+      "id": "a1_m2",
+      "act": 0,
+      "track": "main",
+      "speaker": "苏承安 · 纨绔表哥",
+      "text": "哈哈哈哈！你们看他现在这副跪地讨食的样子，哪还有半点苏家姑爷的体面！",
+      "file": "audio/a1_m2.mp3",
+      "duration": 6.36,
+      "bytes": 51452
+    },
+    {
+      "id": "a1_m3",
+      "act": 0,
+      "track": "main",
+      "speaker": "宁渊 · 第一视角内心",
+      "text": "雨灌进袖口，手背在靴底渗血。可真正刺骨的，是满院子没一个人敢抬头看我。",
+      "file": "audio/a1_m3.mp3",
+      "duration": 8.14,
+      "bytes": 65662
+    },
+    {
+      "id": "a1_b1",
+      "act": 0,
+      "track": "bystander",
+      "speaker": "廊下暗线 · 苏府大管家（低语）",
+      "text": "小声点，别真把他的手踩废了。大少爷交代过，今夜逼他颜面扫地，只为逼他交出旧布行的印鉴！",
+      "file": "audio/a1_b1.mp3",
+      "duration": 9.02,
+      "bytes": 72767
+    },
+    {
+      "id": "a2_m1",
+      "act": 1,
+      "track": "main",
+      "speaker": "苏镇远 · 苏家家主",
+      "text": "苏家这些年给你铺子，给你银子，给你人脉！结果苏氏布行到你手里，竟然赔得一干二净！",
+      "file": "audio/a2_m1.mp3",
+      "duration": 8.16,
+      "bytes": 65871
+    },
+    {
+      "id": "a2_m2",
+      "act": 1,
+      "track": "main",
+      "speaker": "苏镇远 · 苏家家主",
+      "text": "城南菜市口，还剩一个卖皮蛋的小摊。拿着地契滚出苏府，以后就靠卖皮蛋养活你自己吧！",
+      "file": "audio/a2_m2.mp3",
+      "duration": 9.41,
+      "bytes": 75902
+    },
+    {
+      "id": "a2_b1",
+      "act": 1,
+      "track": "bystander",
+      "speaker": "屏风暗线 · 大房心腹（低语）",
+      "text": "快把这本真账全烧干净！布行亏空的三万两全是大房挪走的，今夜烧完，这口黑锅宁渊背定了！",
+      "file": "audio/a2_b1.mp3",
+      "duration": 8.74,
+      "bytes": 70469
+    },
+    {
+      "id": "a3_m1",
+      "act": 2,
+      "track": "main",
+      "speaker": "宁渊 · 你",
+      "text": "赵兄，恭喜高升，今夜落难至此，特来借步一叙。",
+      "file": "audio/a3_m1.mp3",
+      "duration": 4.94,
+      "bytes": 40167
+    },
+    {
+      "id": "a3_m2",
+      "act": 2,
+      "track": "main",
+      "speaker": "赵明远 · 昔日故交",
+      "text": "哎呀宁兄，真不巧！今日府上来了不少贵客，实在，没有多余的位置了！",
+      "file": "audio/a3_m2.mp3",
+      "duration": 6.65,
+      "bytes": 53750
+    },
+    {
+      "id": "a3_m3",
+      "act": 2,
+      "track": "main",
+      "speaker": "宁渊 · 你",
+      "text": "……那就不打扰赵兄了。",
+      "file": "audio/a3_m3.mp3",
+      "duration": 2.23,
+      "bytes": 18433
+    },
+    {
+      "id": "a3_b1",
+      "act": 2,
+      "track": "bystander",
+      "speaker": "后巷暗线 · 苏府管事（低语）",
+      "text": "赵大人收好这份红封。大少爷放了话，江宁城里谁敢收留宁渊半宿，就是跟苏家大房作对！",
+      "file": "audio/a3_b1.mp3",
+      "duration": 9.14,
+      "bytes": 73812
+    },
+    {
+      "id": "a4_m1",
+      "act": 3,
+      "track": "main",
+      "speaker": "苏清婉 · 妻子",
+      "text": "如今你连苏氏布行都没了。我继续留在你身边，只会让你压力更大。难道你真打算，让我以后陪你在街边卖皮蛋吗？",
+      "file": "audio/a4_m1.mp3",
+      "duration": 12.07,
+      "bytes": 97218
+    },
+    {
+      "id": "a4_m2",
+      "act": 3,
+      "track": "main",
+      "speaker": "苏清婉 · 妻子",
+      "text": "如果有一天，你还能重新在江宁站起来，我们，或许还可以再见。",
+      "file": "audio/a4_m2.mp3",
+      "duration": 6.65,
+      "bytes": 53750
+    },
+    {
+      "id": "a4_b1",
+      "act": 3,
+      "track": "bystander",
+      "speaker": "门后暗线 · 苏清婉（哽咽低语）",
+      "text": "快！趁雨从后墙塞进城南旧摊门缝！大房逼我演这场绝情戏，真账副本和印鉴全在这封密信里，一定要交到宁渊手里！",
+      "file": "audio/a4_b1.mp3",
+      "duration": 11.59,
+      "bytes": 93247
+    },
+    {
+      "id": "end_grit",
+      "act": 4,
+      "track": "ending",
+      "speaker": "宁渊 · 隐忍蛰伏结局",
+      "text": "树倒猢狲散。没想到落魄一次，倒让我看清了所有人！今夜这笔账，我会连本带利讨回来。",
+      "file": "audio/end_grit.mp3",
+      "duration": 9.17,
+      "bytes": 73812
+    },
+    {
+      "id": "end_tableflip",
+      "act": 4,
+      "track": "ending",
+      "speaker": "宁渊 · 暗线掀桌真结局",
+      "text": "关什么门！三万两亏空是谁挪的，屏风后烧的又是哪本真账？苏承安，今夜该跪在这青石板上的，是你！",
+      "file": "audio/end_tableflip.mp3",
+      "duration": 9.72,
+      "bytes": 78410
+    },
+    {
+      "id": "end_wife_react",
+      "act": 4,
+      "track": "ending",
+      "speaker": "苏清婉 · 含泪回眸",
+      "text": "宁渊……你竟然全都知道了！那封真账密信，我一直替你守着！",
+      "file": "audio/end_wife_react.mp3",
+      "duration": 6.41,
+      "bytes": 51869
+    },
+    {
+      "id": "end_blocked",
+      "act": 4,
+      "track": "ending",
+      "speaker": "苏承安 · 无证受阻",
+      "text": "凭空血口喷人？来人，把他轰出去！没抓到实证之前，你连这道门槛都踏不进来！",
+      "file": "audio/end_blocked.mp3",
+      "duration": 8.09,
+      "bytes": 65244
+    }
+  ],
+  "totalBytes": 1158511
+}

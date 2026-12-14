@@ -2,244 +2,922 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="《换你上场》——AI 可探索短剧世界概念演讲宣传片：第一视角强切（主角/配角/龙套）× 社交强化 × 动态剧本杀宇宙。" />
-  <meta property="og:type" content="video.other" />
-  <meta property="og:title" content="《换你上场》· AI 可探索短剧世界概念宣传片" />
-  <meta property="og:description" content="别再站在屏幕外面看戏了。把短剧做成一座能走进去的活世界——第一视角强切冲突与十万人社交强化。" />
-  <meta name="theme-color" content="#08090D" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090D'/%3E%3Cpolygon points='24,18 50,32 24,46' fill='%23EE4236'/%3E%3C/svg%3E" />
-  <title>《换你上场》· AI 可探索短剧世界概念宣传片</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>《雨夜苏府》· 第一视角三机位可探索短剧世界实机体验</title>
   <style>
     :root {
-      --serif: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "Songti SC", "SimSun", Georgia, serif;
-      --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
-      --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-      --red: #EE4236;
-      --gold: #E6B566;
-      --bg: #08090D;
-      --paper: #F4EFE6;
+      --bg: #05070c;
+      --gold: #eab95b;
+      --gold-soft: rgba(234, 185, 91, 0.25);
+      --crimson: #c92a2a;
+      --emerald: #4ade80;
+      --text: #f4efe6;
+      --muted: #9aa3b2;
+      --glass: rgba(10, 13, 21, 0.72);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 50% 0%, #191318 0%, #08090D 58%);
-      color: var(--paper);
-      font-family: var(--sans);
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: clamp(22px, 4vw, 48px) clamp(16px, 4vw, 32px) 72px;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .brand {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 12px rgba(238, 66, 54, 0.8);
-    }
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 4.4vw, 52px);
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    h1 span { color: var(--red); }
-    .subtitle {
-      font-size: clamp(14px, 1.5vw, 17px);
-      color: rgba(244, 239, 230, 0.78);
-      max-width: 780px;
-      margin-bottom: 24px;
-    }
-    .theater {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #020204;
-      border: 1px solid rgba(230, 181, 102, 0.34);
-      border-radius: 12px;
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 25%, #121826 0%, #05070c 72%);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      user-select: none;
     }
-    video {
+
+    /* Desktop Cinema Wrapper: Centered 9:16 Phone Theater + Optional Right Director Deck */
+    .shell {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px;
+    }
+
+    .stage-frame {
+      position: relative;
+      height: min(94vh, 920px);
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #04060a;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(234, 185, 91, 0.22);
+      touch-action: none;
+    }
+
+    body.capture-mode .shell { padding: 0; gap: 0; }
+    body.capture-mode .side-deck { display: none !important; }
+    body.capture-mode .stage-frame {
+      width: 100vw; height: 100vh;
+      max-height: none; aspect-ratio: auto;
+      border-radius: 0; box-shadow: none;
+    }
+    body.capture-mode .audio-unlock-pill,
+    body.capture-mode .timeline-row { display: none !important; }
+
+    canvas#webgl {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: contain;
-      background: #020204;
+      cursor: grab;
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-top: 18px;
-      padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px;
+    canvas#webgl:active { cursor: grabbing; }
+
+    /* Atmospheric Overlays inside 9:16 Frame */
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(3, 5, 10, 0.78) 100%);
+      transition: background 0.25s ease;
     }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      appearance: none;
-      text-decoration: none;
-      border: 1px solid rgba(244, 239, 230, 0.32);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--paper);
-      padding: 9px 18px;
-      border-radius: 7px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .vignette.bystander {
+      background: radial-gradient(ellipse at 54% 48%, transparent 32%, rgba(2, 4, 8, 0.90) 92%);
     }
-    .btn:hover { border-color: var(--gold); color: var(--gold); }
-    .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-    .btn.primary:hover { background: #ff5246; color: #fff; }
-    .meta-note {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: rgba(244, 239, 230, 0.62);
+    .pain-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 55%, transparent 30%, rgba(185, 22, 22, 0.75) 100%);
+      opacity: 0;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-top: 28px;
+    .shutter-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: #020306;
+      opacity: 0;
     }
-    .card {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(230, 181, 102, 0.2);
-      border-top: 2px solid var(--gold);
-      border-radius: 8px;
-      padding: 18px;
+
+    /* Top Minimal HUD */
+    .top-hud {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 10; pointer-events: none;
     }
-    .card strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 17px;
+    .badge-group { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .cam-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+    }
+    .cam-pill .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 1.6s infinite;
+    }
+    .cam-pill.mode-cam .dot { background: #60a5fa; box-shadow: 0 0 10px #60a5fa; }
+    .cam-pill.mode-bystander {
+      border-color: rgba(234, 185, 91, 0.65);
       color: var(--gold);
-      margin-bottom: 6px;
     }
-    .card p { font-size: 13.5px; color: rgba(244, 239, 230, 0.82); }
-    details {
-      margin-top: 24px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 16px 20px;
+    .cam-pill.mode-bystander .dot { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+
+    .clue-pill {
+      padding: 6px 10px; border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(234, 185, 91, 0.35);
+      font-size: 12px; color: var(--gold); font-weight: 600;
+      backdrop-filter: blur(10px);
     }
-    summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 14.5px;
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: var(--glass); color: var(--text);
+      font-size: 14px; cursor: pointer; pointer-events: auto;
+      display: grid; place-items: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s, border-color 0.2s;
     }
-    .script-text {
-      margin-top: 14px;
-      font-size: 14px;
-      color: rgba(244, 239, 230, 0.84);
+    .icon-btn:hover { border-color: var(--gold); transform: scale(1.06); }
+
+    /* Audio Unlock Whisper Banner (Zero-blocker!) */
+    .audio-unlock-pill {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      z-index: 18;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(185, 28, 28, 0.88);
+      border: 1px solid rgba(255, 220, 170, 0.45);
+      color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      animation: floatGentle 2.2s ease-in-out infinite;
+    }
+    .audio-unlock-pill.hidden { display: none; }
+
+    /* Bystander Role & Clue Toast */
+    .clue-toast {
+      position: absolute; top: 62px; left: 14px; right: 14px;
+      z-index: 16; pointer-events: none;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(18, 14, 8, 0.90);
+      border: 1px solid rgba(234, 185, 91, 0.78);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transform: translateY(-14px); opacity: 0;
+      transition: all 0.35s ease;
+    }
+    .clue-toast.show { transform: translateY(0); opacity: 1; }
+    .clue-toast-title { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 3px; }
+    .clue-toast-desc { font-size: 12px; color: #f5efe6; line-height: 1.45; }
+
+    /* Capture mode top banner for MP4 showcase */
+    .capture-banner {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      z-index: 15; display: none;
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(15, 11, 7, 0.86);
+      border: 1px solid rgba(234, 185, 91, 0.78);
+      color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: 1px;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+
+    /* RIGHT-EDGE THUMB DOCK: THREE PERSPECTIVE SWITCHERS! */
+    .pov-dock {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-54%);
+      z-index: 14;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .pov-btn {
+      position: relative;
+      width: 66px;
+      padding: 9px 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 11, 18, 0.72);
+      backdrop-filter: blur(10px);
+      color: #d6dbe5;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+    .pov-btn .ico { font-size: 17px; line-height: 1; }
+    .pov-btn .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .pov-btn .sub { font-size: 9px; color: var(--muted); }
+    .pov-btn:hover { border-color: rgba(234, 185, 91, 0.55); transform: translateX(-2px); }
+    .pov-btn.active {
+      background: linear-gradient(155deg, rgba(185, 28, 28, 0.88), rgba(95, 16, 16, 0.92));
+      border-color: rgba(255, 214, 150, 0.75);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(201, 42, 42, 0.55);
+    }
+    .pov-btn.active .sub { color: rgba(255, 235, 200, 0.92); }
+    .pov-btn.bystander-btn.active {
+      background: linear-gradient(155deg, rgba(168, 118, 24, 0.92), rgba(76, 48, 10, 0.94));
+      box-shadow: 0 0 24px rgba(234, 185, 91, 0.52);
+    }
+    .secret-ping {
+      position: absolute; top: -4px; right: -4px;
+      padding: 1px 5px; border-radius: 999px;
+      background: var(--gold); color: #1a1004;
+      font-size: 9px; font-weight: 800;
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulse 1.4s infinite;
+    }
+
+    /* Bottom Subtitle + Interactive Overlay Area */
+    .bottom-hud {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      z-index: 12;
+      padding: 36px 16px 14px;
+      background: linear-gradient(to top, rgba(4, 6, 11, 0.96) 0%, rgba(4, 6, 11, 0.72) 62%, transparent 100%);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .act-chip-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--muted);
+    }
+    .act-title-tag { color: var(--gold); font-weight: 700; letter-spacing: 0.6px; }
+    .drag-hint { opacity: 0.78; font-size: 10px; }
+
+    .subtitle-box {
+      min-height: 70px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    }
+    .speaker-name {
+      font-size: 12px; font-weight: 700; color: #f2c879; letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+    .subtitle-text {
+      font-size: 16px; font-weight: 700; line-height: 1.45; color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0,0,0,0.9);
+    }
+    .subtitle-box.whisper .speaker-name { color: #fcd34d; }
+    .subtitle-box.whisper .subtitle-text {
+      color: #fef3c7;
+      font-style: italic;
+      border-left: 3px solid var(--gold);
+      padding-left: 9px;
+    }
+
+    /* Live Character Reply Bubble (Free Speech AI Roleplay) */
+    .reply-card {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(16, 20, 32, 0.90);
+      border: 1px solid rgba(234, 185, 91, 0.48);
+      font-size: 12.5px; line-height: 1.5;
+    }
+    .reply-card.show { display: block; }
+    .reply-card .r-spk { color: var(--gold); font-weight: 700; margin-bottom: 2px; font-size: 11.5px; }
+
+    /* Climax Choices & Free-Speech Input */
+    .climax-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeUp 0.35s ease;
+    }
+    .climax-panel.show { display: flex; }
+    .choice-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(18, 22, 34, 0.88);
+      color: #f4efe6;
+      font-size: 13px; font-weight: 700; text-align: left;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .choice-btn:hover { border-color: var(--gold); background: rgba(34, 28, 22, 0.92); }
+    .choice-btn.gold-choice {
+      background: linear-gradient(135deg, rgba(180, 122, 22, 0.92), rgba(120, 52, 12, 0.94));
+      border-color: #fde68a;
+      color: #fffbeb;
+      box-shadow: 0 0 24px rgba(234, 185, 91, 0.45);
+    }
+    .choice-btn.locked { opacity: 0.55; border-style: dashed; }
+
+    .speech-form {
+      display: flex; gap: 6px;
+    }
+    .speech-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(8, 11, 18, 0.9);
+      color: #fff; font-size: 12.5px;
+      outline: none;
+    }
+    .speech-input:focus { border-color: var(--gold); }
+    .speech-send {
+      padding: 0 14px; border-radius: 10px;
+      border: none; background: var(--gold); color: #1c1204;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Post-Ending Social Amplification Wall */
+    .social-wall {
+      display: none;
+      position: absolute; inset: 0; z-index: 22;
+      background: rgba(5, 7, 13, 0.90);
+      backdrop-filter: blur(12px);
+      padding: 24px 18px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      animation: fadeUp 0.4s ease;
+    }
+    .social-wall.show { display: flex; }
+    .sw-kicker { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 1.5px; }
+    .sw-title { font-size: 22px; font-weight: 800; line-height: 1.25; }
+    .sw-desc { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+    .stat-bars { display: flex; flex-direction: column; gap: 10px; margin: 4px 0; }
+    .stat-row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .stat-head { display: flex; justify-content: space-between; color: #e2e8f0; }
+    .bar-bg { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #dc2626, #f59e0b); }
+    .bar-fill.gold { background: linear-gradient(90deg, #eab308, #fef08a); }
+    .sw-actions { display: flex; gap: 10px; margin-top: 6px; }
+    .sw-btn {
+      flex: 1; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .sw-btn.primary { background: var(--gold); color: #1a1003; border-color: var(--gold); }
+
+    /* Bottom Act Timeline Scrubber */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .act-seg {
+      position: relative;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      font-size: 10px; font-weight: 600;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .act-seg .fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+      background: rgba(234, 185, 91, 0.28);
+      pointer-events: none;
+    }
+    .act-seg span { position: relative; z-index: 1; }
+    .act-seg.active { border-color: rgba(234, 185, 91, 0.65); color: #fff; }
+    .act-seg.solved::after {
+      content: '✦'; position: absolute; right: 4px; top: 2px;
+      font-size: 9px; color: var(--gold);
+    }
+
+    /* Desktop Side Director Console (Hidden on Mobile!) */
+    .side-deck {
+      width: 340px;
+      max-height: min(94vh, 920px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(11, 15, 24, 0.82);
+      border: 1px solid rgba(234, 185, 91, 0.18);
+      backdrop-filter: blur(14px);
+    }
+    .deck-kicker { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; font-weight: 700; }
+    .deck-title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
+    .deck-sub { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+    .deck-box {
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .deck-box h3 { font-size: 12.5px; color: var(--gold); font-weight: 700; }
+    .mode-card {
+      padding: 8px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid transparent;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .mode-card:hover { border-color: rgba(234, 185, 91, 0.4); }
+    .mode-card.active { background: rgba(234, 185, 91, 0.12); border-color: var(--gold); }
+    .mode-card strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+    .mode-card p { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+    .clue-list { display: flex; flex-direction: column; gap: 6px; }
+    .clue-item {
+      padding: 8px 10px; border-radius: 9px;
+      font-size: 11.5px; line-height: 1.45;
+      background: rgba(0,0,0,0.32);
+      border: 1px dashed rgba(255,255,255,0.12);
+      color: var(--muted);
+    }
+    .clue-item.found {
+      border-style: solid;
+      border-color: rgba(234, 185, 91, 0.55);
+      background: rgba(234, 185, 91, 0.08);
+      color: #fef3c7;
+    }
+
+    .deck-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .deck-link {
+      flex: 1; text-align: center; text-decoration: none;
+      padding: 9px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(234, 185, 91, 0.4);
+      color: var(--gold); background: rgba(234, 185, 91, 0.08);
+    }
+    .deck-link:hover { background: rgba(234, 185, 91, 0.18); }
+
+    @media (max-width: 920px) {
+      .shell { padding: 0; gap: 0; }
+      .side-deck { display: none; }
+      .stage-frame {
+        width: 100vw; height: 100dvh; max-height: none;
+        aspect-ratio: auto; border-radius: 0; box-shadow: none;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -3px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <div class="brand"><span class="dot"></span><span>AI STORYWORLD CONCEPT FILM // 1080P</span></div>
-      <div class="meta-note">建议开启声音观看 · 结尾含第一视角冲突短剧</div>
+  <div class="shell">
+    <!-- 9:16 VERTICAL REAL-TIME 3D CINEMA STAGE -->
+    <div class="stage-frame" id="stageFrame">
+      <canvas id="webgl"></canvas>
+      <div class="vignette" id="vignette"></div>
+      <div class="pain-overlay" id="painOverlay"></div>
+      <div class="shutter-overlay" id="shutterOverlay"></div>
+
+      <!-- Top HUD -->
+      <div class="top-hud">
+        <div class="badge-group">
+          <div class="cam-pill" id="camBadge">
+            <span class="dot"></span>
+            <span id="camBadgeText">沉浸 · 第一视角</span>
+          </div>
+          <div class="clue-pill" id="clueCounter">暗线 0/4</div>
+        </div>
+        <div class="badge-group">
+          <button class="icon-btn" id="btnPlayPause" title="暂停 / 继续 (空格)">❚❚</button>
+          <button class="icon-btn" id="btnMute" title="静音 / 开启声音">🔊</button>
+        </div>
+      </div>
+
+      <!-- Instant Audio Unlock Floating Prompt -->
+      <button class="audio-unlock-pill" id="btnUnlockAudio">🔊 点击画面开启多角色配音与雨夜立体声</button>
+
+      <!-- Capture Banner (only shown in automated MP4 export) -->
+      <div class="capture-banner" id="captureBanner"></div>
+
+      <!-- Secret Clue Unlocked Toast -->
+      <div class="clue-toast" id="clueToast">
+        <div class="clue-toast-title" id="clueToastTitle"></div>
+        <div class="clue-toast-desc" id="clueToastDesc"></div>
+      </div>
+
+      <!-- RIGHT-SIDE THREE-PERSPECTIVE LIVE SWITCHER -->
+      <div class="pov-dock">
+        <button class="pov-btn active" id="btnPov" data-cam="pov">
+          <span class="ico">👁</span>
+          <span class="lbl">沉浸视角</span>
+          <span class="sub">第一人称</span>
+        </button>
+        <button class="pov-btn" id="btnCam" data-cam="cam">
+          <span class="ico">🎬</span>
+          <span class="lbl">摄像机</span>
+          <span class="sub">第三人称</span>
+        </button>
+        <button class="pov-btn bystander-btn" id="btnBystander" data-cam="bystander">
+          <span class="secret-ping" id="secretPing">暗线</span>
+          <span class="ico">🕵</span>
+          <span class="lbl">路人视角</span>
+          <span class="sub" id="bystanderSub">第二视角</span>
+        </button>
+      </div>
+
+      <!-- BOTTOM CINEMA SUBTITLES + CLIMAX INTERACTION + TIMELINE -->
+      <div class="bottom-hud">
+        <div class="act-chip-row">
+          <span class="act-title-tag" id="actTitleTag">第一幕 · 雨院踩手</span>
+          <span class="drag-hint">拖动画面可环顾 3D 现场</span>
+        </div>
+
+        <div class="subtitle-box" id="subtitleBox">
+          <div class="speaker-name" id="speakerName">苏承安 · 纨绔表哥</div>
+          <div class="subtitle-text" id="subtitleText">“哟，这不是以前风光无限的苏家姑爷吗？怎么，现在连十两银子都拿不出来了？”</div>
+        </div>
+
+        <!-- Live Free-Speech Character Response Card -->
+        <div class="reply-card" id="replyCard">
+          <div class="r-spk" id="replySpeaker"></div>
+          <div id="replyText"></div>
+        </div>
+
+        <!-- Climax Interactive Decisions & Free-Text Intervention -->
+        <div class="climax-panel" id="climaxPanel">
+          <button class="choice-btn gold-choice" id="btnChoiceFlip">
+            <span>⚡ 亮出路人视角截获的暗线铁证 · 雨夜掀桌！</span>
+            <span id="flipBadge">已解锁</span>
+          </button>
+          <button class="choice-btn" id="btnChoiceGrit">
+            <span>✊ 攥碎地契 · 隐忍退场（原版蛰伏线）</span>
+            <span>→</span>
+          </button>
+          <button class="choice-btn" id="btnChoicePush">
+            <span>🚪 上前硬闯朱门 · 当面质问</span>
+            <span>→</span>
+          </button>
+          <form class="speech-form" id="speechForm">
+            <input class="speech-input" id="speechInput" type="text" placeholder="或直接开口说一句（如：我知道你是在演戏 / 真账谁烧的）..." maxlength="60" />
+            <button class="speech-send" type="submit">发话</button>
+          </form>
+        </div>
+
+        <!-- 4-Act Quick Jump Scrubber -->
+        <div class="timeline-row" id="timelineRow">
+          <button class="act-seg active" data-act="0"><div class="fill"></div><span>一 · 踩手</span></button>
+          <button class="act-seg" data-act="1"><div class="fill"></div><span>二 · 甩契</span></button>
+          <button class="act-seg" data-act="2"><div class="fill"></div><span>三 · 闭门</span></button>
+          <button class="act-seg" data-act="3"><div class="fill"></div><span>四 · 诀别</span></button>
+        </div>
+      </div>
+
+      <!-- POST-ENDING SOCIAL PERSPECTIVE HEATMAP OVERLAY -->
+      <div class="social-wall" id="socialWall">
+        <div class="sw-kicker">同夜入局者 · 社交视角热力壁</div>
+        <div class="sw-title" id="swTitle">你已改写《雨夜苏府》的命运</div>
+        <div class="sw-desc" id="swDesc">
+          同一场暴雨，同一个苏府门前。当十万人分别以主角、导演摄像机与墙角龙套的身份切入同一时空，真相不再靠弹幕猜，而由真实社群共同拼出。
+        </div>
+        <div class="stat-bars">
+          <div class="stat-row">
+            <div class="stat-head"><span>👁 全程停在第一人称 · 以为妻子真的绝情</span><span>78%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>🎬 切换第三人称摄像机 · 全局观影</span><span>34%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>🕵 切入路人视角截获密信 · 触发雨夜掀桌</span><span>16%</span></div>
+            <div class="bar-bg"><div class="bar-fill gold" style="width:16%"></div></div>
+          </div>
+        </div>
+        <div class="sw-actions">
+          <button class="sw-btn primary" id="btnReplay">↺ 换个视角重玩第一幕</button>
+          <button class="sw-btn" id="btnBackClimax">回到门前抉择</button>
+        </div>
+      </div>
     </div>
 
-    <h1>别再站在屏幕外面看戏了。<br />这一次，<span>换你上场。</span></h1>
-    <p class="subtitle">
-      把短剧做成一个能走进去的活世界：以第一视角强切进剧情（主角、配角、甚至端酒的龙套），在受控自主的动态剧本杀片场里改写角色命运，并让十万个活生生的人在真实社群里分享同一场雨夜的谈资。
-    </p>
+    <!-- DESKTOP DIRECTOR SIDE CONSOLE (Cleanly hidden on mobile) -->
+    <aside class="side-deck">
+      <div>
+        <div class="deck-kicker">REAL-TIME 3D STORY WORLD · 实机原型</div>
+        <h1 class="deck-title">《雨夜苏府》换你入局</h1>
+        <p class="deck-sub">
+          非扩散死视频，而是一座实时运转的 3D 短剧现场：开局 0 秒直接落入高压冲突，同一时刻在三台真实 3D 摄像机间自由切视角、偷听暗线阴谋，并亲手改写命运。
+        </p>
+      </div>
 
-    <div class="theater">
-      <video id="film" controls playsinline preload="metadata" poster="./poster.jpg">
-        <source src="./promo.mp4" type="video/mp4" />
-        你的浏览器暂不支持内置 MP4 播放，请点击下方按钮直接下载观看。
-      </video>
-    </div>
+      <div class="deck-box">
+        <h3>三视角实时切换（快捷键 1 / 2 / 3）</h3>
+        <div class="mode-card active" data-side-cam="pov">
+          <strong>1 · 沉浸视角（第一人称 POV）</strong>
+          <p>置身主角双眸与颤抖双手之中，直面踩手羞辱、展开地契、迎面关门与门前诀别，可拖动环顾与发话改命。</p>
+        </div>
+        <div class="mode-card" data-side-cam="cam">
+          <strong>2 · 摄像机视角（第三人称电影机位）</strong>
+          <p>抽离成精品短剧导演轨道机位，俯瞰雨夜青石板、人物阶层站位与红灯笼光影全局。</p>
+        </div>
+        <div class="mode-card" data-side-cam="bystander">
+          <strong>3 · 路人视角（第二视角 · 暗线龙套）</strong>
+          <p>钻进廊柱小厮、屏风丫鬟、卖伞老汉与门内护院的眼睛，实时撞破主角看不见的幕后交易与门后真情。</p>
+        </div>
+      </div>
 
-    <div class="actions">
-      <div class="btn-group">
-        <a class="btn primary" href="./promo.mp4" download="换你上场_AI短剧探索世界_概念宣传片.mp4">⬇ 下载高清离线 MP4</a>
-        <button class="btn" id="btn-jump-pov">⚡ 直跳结尾：第一视角冲突短剧 (02:07)</button>
+      <div class="deck-box">
+        <h3>已截获的暗线铁证（切换路人视角自动收集）</h3>
+        <div class="clue-list" id="sideClueList">
+          <div class="clue-item" data-clue="clue_bribe">① 廊下密谋 · 第一幕切路人视角解锁</div>
+          <div class="clue-item" data-clue="clue_ledger">② 焚毁真账 · 第二幕切路人视角解锁</div>
+          <div class="clue-item" data-clue="clue_carriage">③ 暗巷封口 · 第三幕切路人视角解锁</div>
+          <div class="clue-item" data-clue="clue_letter">④ 门后密信 · 第四幕切路人视角解锁</div>
+        </div>
       </div>
-      <span class="meta-note">1920×1080 Full HD · 多角色真人感配音 · 立体声电影音效</span>
-    </div>
 
-    <div class="grid">
-      <div class="card">
-        <strong>第一视角强切入戏</strong>
-        <p>不再隔着屏幕旁观。你可以是风暴中心的主角、暗处握着密电的配角，甚至是一个无人防备的端酒龙套。</p>
+      <div class="deck-links">
+        <a class="deck-link" href="./storyworld_vertical_demo.mp4" download="雨夜苏府_三视角第一人称实机短片.mp4">⬇ 下载 9:16 实机短片</a>
+        <a class="deck-link" href="./concept.html">📽 概念宣传片</a>
       </div>
-      <div class="card">
-        <strong>社交强化与真实谈资</strong>
-        <p>人是一切社会关系的总和。十万人用不同身份闯过同一个雨夜、为同一个角色的生死较劲，AI 搭台，真实的人把世界演活。</p>
-      </div>
-      <div class="card">
-        <strong>轻资产氛围 × 受控活人感</strong>
-        <p>不用死磕电影级重度建模，一张图撑起极致视觉氛围；大模型立好故事规矩，角色像活人一样自主思考而不失控。</p>
-      </div>
-      <div class="card">
-        <strong>四档沉浸 · 剧本杀式上新</strong>
-        <p>纯看戏 / 半入场 / 全沉浸 / 改写命运随心切换。跑通第一个世界底座，即可像剧本杀本子一样又快、又多、又好地持续上新。</p>
-      </div>
-    </div>
-
-    <details>
-      <summary>展开阅读完整演讲与冲突片台本</summary>
-      <div class="script-text">
-        <p><strong>开场：</strong>现在国内唯一还算火热的娱乐行当，大概就是短剧了。刷起来确实上头，三秒一个钩子，五秒一记耳光，量大管饱。可你摸着良心问自己一句：昨晚熬夜刷完那部剧，今天早上，你还记得主角叫什么吗？</p>
-        <p><strong>本质：</strong>记不住。它只喂你瞬时的情绪，留不下谈资，也养不出当年影视剧里那种真正有份量的明星。更要命的是，AI 跑得太快了。人是一切社会关系的总和——如果满眼都是藏不住破绽的假人假戏，又没有一群懂你的同类一起聊、一起疯，看久了，人只会空虚，甚至崩溃。</p>
-        <p><strong>否决两条笨路：</strong>我以前想过，把 AI 短剧做精，再把角色绑定给现实里的真人。后来直接毙了——AI 进化太快，这法子太慢。至于现在所谓的交互短剧？正演到最上头，啪，弹个窗口让你做选择题，选错就死，选对接着放录像。两头不靠：既毁了短剧短平快的爽感，又根本没把你真正请进戏里。</p>
-        <p><strong>新物种：</strong>所以，我想换一种玩法：直接把短剧做成一个能走进去的活世界。它不是高门槛的重度游戏，更像一座沉浸度拉满的动态剧本杀片场。不用死磕影视级精度，一张图就能撑起极致的氛围与视觉冲击；再接上大模型立好规矩，让角色像活人一样自己动、自己想，却绝不失控。想轻松，你就纯看戏；好奇了，能半沉浸到处逛；真正入迷了，推门进来完全沉浸，甚至亲手改写角色的命。</p>
-        <p><strong>两大杀手锏：</strong>第一，第一视角强切进剧情——你可以是风暴中心的主角，也可以是暗处握着秘密的配角，甚至只是一个端酒上菜的小龙套。第二，社交强化——当你和十万个活生生的人，用不同身份闯过同一个雨夜、为同一个角色的生死争得面红耳赤，走出来，你们就有了真正的谈资和同类。跑通第一个世界，就能像剧本杀的本子一样源源不断出新世界——又快，又多，还更好。</p>
-        <p><strong>第一视角冲突现场：</strong>“光听我说不够。现在，睁开你的眼。” ——（暴雨睁眼，身份：端酒龙套）—— 沈疏影贴耳低语：“手别抖。二楼包厢有枪指着你。三秒钟——这杯毒酒，你是递给他，还是泼在我脸上？” —— 二楼厉喝：“发什么愣？把酒端过来！” —— “别再站在屏幕外面看戏了。这一次，换你上场。”</p>
-      </div>
-    </details>
+    </aside>
   </div>
 
-  <script>
-    const video = document.getElementById('film');
-    document.getElementById('btn-jump-pov').addEventListener('click', () => {
-      const jump = () => {
-        video.currentTime = 127.62;
-        video.play().catch(() => {});
-      };
-      if (video.readyState >= 1) jump();
-      else {
-        video.addEventListener('loadedmetadata', jump, { once: true });
-        video.load();
+  <script type="module">
+    import { StoryWorldDirector, ACTS } from './js/director.js';
+
+    const params = new URLSearchParams(location.search);
+    const isCapture = params.get('capture') === '1';
+    if (isCapture) document.body.classList.add('capture-mode');
+
+    const canvas = document.getElementById('webgl');
+    const stageFrame = document.getElementById('stageFrame');
+    const vignette = document.getElementById('vignette');
+    const painOverlay = document.getElementById('painOverlay');
+    const shutterOverlay = document.getElementById('shutterOverlay');
+    const camBadge = document.getElementById('camBadge');
+    const camBadgeText = document.getElementById('camBadgeText');
+    const clueCounter = document.getElementById('clueCounter');
+    const actTitleTag = document.getElementById('actTitleTag');
+    const subtitleBox = document.getElementById('subtitleBox');
+    const speakerName = document.getElementById('speakerName');
+    const subtitleText = document.getElementById('subtitleText');
+    const bystanderSub = document.getElementById('bystanderSub');
+    const secretPing = document.getElementById('secretPing');
+    const btnUnlockAudio = document.getElementById('btnUnlockAudio');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnMute = document.getElementById('btnMute');
+    const climaxPanel = document.getElementById('climaxPanel');
+    const btnChoiceFlip = document.getElementById('btnChoiceFlip');
+    const flipBadge = document.getElementById('flipBadge');
+    const socialWall = document.getElementById('socialWall');
+    const swTitle = document.getElementById('swTitle');
+    const swDesc = document.getElementById('swDesc');
+    const clueToast = document.getElementById('clueToast');
+    const clueToastTitle = document.getElementById('clueToastTitle');
+    const clueToastDesc = document.getElementById('clueToastDesc');
+    const captureBanner = document.getElementById('captureBanner');
+    const replyCard = document.getElementById('replyCard');
+    const replySpeaker = document.getElementById('replySpeaker');
+    const replyText = document.getElementById('replyText');
+
+    const povButtons = document.querySelectorAll('.pov-btn');
+    const sideCards = document.querySelectorAll('.mode-card');
+    const actSegs = document.querySelectorAll('.act-seg');
+    const sideClueItems = document.querySelectorAll('.clue-item');
+
+    let toastTimer = null;
+    let socialShown = false;
+
+    function syncUI(snap) {
+      painOverlay.style.opacity = snap.painFlash.toFixed(3);
+      shutterOverlay.style.opacity = (snap.shutterFlash * 0.72).toFixed(3);
+
+      // Vignette & Cam Badge
+      vignette.classList.toggle('bystander', snap.camMode === 'bystander');
+      camBadge.className = 'cam-pill mode-' + snap.camMode;
+      camBadgeText.textContent =
+        snap.camMode === 'pov' ? '沉浸 · 第一视角' :
+        snap.camMode === 'cam' ? '摄像机 · 第三人称' :
+        `路人 · ${snap.bystanderRole}`;
+
+      clueCounter.textContent = `暗线 ${snap.cluesCount}/4`;
+      actTitleTag.textContent = snap.actTitle;
+      bystanderSub.textContent = snap.hasCurrentClue ? '已识破' : '暗线中';
+      secretPing.style.display = snap.hasCurrentClue ? 'none' : 'block';
+
+      // Active states on perspective docks
+      povButtons.forEach((b) => b.classList.toggle('active', b.dataset.cam === snap.camMode));
+      sideCards.forEach((c) => c.classList.toggle('active', c.dataset.sideCam === snap.camMode));
+
+      // Subtitles
+      subtitleBox.classList.toggle('whisper', Boolean(snap.subtitle.isWhisper));
+      speakerName.textContent = snap.subtitle.speaker;
+      subtitleText.textContent = snap.subtitle.text;
+
+      // Capture mode overlay banner
+      if (isCapture && snap.captureBanner) {
+        captureBanner.style.display = 'block';
+        captureBanner.textContent = snap.captureBanner;
+      } else {
+        captureBanner.style.display = 'none';
       }
+
+      // Play/pause button
+      btnPlayPause.textContent = snap.playing ? '❚❚' : '▶';
+
+      // Timeline segments
+      actSegs.forEach((seg, i) => {
+        seg.classList.toggle('active', i === snap.actIndex);
+        seg.classList.toggle('solved', snap.cluesList.includes(ACTS[i].clueId));
+        const fill = seg.querySelector('.fill');
+        if (i < snap.actIndex) fill.style.width = '100%';
+        else if (i > snap.actIndex) fill.style.width = '0%';
+        else fill.style.width = `${Math.min(100, (snap.actTime / snap.actDuration) * 100)}%`;
+      });
+
+      // Side clue list
+      sideClueItems.forEach((el, idx) => {
+        const act = ACTS[idx];
+        const found = snap.cluesList.includes(act.clueId);
+        el.classList.toggle('found', found);
+        if (found) {
+          el.textContent = `✦ ${act.clueName}：${act.clueDetail}`;
+        }
+      });
+
+      // Climax Panel visibility & Golden Choice lock state
+      const showClimax = snap.phase === 'climax' && !isCapture;
+      climaxPanel.classList.toggle('show', showClimax);
+      if (showClimax) {
+        if (snap.cluesCount > 0) {
+          btnChoiceFlip.classList.remove('locked');
+          btnChoiceFlip.classList.add('gold-choice');
+          flipBadge.textContent = `${snap.cluesCount}/4 铁证已就位`;
+        } else {
+          btnChoiceFlip.classList.add('locked');
+          btnChoiceFlip.classList.remove('gold-choice');
+          flipBadge.textContent = '先切路人视角拿线索';
+        }
+      }
+    }
+
+    const director = new StoryWorldDirector(canvas, {
+      onFrame: syncUI,
+      onStateChange: syncUI,
+      onAudioUnlock: () => btnUnlockAudio.classList.add('hidden'),
+      onClueUnlocked: (act, total) => {
+        clueToastTitle.textContent = `✦ 路人视角暗线截获 (${total}/4) · ${act.clueName}`;
+        clueToastDesc.textContent = act.clueDetail;
+        clueToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => clueToast.classList.remove('show'), 4600);
+      },
+      onEndingFinished: (snap) => {
+        if (socialShown || isCapture) return;
+        socialShown = true;
+        if (snap.endingType === 'tableflip') {
+          swTitle.textContent = '⚡ 触发真结局：雨夜掀桌改命！';
+          swDesc.textContent = `你不仅体验了主角的窒息第一视角，更切入路人视角截获了 ${snap.cluesCount}/4 条幕后暗线，成为仅占 16% 的破局者。`;
+        } else if (snap.endingType === 'blocked') {
+          swTitle.textContent = '🚪 信息差困境：无证被拒门外';
+          swDesc.textContent = '单靠第一视角，你永远只能看见对手演给你看的戏。试试切入右侧【路人视角】，偷听廊下与门后的真相！';
+        } else {
+          swTitle.textContent = '✊ 触发原版线：攥契蛰伏 · 三年之约';
+          swDesc.textContent = '你走完了主角视角最痛的雨夜。但如果你此刻切换一次【路人视角】，会发现妻子在朱门合拢后留给你的惊天秘密……';
+        }
+        socialWall.classList.add('show');
+      },
+    });
+
+    await director.init();
+    window.STORY_WORLD = director;
+    window.addEventListener('resize', () => director.resize());
+
+    // Any interaction unlocks stereo voices & foley seamlessly
+    const unlockOnce = () => director.unlockAudio();
+    btnUnlockAudio.addEventListener('click', (e) => { e.stopPropagation(); unlockOnce(); });
+    stageFrame.addEventListener('pointerdown', unlockOnce, { once: true });
+
+    // Perspective switching buttons (Right dock + Desktop side deck)
+    povButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockOnce();
+        director.setCameraMode(btn.dataset.cam);
+      });
+    });
+    sideCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        unlockOnce();
+        director.setCameraMode(card.dataset.sideCam);
+      });
+    });
+
+    // Act scrubber clicks
+    actSegs.forEach((seg) => {
+      seg.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockOnce();
+        socialShown = false;
+        socialWall.classList.remove('show');
+        replyCard.classList.remove('show');
+        director.jumpToAct(Number(seg.dataset.act));
+      });
+    });
+
+    // Play / Pause & Mute
+    btnPlayPause.addEventListener('click', (e) => {
+      e.stopPropagation();
+      unlockOnce();
+      director.togglePlay();
+    });
+    btnMute.addEventListener('click', (e) => {
+      e.stopPropagation();
+      unlockOnce();
+      const next = !director.audio.muted;
+      director.audio.setMuted(next);
+      btnMute.textContent = next ? '🔇' : '🔊';
+    });
+
+    // Climax choices
+    btnChoiceFlip.addEventListener('click', () => {
+      unlockOnce();
+      if (director.clues.size === 0) {
+        director.setCameraMode('bystander');
+        clueToastTitle.textContent = '🕵 已为你切入【门内路人视角】！';
+        clueToastDesc.textContent = '快看朱门背后的苏清婉——她正悄悄把真账密信与玉佩递向门房！';
+        clueToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => clueToast.classList.remove('show'), 4600);
+        director.collectCurrentClue();
+        return;
+      }
+      socialShown = false;
+      replyCard.classList.remove('show');
+      director.triggerEnding('tableflip');
+    });
+    document.getElementById('btnChoiceGrit').addEventListener('click', () => {
+      unlockOnce();
+      socialShown = false;
+      replyCard.classList.remove('show');
+      director.triggerEnding('grit');
+    });
+    document.getElementById('btnChoicePush').addEventListener('click', () => {
+      unlockOnce();
+      socialShown = false;
+      replyCard.classList.remove('show');
+      director.triggerEnding(director.clues.size > 0 ? 'tableflip' : 'blocked');
+    });
+
+    // Free-text character AI dialogue intervention
+    document.getElementById('speechForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      unlockOnce();
+      const inp = document.getElementById('speechInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const res = director.submitFreeSpeech(val);
+      if (res) {
+        replySpeaker.textContent = res.speaker;
+        replyText.textContent = res.reply;
+        replyCard.classList.add('show');
+      }
+      inp.value = '';
+    });
+
+    // Social Wall Replay buttons
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      socialShown = false;
+      socialWall.classList.remove('show');
+      replyCard.classList.remove('show');
+      director.jumpToAct(0);
+    });
+    document.getElementById('btnBackClimax').addEventListener('click', () => {
+      socialShown = false;
+      socialWall.classList.remove('show');
+      director.phase = 'climax';
+      director.endingType = null;
+      director.setCameraMode('pov', true);
+      syncUI(director.getSnapshot());
+    });
+
+    // Drag canvas to look around freely in 3D space!
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      director.nudgeLook(e.clientX - lastX, e.clientY - lastY);
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    // Keyboard shortcuts (1 = POV, 2 = Third-Person Cinema, 3 = Bystander, Space = Play/Pause)
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === '1') { unlockOnce(); director.setCameraMode('pov'); }
+      else if (e.key === '2') { unlockOnce(); director.setCameraMode('cam'); }
+      else if (e.key === '3') { unlockOnce(); director.setCameraMode('bystander'); }
+      else if (e.code === 'Space') { e.preventDefault(); unlockOnce(); director.togglePlay(); }
     });
   </script>
 </body>

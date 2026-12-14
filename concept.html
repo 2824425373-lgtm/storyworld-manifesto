@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="《换你上场》——AI 可探索短剧世界概念演讲宣传片：第一视角强切（主角/配角/龙套）× 社交强化 × 动态剧本杀宇宙。" />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="《换你上场》· AI 可探索短剧世界概念宣传片" />
+  <meta property="og:description" content="别再站在屏幕外面看戏了。把短剧做成一座能走进去的活世界——第一视角强切冲突与十万人社交强化。" />
+  <meta name="theme-color" content="#08090D" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090D'/%3E%3Cpolygon points='24,18 50,32 24,46' fill='%23EE4236'/%3E%3C/svg%3E" />
+  <title>《换你上场》· AI 可探索短剧世界概念宣传片</title>
+  <style>
+    :root {
+      --serif: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "Songti SC", "SimSun", Georgia, serif;
+      --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --red: #EE4236;
+      --gold: #E6B566;
+      --bg: #08090D;
+      --paper: #F4EFE6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #191318 0%, #08090D 58%);
+      color: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 48px) clamp(16px, 4vw, 32px) 72px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 12px rgba(238, 66, 54, 0.8);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.4vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--red); }
+    .subtitle {
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: rgba(244, 239, 230, 0.78);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .theater {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020204;
+      border: 1px solid rgba(230, 181, 102, 0.34);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #020204;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      appearance: none;
+      text-decoration: none;
+      border: 1px solid rgba(244, 239, 230, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--paper);
+      padding: 9px 18px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn.primary:hover { background: #ff5246; color: #fff; }
+    .meta-note {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: rgba(244, 239, 230, 0.62);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(230, 181, 102, 0.2);
+      border-top: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .card p { font-size: 13.5px; color: rgba(244, 239, 230, 0.82); }
+    details {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 14.5px;
+    }
+    .script-text {
+      margin-top: 14px;
+      font-size: 14px;
+      color: rgba(244, 239, 230, 0.84);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand"><span class="dot"></span><span>AI STORYWORLD CONCEPT FILM // 1080P</span></div>
+      <div class="meta-note">建议开启声音观看 · 结尾含第一视角冲突短剧</div>
+    </div>
+
+    <h1>别再站在屏幕外面看戏了。<br />这一次，<span>换你上场。</span></h1>
+    <p class="subtitle">
+      把短剧做成一个能走进去的活世界：以第一视角强切进剧情（主角、配角、甚至端酒的龙套），在受控自主的动态剧本杀片场里改写角色命运，并让十万个活生生的人在真实社群里分享同一场雨夜的谈资。
+    </p>
+
+    <div class="theater">
+      <video id="film" controls playsinline preload="metadata" poster="./poster.jpg">
+        <source src="./promo.mp4" type="video/mp4" />
+        你的浏览器暂不支持内置 MP4 播放，请点击下方按钮直接下载观看。
+      </video>
+    </div>
+
+    <div class="actions">
+      <div class="btn-group">
+        <a class="btn primary" href="./promo.mp4" download="换你上场_AI短剧探索世界_概念宣传片.mp4">⬇ 下载高清离线 MP4</a>
+        <button class="btn" id="btn-jump-pov">⚡ 直跳结尾：第一视角冲突短剧 (02:07)</button>
+      </div>
+      <span class="meta-note">1920×1080 Full HD · 多角色真人感配音 · 立体声电影音效</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <strong>第一视角强切入戏</strong>
+        <p>不再隔着屏幕旁观。你可以是风暴中心的主角、暗处握着密电的配角，甚至是一个无人防备的端酒龙套。</p>
+      </div>
+      <div class="card">
+        <strong>社交强化与真实谈资</strong>
+        <p>人是一切社会关系的总和。十万人用不同身份闯过同一个雨夜、为同一个角色的生死较劲，AI 搭台，真实的人把世界演活。</p>
+      </div>
+      <div class="card">
+        <strong>轻资产氛围 × 受控活人感</strong>
+        <p>不用死磕电影级重度建模，一张图撑起极致视觉氛围；大模型立好故事规矩，角色像活人一样自主思考而不失控。</p>
+      </div>
+      <div class="card">
+        <strong>四档沉浸 · 剧本杀式上新</strong>
+        <p>纯看戏 / 半入场 / 全沉浸 / 改写命运随心切换。跑通第一个世界底座，即可像剧本杀本子一样又快、又多、又好地持续上新。</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>展开阅读完整演讲与冲突片台本</summary>
+      <div class="script-text">
+        <p><strong>开场：</strong>现在国内唯一还算火热的娱乐行当，大概就是短剧了。刷起来确实上头，三秒一个钩子，五秒一记耳光，量大管饱。可你摸着良心问自己一句：昨晚熬夜刷完那部剧，今天早上，你还记得主角叫什么吗？</p>
+        <p><strong>本质：</strong>记不住。它只喂你瞬时的情绪，留不下谈资，也养不出当年影视剧里那种真正有份量的明星。更要命的是，AI 跑得太快了。人是一切社会关系的总和——如果满眼都是藏不住破绽的假人假戏，又没有一群懂你的同类一起聊、一起疯，看久了，人只会空虚，甚至崩溃。</p>
+        <p><strong>否决两条笨路：</strong>我以前想过，把 AI 短剧做精，再把角色绑定给现实里的真人。后来直接毙了——AI 进化太快，这法子太慢。至于现在所谓的交互短剧？正演到最上头，啪，弹个窗口让你做选择题，选错就死，选对接着放录像。两头不靠：既毁了短剧短平快的爽感，又根本没把你真正请进戏里。</p>
+        <p><strong>新物种：</strong>所以，我想换一种玩法：直接把短剧做成一个能走进去的活世界。它不是高门槛的重度游戏，更像一座沉浸度拉满的动态剧本杀片场。不用死磕影视级精度，一张图就能撑起极致的氛围与视觉冲击；再接上大模型立好规矩，让角色像活人一样自己动、自己想，却绝不失控。想轻松，你就纯看戏；好奇了，能半沉浸到处逛；真正入迷了，推门进来完全沉浸，甚至亲手改写角色的命。</p>
+        <p><strong>两大杀手锏：</strong>第一，第一视角强切进剧情——你可以是风暴中心的主角，也可以是暗处握着秘密的配角，甚至只是一个端酒上菜的小龙套。第二，社交强化——当你和十万个活生生的人，用不同身份闯过同一个雨夜、为同一个角色的生死争得面红耳赤，走出来，你们就有了真正的谈资和同类。跑通第一个世界，就能像剧本杀的本子一样源源不断出新世界——又快，又多，还更好。</p>
+        <p><strong>第一视角冲突现场：</strong>“光听我说不够。现在，睁开你的眼。” ——（暴雨睁眼，身份：端酒龙套）—— 沈疏影贴耳低语：“手别抖。二楼包厢有枪指着你。三秒钟——这杯毒酒，你是递给他，还是泼在我脸上？” —— 二楼厉喝：“发什么愣？把酒端过来！” —— “别再站在屏幕外面看戏了。这一次，换你上场。”</p>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const video = document.getElementById('film');
+    document.getElementById('btn-jump-pov').addEventListener('click', () => {
+      const jump = () => {
+        video.currentTime = 127.62;
+        video.play().catch(() => {});
+      };
+      if (video.readyState >= 1) jump();
+      else {
+        video.addEventListener('loadedmetadata', jump, { once: true });
+        video.load();
+      }
+    });
+  </script>
+</body>
+</html>
