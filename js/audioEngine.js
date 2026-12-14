@@ -1,17 +1,19 @@
 /**
  * Dual-Track Perspective-Aware Voice Acting + WebAudio Cinema Foley Engine.
- * - Seamlessly crossfades between Main Confrontation voices and Secret Bystander Whisper voices
- *   whenever the viewer switches perspective in real time!
- * - Procedural WebAudio rainstorm, thunder, coin clink, boot stomp, parchment whip, door knock/slam,
- *   camera shutter click, and tension heartbeat (zero external SFX dependencies).
+ * Hardened against iOS Safari gesture restrictions, concurrent unlock races,
+ * decode retries, indoor rain persistence, and end-of-clip glitch offsets.
  */
 export class CinemaAudioEngine {
   constructor() {
     this.ctx = null;
     this.unlocked = false;
     this.muted = false;
+    this.isIndoor = false;
     this.manifest = {};
     this.buffers = new Map();
+    this.inflightFetches = new Map();
+    this._unlockPromise = null;
+    this._preloaded = false;
     this.activeMain = null;
     this.activeWhisper = null;
     this.mainGain = null;
@@ -19,12 +21,14 @@ export class CinemaAudioEngine {
     this.rainGain = null;
     this.masterGain = null;
     this.currentCam = 'pov';
+    this.inEnding = false;
     this.triggeredEvents = new Set();
     this.lastPlayedClip = new Map();
   }
 
   async loadManifest(url = './audio/manifest.json') {
     const res = await fetch(url);
+    if (!res.ok) return null;
     const data = await res.json();
     for (const c of data.clips || []) {
       this.manifest[c.id] = c;
@@ -33,64 +37,84 @@ export class CinemaAudioEngine {
   }
 
   async unlock() {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      this.ctx = new AC();
+    if (this.unlocked && this.ctx && this.ctx.state === 'running') return true;
+    if (this._unlockPromise) return this._unlockPromise;
 
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.muted ? 0 : 0.92;
-      this.masterGain.connect(this.ctx.destination);
+    this._unlockPromise = (async () => {
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
 
-      this.mainGain = this.ctx.createGain();
-      this.mainGain.gain.value = 1.0;
-      this.mainGain.connect(this.masterGain);
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : 0.92;
+          this.masterGain.connect(this.ctx.destination);
 
-      this.whisperGain = this.ctx.createGain();
-      this.whisperGain.gain.value = 0.0;
-      this.whisperGain.connect(this.masterGain);
+          this.mainGain = this.ctx.createGain();
+          this.mainGain.gain.value = 1.0;
+          this.mainGain.connect(this.masterGain);
 
-      this.rainGain = this.ctx.createGain();
-      this.rainGain.gain.value = 0.16;
-      this.rainGain.connect(this.masterGain);
+          this.whisperGain = this.ctx.createGain();
+          this.whisperGain.gain.value = 0.0;
+          this.whisperGain.connect(this.masterGain);
 
-      this._startRainAmbience();
-    }
-    if (this.ctx.state === 'suspended') {
-      await this.ctx.resume();
-    }
-    this.unlocked = true;
-    this.setPerspective(this.currentCam, true);
-    // Preload clips gently in background
-    this._preloadAll();
+          this.rainGain = this.ctx.createGain();
+          this.rainGain.gain.value = this.isIndoor ? 0.045 : 0.16;
+          this.rainGain.connect(this.masterGain);
+
+          this._startRainAmbience();
+        }
+        if (this.ctx.state === 'suspended') {
+          await this.ctx.resume();
+        }
+        if (this.ctx.state === 'running') {
+          this.unlocked = true;
+          this.setIndoor(this.isIndoor);
+          this.setPerspective(this.currentCam, true);
+          if (!this._preloaded) {
+            this._preloaded = true;
+            this._preloadAll();
+          }
+          return true;
+        }
+        return false;
+      } catch {
+        return false;
+      } finally {
+        this._unlockPromise = null;
+      }
+    })();
+
+    return this._unlockPromise;
   }
 
   async _preloadAll() {
-    const ids = Object.keys(this.manifest);
-    for (const id of ids) {
-      if (this.buffers.has(id)) continue;
-      try {
-        const res = await fetch('./' + this.manifest[id].file);
-        const ab = await res.arrayBuffer();
-        const decoded = await this.ctx.decodeAudioData(ab);
-        this.buffers.set(id, decoded);
-      } catch {
-        // Ignore single fetch hiccup
-      }
+    for (const id of Object.keys(this.manifest)) {
+      await this._getBuffer(id);
     }
   }
 
   async _getBuffer(id) {
     if (!this.ctx || !this.manifest[id]) return null;
     if (this.buffers.has(id)) return this.buffers.get(id);
-    try {
-      const res = await fetch('./' + this.manifest[id].file);
-      const ab = await res.arrayBuffer();
-      const decoded = await this.ctx.decodeAudioData(ab);
-      this.buffers.set(id, decoded);
-      return decoded;
-    } catch {
-      return null;
-    }
+    if (this.inflightFetches.has(id)) return this.inflightFetches.get(id);
+
+    const p = (async () => {
+      try {
+        const res = await fetch('./' + this.manifest[id].file);
+        if (!res.ok) return null;
+        const ab = await res.arrayBuffer();
+        const decoded = await this.ctx.decodeAudioData(ab);
+        this.buffers.set(id, decoded);
+        return decoded;
+      } catch {
+        return null;
+      } finally {
+        this.inflightFetches.delete(id);
+      }
+    })();
+    this.inflightFetches.set(id, p);
+    return p;
   }
 
   _startRainAmbience() {
@@ -130,16 +154,25 @@ export class CinemaAudioEngine {
   }
 
   setIndoor(isIndoor) {
+    this.isIndoor = Boolean(isIndoor);
     if (!this.rainGain || !this.ctx) return;
-    this.rainGain.gain.setTargetAtTime(isIndoor ? 0.045 : 0.16, this.ctx.currentTime, 0.25);
+    this.rainGain.gain.setTargetAtTime(this.isIndoor ? 0.045 : 0.16, this.ctx.currentTime, 0.25);
+  }
+
+  setInEnding(flag) {
+    this.inEnding = Boolean(flag);
+    this.setPerspective(this.currentCam, true);
   }
 
   setPerspective(camMode, silent = false) {
     this.currentCam = camMode;
     if (!this.ctx || !this.unlocked) return;
     const now = this.ctx.currentTime;
-    if (camMode === 'bystander') {
-      // Duck main scene into muffled background & bring secret backstage whisper crisp to front!
+    if (this.inEnding) {
+      // Never mute ending monologue even if user inspects other cameras
+      this.mainGain.gain.setTargetAtTime(1.0, now, 0.10);
+      this.whisperGain.gain.setTargetAtTime(0.0, now, 0.10);
+    } else if (camMode === 'bystander') {
       this.mainGain.gain.setTargetAtTime(0.18, now, 0.12);
       this.whisperGain.gain.setTargetAtTime(1.05, now, 0.12);
     } else if (camMode === 'cam') {
@@ -170,14 +203,19 @@ export class CinemaAudioEngine {
   }
 
   async playVoice(id, channel = 'main', offsetSec = 0) {
-    if (!this.unlocked || !this.ctx) return;
+    if (!this.unlocked || !this.ctx || this.ctx.state !== 'running') return;
     if (this.lastPlayedClip.get(channel) === id) return;
     this.lastPlayedClip.set(channel, id);
 
     const buf = await this._getBuffer(id);
-    if (!buf) return;
-    // Verify we didn't change target while decoding
+    if (!buf) {
+      // Allow retry if transient fetch/decode failed
+      if (this.lastPlayedClip.get(channel) === id) this.lastPlayedClip.delete(channel);
+      return;
+    }
     if (this.lastPlayedClip.get(channel) !== id) return;
+    // Prevent 80ms end-of-clip glitch burst when unlocking late inside a cue window
+    if (offsetSec >= buf.duration - 0.18) return;
 
     const targetGain = channel === 'whisper' ? this.whisperGain : this.mainGain;
     if (channel === 'whisper' && this.activeWhisper) {
@@ -189,8 +227,7 @@ export class CinemaAudioEngine {
     const src = this.ctx.createBufferSource();
     src.buffer = buf;
     src.connect(targetGain);
-    const startOff = Math.max(0, Math.min(buf.duration - 0.08, offsetSec));
-    src.start(0, startOff);
+    src.start(0, Math.max(0, offsetSec));
     if (channel === 'whisper') this.activeWhisper = src;
     else this.activeMain = src;
   }
@@ -198,10 +235,10 @@ export class CinemaAudioEngine {
   triggerOnce(key, fn) {
     if (this.triggeredEvents.has(key)) return;
     this.triggeredEvents.add(key);
-    if (this.unlocked && this.ctx) fn();
+    if (this.unlocked && this.ctx && this.ctx.state === 'running') fn();
   }
 
-  // --- PROCEDURAL CINEMA FOLEY SFX ---
+  // --- GUARDED PROCEDURAL CINEMA FOLEY SFX ---
   playShutterClick(isSecret = false) {
     if (!this.ctx || !this.unlocked) return;
     const now = this.ctx.currentTime;
@@ -219,6 +256,7 @@ export class CinemaAudioEngine {
   }
 
   playCoinDrop() {
+    if (!this.ctx || !this.unlocked) return;
     const now = this.ctx.currentTime;
     [3280, 4890, 6120].forEach((freq, i) => {
       const osc = this.ctx.createOscillator();
@@ -235,8 +273,8 @@ export class CinemaAudioEngine {
   }
 
   playBootStomp() {
+    if (!this.ctx || !this.unlocked) return;
     const now = this.ctx.currentTime;
-    // Heavy sub-bass body impact
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = 'sine';
@@ -249,7 +287,6 @@ export class CinemaAudioEngine {
     osc.start(now);
     osc.stop(now + 0.36);
 
-    // Wet splash noise burst
     const sr = this.ctx.sampleRate;
     const nBuf = this.ctx.createBuffer(1, sr * 0.25, sr);
     const d = nBuf.getChannelData(0);
@@ -266,6 +303,7 @@ export class CinemaAudioEngine {
   }
 
   playDoorKnock() {
+    if (!this.ctx || !this.unlocked) return;
     const now = this.ctx.currentTime;
     [0, 0.32, 0.64].forEach((off) => {
       const osc = this.ctx.createOscillator();
@@ -283,6 +321,7 @@ export class CinemaAudioEngine {
   }
 
   playDoorSlam() {
+    if (!this.ctx || !this.unlocked) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();

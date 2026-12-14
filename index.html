@@ -228,10 +228,12 @@
     /* Bottom Subtitle + Interactive Overlay Area */
     .bottom-hud {
       position: absolute; left: 0; right: 0; bottom: 0;
-      z-index: 12;
-      padding: 36px 16px 14px;
-      background: linear-gradient(to top, rgba(4, 6, 11, 0.96) 0%, rgba(4, 6, 11, 0.72) 62%, transparent 100%);
-      display: flex; flex-direction: column; gap: 10px;
+      z-index: 16;
+      max-height: 76%;
+      overflow-y: auto;
+      padding: 28px 16px 14px;
+      background: linear-gradient(to top, rgba(4, 6, 11, 0.96) 0%, rgba(4, 6, 11, 0.78) 66%, transparent 100%);
+      display: flex; flex-direction: column; gap: 8px;
     }
 
     .act-chip-row {
@@ -263,15 +265,21 @@
 
     /* Live Character Reply Bubble (Free Speech AI Roleplay) */
     .reply-card {
+      position: relative;
       display: none;
-      padding: 10px 12px;
+      padding: 10px 28px 10px 12px;
       border-radius: 12px;
-      background: rgba(16, 20, 32, 0.90);
-      border: 1px solid rgba(234, 185, 91, 0.48);
+      background: rgba(16, 20, 32, 0.94);
+      border: 1px solid rgba(234, 185, 91, 0.55);
       font-size: 12.5px; line-height: 1.5;
     }
     .reply-card.show { display: block; }
     .reply-card .r-spk { color: var(--gold); font-weight: 700; margin-bottom: 2px; font-size: 11.5px; }
+    .reply-close {
+      position: absolute; top: 6px; right: 8px;
+      background: none; border: none; color: var(--muted);
+      font-size: 15px; cursor: pointer; line-height: 1;
+    }
 
     /* Climax Choices & Free-Speech Input */
     .climax-panel {
@@ -313,6 +321,8 @@
       background: rgba(8, 11, 18, 0.9);
       color: #fff; font-size: 12.5px;
       outline: none;
+      user-select: text;
+      -webkit-user-select: text;
     }
     .speech-input:focus { border-color: var(--gold); }
     .speech-send {
@@ -533,6 +543,7 @@
 
         <!-- Live Free-Speech Character Response Card -->
         <div class="reply-card" id="replyCard">
+          <button class="reply-close" id="btnReplyClose" type="button" title="收起">×</button>
           <div class="r-spk" id="replySpeaker"></div>
           <div id="replyText"></div>
         </div>
@@ -575,21 +586,25 @@
         </div>
         <div class="stat-bars">
           <div class="stat-row">
-            <div class="stat-head"><span>👁 全程停在第一人称 · 以为妻子真的绝情</span><span>78%</span></div>
+            <div class="stat-head"><span>👁 仅停在第一人称 · 以为妻子真的绝情</span><span>78%</span></div>
             <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
           </div>
           <div class="stat-row">
-            <div class="stat-head"><span>🎬 切换第三人称摄像机 · 全局观影</span><span>34%</span></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div>
+            <div class="stat-head"><span>🎬 切换第三人称摄像机 · 全局观影离场</span><span>6%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:16%"></div></div>
           </div>
           <div class="stat-row">
             <div class="stat-head"><span>🕵 切入路人视角截获密信 · 触发雨夜掀桌</span><span>16%</span></div>
-            <div class="bar-bg"><div class="bar-fill gold" style="width:16%"></div></div>
+            <div class="bar-bg"><div class="bar-fill gold" style="width:28%"></div></div>
           </div>
         </div>
         <div class="sw-actions">
           <button class="sw-btn primary" id="btnReplay">↺ 换个视角重玩第一幕</button>
           <button class="sw-btn" id="btnBackClimax">回到门前抉择</button>
+        </div>
+        <div class="sw-actions">
+          <a class="sw-btn" style="text-align:center;text-decoration:none" href="./storyworld_vertical_demo.mp4" download="雨夜苏府_三视角第一人称实机短片.mp4">⬇ 下载 9:16 实机短片 MP4</a>
+          <a class="sw-btn" style="text-align:center;text-decoration:none" href="./concept.html">📽 完整概念片</a>
         </div>
       </div>
     </div>
@@ -788,10 +803,19 @@
     window.STORY_WORLD = director;
     window.addEventListener('resize', () => director.resize());
 
-    // Any interaction unlocks stereo voices & foley seamlessly
-    const unlockOnce = () => director.unlockAudio();
+    // Robust cross-browser audio unlock (retries on click/touchend until AudioContext is genuinely running — iOS Safari safe!)
+    const unlockOnce = async () => {
+      const ok = await director.unlockAudio();
+      if (ok) {
+        stageFrame.removeEventListener('click', unlockOnce);
+        stageFrame.removeEventListener('touchend', unlockOnce);
+      }
+      return ok;
+    };
     btnUnlockAudio.addEventListener('click', (e) => { e.stopPropagation(); unlockOnce(); });
-    stageFrame.addEventListener('pointerdown', unlockOnce, { once: true });
+    stageFrame.addEventListener('click', unlockOnce);
+    stageFrame.addEventListener('touchend', unlockOnce, { passive: true });
+    document.getElementById('btnReplyClose').addEventListener('click', () => replyCard.classList.remove('show'));
 
     // Perspective switching buttons (Right dock + Desktop side deck)
     povButtons.forEach((btn) => {
@@ -826,39 +850,37 @@
       unlockOnce();
       director.togglePlay();
     });
-    btnMute.addEventListener('click', (e) => {
+    btnMute.addEventListener('click', async (e) => {
       e.stopPropagation();
-      unlockOnce();
+      if (!director.audio.unlocked) {
+        await unlockOnce();
+        btnMute.textContent = '🔊';
+        return;
+      }
       const next = !director.audio.muted;
       director.audio.setMuted(next);
       btnMute.textContent = next ? '🔇' : '🔊';
     });
 
     // Climax choices
-    btnChoiceFlip.addEventListener('click', () => {
-      unlockOnce();
+    btnChoiceFlip.addEventListener('click', async () => {
+      await unlockOnce();
       if (director.clues.size === 0) {
         director.setCameraMode('bystander');
-        clueToastTitle.textContent = '🕵 已为你切入【门内路人视角】！';
-        clueToastDesc.textContent = '快看朱门背后的苏清婉——她正悄悄把真账密信与玉佩递向门房！';
-        clueToast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => clueToast.classList.remove('show'), 4600);
-        director.collectCurrentClue();
         return;
       }
       socialShown = false;
       replyCard.classList.remove('show');
       director.triggerEnding('tableflip');
     });
-    document.getElementById('btnChoiceGrit').addEventListener('click', () => {
-      unlockOnce();
+    document.getElementById('btnChoiceGrit').addEventListener('click', async () => {
+      await unlockOnce();
       socialShown = false;
       replyCard.classList.remove('show');
       director.triggerEnding('grit');
     });
-    document.getElementById('btnChoicePush').addEventListener('click', () => {
-      unlockOnce();
+    document.getElementById('btnChoicePush').addEventListener('click', async () => {
+      await unlockOnce();
       socialShown = false;
       replyCard.classList.remove('show');
       director.triggerEnding(director.clues.size > 0 ? 'tableflip' : 'blocked');
@@ -892,6 +914,8 @@
       socialWall.classList.remove('show');
       director.phase = 'climax';
       director.endingType = null;
+      director.playing = true;
+      director.audio.setInEnding(false);
       director.setCameraMode('pov', true);
       syncUI(director.getSnapshot());
     });
@@ -910,6 +934,7 @@
       lastY = e.clientY;
     });
     window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointercancel', () => { dragging = false; });
 
     // Keyboard shortcuts (1 = POV, 2 = Third-Person Cinema, 3 = Bystander, Space = Play/Pause)
     window.addEventListener('keydown', (e) => {

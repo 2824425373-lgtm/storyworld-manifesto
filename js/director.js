@@ -7,20 +7,20 @@ export const ACTS = [
     index: 0,
     title: '第一幕 · 雨院踩手',
     short: '雨院踩手',
-    duration: 16.8,
+    duration: 22.8,
     indoor: false,
     bystanderRole: '廊下端茶小厮',
     clueId: 'clue_bribe',
     clueName: '廊下密谋',
     clueDetail: '大管家私塞银袋给打手，踩手羞辱是为逼你交出苏氏旧布行印鉴！',
     mainCues: [
-      { t: 0.3, end: 6.4, id: 'a1_m1', speaker: '苏承安 · 纨绔表哥', text: '“哟，这不是以前风光无限的苏家姑爷吗？怎么，现在连十两银子都拿不出来了？”' },
-      { t: 5.2, end: 11.4, id: 'a1_m2', speaker: '苏承安 · 纨绔表哥', text: '“哈哈哈！你们看他现在这副跪地讨食的样子，哪还有半点苏家姑爷的体面！”' },
-      { t: 11.2, end: 16.8, id: 'a1_m3', speaker: '宁渊 · 第一视角内心', text: '“雨灌进袖口，手背在靴底渗血……可真正刺骨的，是满院子没一个人敢抬头看我。”' },
+      { t: 0.2, end: 7.35, id: 'a1_m1', speaker: '苏承安 · 纨绔表哥', text: '“哟，这不是以前风光无限的苏家姑爷吗？怎么，现在连十两银子都拿不出来了？”' },
+      { t: 7.5, end: 14.0, id: 'a1_m2', speaker: '苏承安 · 纨绔表哥', text: '“哈哈哈！你们看他现在这副跪地讨食的样子，哪还有半点苏家姑爷的体面！”' },
+      { t: 14.2, end: 22.6, id: 'a1_m3', speaker: '宁渊 · 第一视角内心', text: '“雨灌进袖口，手背在靴底渗血……可真正刺骨的，是满院子没一个人敢抬头看我。”' },
     ],
     whisperCue: {
       t: 0.6,
-      end: 13.5,
+      end: 18.0,
       id: 'a1_b1',
       speaker: '🕵 路人偷听 · 廊下大管家',
       text: '“小声点，别真把他的手踩废了。大少爷交代过，今夜只为逼他交出旧布行的印鉴！”',
@@ -30,19 +30,19 @@ export const ACTS = [
     index: 1,
     title: '第二幕 · 中堂甩契',
     short: '中堂甩契',
-    duration: 17.5,
+    duration: 18.8,
     indoor: true,
     bystanderRole: '屏风后端茶丫鬟',
     clueId: 'clue_ledger',
     clueName: '焚毁真账',
     clueDetail: '布行三万两亏空系大房暗中挪走，心腹正在屏风后炭盆焚毁真账嫁祸于你！',
     mainCues: [
-      { t: 0.3, end: 8.4, id: 'a2_m1', speaker: '苏镇远 · 苏家家主', text: '“苏家这些年给你铺子、给你银子、给你人脉！结果苏氏布行到你手里，竟赔得一干二净！”' },
-      { t: 8.5, end: 17.5, id: 'a2_m2', speaker: '苏镇远 · 苏家家主', text: '“城南菜市口，还剩一个卖皮蛋的小摊。拿着地契滚出苏府，以后就靠卖皮蛋养活自己吧！”' },
+      { t: 0.2, end: 8.5, id: 'a2_m1', speaker: '苏镇远 · 苏家家主', text: '“苏家这些年给你铺子、给你银子、给你人脉！结果苏氏布行到你手里，竟赔得一干二净！”' },
+      { t: 8.7, end: 18.4, id: 'a2_m2', speaker: '苏镇远 · 苏家家主', text: '“城南菜市口，还剩一个卖皮蛋的小摊。拿着地契滚出苏府，以后就靠卖皮蛋养活自己吧！”' },
     ],
     whisperCue: {
       t: 0.8,
-      end: 14.5,
+      end: 16.5,
       id: 'a2_b1',
       speaker: '🕵 路人偷听 · 屏风后大房心腹',
       text: '“快把这本真账烧干净！布行亏空的三万两全是大房挪走的，今夜烧完，这口黑锅宁渊背定了！”',
@@ -52,20 +52,20 @@ export const ACTS = [
     index: 2,
     title: '第三幕 · 故交闭门',
     short: '故交闭门',
-    duration: 15.2,
+    duration: 17.5,
     indoor: false,
     bystanderRole: '街角卖伞老汉',
     clueId: 'clue_carriage',
     clueName: '暗巷封口',
     clueDetail: '苏家大房鎏金马车停在赵府后门送了红封，逼全城故交封死你的退路！',
     mainCues: [
-      { t: 2.3, end: 6.4, id: 'a3_m1', speaker: '宁渊 · 你', text: '“赵兄，恭喜高升，今夜落难至此，特来借步一叙……”' },
-      { t: 6.1, end: 12.1, id: 'a3_m2', speaker: '赵明远 · 昔日故交', text: '“哎呀宁兄，真是不巧！今日府上贵客满座，实在——没有多余的位置了！”' },
-      { t: 12.2, end: 15.2, id: 'a3_m3', speaker: '宁渊 · 你', text: '“……那就不打扰赵兄了。”' },
+      { t: 2.2, end: 7.3, id: 'a3_m1', speaker: '宁渊 · 你', text: '“赵兄，恭喜高升，今夜落难至此，特来借步一叙……”' },
+      { t: 7.45, end: 14.3, id: 'a3_m2', speaker: '赵明远 · 昔日故交', text: '“哎呀宁兄，真是不巧！今日府上贵客满座，实在——没有多余的位置了！”' },
+      { t: 14.5, end: 17.3, id: 'a3_m3', speaker: '宁渊 · 你', text: '“……那就不打扰赵兄了。”' },
     ],
     whisperCue: {
       t: 1.0,
-      end: 13.5,
+      end: 15.8,
       id: 'a3_b1',
       speaker: '🕵 路人偷听 · 后巷苏府管事',
       text: '“赵大人收好这份红封。大少爷放了话，江宁城里谁敢收留宁渊半宿，就是跟苏家大房作对！”',
@@ -75,25 +75,27 @@ export const ACTS = [
     index: 3,
     title: '第四幕 · 朱门诀别',
     short: '朱门诀别',
-    duration: 18.2,
+    duration: 20.2,
     indoor: false,
     bystanderRole: '苏府门内护院小卒',
     clueId: 'clue_letter',
     clueName: '门后密信',
     clueDetail: '妻子绝情离去实为演戏自保！她躲在门后含泪托人将真账副本密信与玉佩送去城南旧摊！',
     mainCues: [
-      { t: 0.4, end: 11.4, id: 'a4_m1', speaker: '苏清婉 · 妻子', text: '“如今你连苏氏布行都没了。我继续留在你身边，只会让你压力更大……难道你真打算，让我陪你在街边卖皮蛋吗？”' },
-      { t: 11.6, end: 18.0, id: 'a4_m2', speaker: '苏清婉 · 妻子', text: '“如果有一天，你还能重新在江宁站起来……我们，或许还可以再见。”' },
+      { t: 0.3, end: 12.55, id: 'a4_m1', speaker: '苏清婉 · 妻子', text: '“如今你连苏氏布行都没了。我继续留在你身边，只会让你压力更大……难道你真打算，让我陪你在街边卖皮蛋吗？”' },
+      { t: 12.75, end: 19.8, id: 'a4_m2', speaker: '苏清婉 · 妻子', text: '“如果有一天，你还能重新在江宁站起来……我们，或许还可以再见。”' },
     ],
     whisperCue: {
-      t: 4.0,
-      end: 17.8,
+      t: 3.5,
+      end: 19.6,
       id: 'a4_b1',
       speaker: '🕵 路人偷听 · 门后苏清婉（哽咽）',
       text: '“快！从后墙塞进城南旧摊门缝！大房逼我演这场绝情戏，真账副本和印鉴全在这封密信里，一定要交到宁渊手里！”',
     },
   },
 ];
+
+const ENDING_DURATIONS = { grit: 10.2, blocked: 9.2, tableflip: 16.5 };
 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
@@ -142,11 +144,14 @@ export function evaluateFreeSpeech(rawInput, cluesSet) {
     };
   }
   if (/赵|马车|红封|故交|兄弟/.test(text)) {
+    const hasCarriage = cluesSet.has('clue_carriage');
     return {
-      speaker: '苏清婉 · 微微颔首',
-      reply: '“连赵府后巷的马车都被你撞破了……大房今夜封死了江宁所有退路，唯独漏算了你早已看穿他们的布局。”',
+      speaker: hasCarriage ? '苏清婉 · 微微颔首' : '苏清婉 · 轻叹一声',
+      reply: hasCarriage
+        ? '“连赵府后巷的马车都被你撞破了……大房今夜封死了江宁所有退路，唯独漏算了你早已看穿他们的布局。”'
+        : '“江宁城的世态炎凉，岂止赵府一家？你若去第三幕切进【路人视角】看一眼后巷，便知是谁截断了你的退路。”',
       reaction: 'wife_moved',
-      unlockFlip: cluesSet.has('clue_carriage'),
+      unlockFlip: hasCarriage,
     };
   }
 
@@ -238,10 +243,9 @@ export class StoryWorldDirector {
   }
 
   async unlockAudio() {
-    if (!this.audio.unlocked) {
-      await this.audio.unlock();
-      if (this.ui.onAudioUnlock) this.ui.onAudioUnlock();
-    }
+    const ok = await this.audio.unlock();
+    if (ok && this.ui.onAudioUnlock) this.ui.onAudioUnlock();
+    return ok;
   }
 
   setCameraMode(mode, silent = false) {
@@ -263,6 +267,7 @@ export class StoryWorldDirector {
     this.endingType = null;
     this.endingTime = 0;
     this.playing = true;
+    this.audio.setInEnding(false);
     this.audio.resetActTriggers();
     this.audio.setIndoor(ACTS[this.actIndex].indoor);
     if (this.ui.onStateChange) this.ui.onStateChange(this.getSnapshot());
@@ -283,19 +288,15 @@ export class StoryWorldDirector {
     this.phase = 'ending';
     this.endingType = type;
     this.endingTime = 0;
+    this.playing = true; // Never freeze ending if user paused during climax!
     this.actIndex = 3;
     this.camMode = 'pov';
     this.audio.resetActTriggers();
+    this.audio.setInEnding(true);
     this.audio.setPerspective('pov', true);
 
-    if (type === 'grit') {
-      this.audio.playVoice('end_grit', 'main', 0);
-    } else if (type === 'blocked') {
+    if (type === 'blocked' || type === 'tableflip') {
       this.audio.playDoorSlam();
-      this.audio.playVoice('end_blocked', 'main', 0);
-    } else if (type === 'tableflip') {
-      this.audio.playDoorSlam();
-      this.audio.playVoice('end_tableflip', 'main', 0);
     }
     if (this.ui.onStateChange) this.ui.onStateChange(this.getSnapshot());
   }
@@ -305,9 +306,6 @@ export class StoryWorldDirector {
     if (!res) return null;
     this.customReaction = res.reaction;
     this.customReactionTimer = 4.5;
-    if (res.unlockFlip && this.clues.size === 0) {
-      this.clues.add(ACTS[this.actIndex].clueId);
-    }
     this.audio.playShutterClick(true);
     if (this.ui.onStateChange) this.ui.onStateChange(this.getSnapshot());
     return res;
@@ -354,13 +352,18 @@ export class StoryWorldDirector {
             };
       }
     } else if (this.phase === 'climax') {
-      subtitle = {
-        speaker: '⚡ 命运抉择 · 门合前的最后三秒',
-        text: this.clues.size > 0
-          ? `你已从【路人视角】截获 ${this.clues.size}/4 条暗线铁证——现在，换你亲手改写这一夜！`
-          : '朱门即将彻底合拢。你可以选择忍辱、强闯，或直接开口质问——也可以切到【路人视角】偷看门后真相！',
-        isWhisper: false,
-      };
+      if (this.camMode === 'bystander') {
+        const wc = ACTS[3].whisperCue;
+        subtitle = { speaker: wc.speaker, text: wc.text, isWhisper: true };
+      } else {
+        subtitle = {
+          speaker: '⚡ 命运抉择 · 门合前的最后三秒',
+          text: this.clues.size > 0
+            ? `你已从【路人视角】截获 ${this.clues.size}/4 条暗线铁证——现在，换你亲手改写这一夜！`
+            : '朱门即将彻底合拢。你可以选择忍辱、强闯，或直接开口质问——也可以切到【路人视角】偷看门后真相！',
+          isWhisper: false,
+        };
+      }
     } else if (this.camMode === 'bystander') {
       const wc = act.whisperCue;
       subtitle = {
@@ -657,7 +660,8 @@ export class StoryWorldDirector {
       const walkP = smoothstep(10.6, 15.8, t);
       let doorCloseP = smoothstep(13.8, 17.6, t);
       if (this.phase === 'climax') doorCloseP = 0.84; // Door nearly shut — dramatic golden crack!
-      if (isGrit || isBlocked) doorCloseP = 0.98;
+      if (isGrit) doorCloseP = 0.98;
+      if (isBlocked) doorCloseP = 0.78; // Narrow contemptuous door crack so Cousin mocks cleanly from behind gate!
       if (isTableFlip) doorCloseP = Math.max(0, 0.84 - smoothstep(0, 1.4, this.endingTime) * 1.15);
 
       const doorOpenAngle = (1 - doorCloseP) * 1.22;
@@ -665,13 +669,12 @@ export class StoryWorldDirector {
       actors.gate3.doorRight.rotation.y = doorOpenAngle;
 
       // Wife outside walking into mansion -> or turning back tearfully in Table-Flip Ending!
-      // NEVER show wife3 and wifeSecret3 at the same time (clean zero-duplicate perspective switch!)
       const inBystander = camMode === 'bystander';
       if (isTableFlip) {
         actors.wife3.root.visible = true;
         actors.wifeSecret3.root.visible = false;
         actors.wife3.root.position.set(-0.14, 0.25, -2.05);
-        actors.wife3.root.rotation.y = 0.08; // turns back toward hero!
+        actors.wife3.root.rotation.y = 0.08;
         actors.wife3.headGroup.rotation.x = -0.04;
         actors.cousinEnd.root.visible = true;
         actors.cousinEnd.root.position.set(0.75, 0.28, lerp(-3.3, -4.1, smoothstep(0, 2.2, this.endingTime)));
@@ -681,34 +684,33 @@ export class StoryWorldDirector {
       } else {
         actors.cousinEnd.root.visible = isBlocked;
         if (isBlocked) {
-          actors.cousinEnd.root.position.set(0.15, 0.25, -2.05);
+          // Cleanly behind the partially closed crimson gate threshold (zero door clipping!)
+          actors.cousinEnd.root.position.set(0.08, 0.26, -2.42);
         }
         actors.patriarchEnd.root.visible = false;
         actors.goldenEndingLight.intensity = 0;
 
-        actors.wife3.root.visible = !inBystander && walkP < 0.96;
-        actors.wife3.root.position.set(
-          0,
-          lerp(0.0, 0.28, smoothstep(0.55, 0.95, walkP)),
-          lerp(-0.32, -2.55, walkP)
-        );
-        actors.wife3.root.rotation.y = lerp(0, Math.PI, turnP);
-        // Subtle head hesitation look-back mid-walk!
-        actors.wife3.headGroup.rotation.y = Math.sin(walkP * Math.PI) * 0.55;
+        const wifeReactVisible = this.phase === 'climax' && this.customReactionTimer > 0 && !inBystander;
+        actors.wife3.root.visible = !inBystander && (walkP < 0.96 || wifeReactVisible);
+        if (wifeReactVisible) {
+          actors.wife3.root.position.set(0, 0.26, -2.35);
+          actors.wife3.root.rotation.y = 0.12;
+          actors.wife3.headGroup.rotation.y = 0.18;
+        } else {
+          actors.wife3.root.position.set(
+            0,
+            lerp(0.0, 0.28, smoothstep(0.55, 0.95, walkP)),
+            lerp(-0.32, -2.55, walkP)
+          );
+          actors.wife3.root.rotation.y = lerp(0, Math.PI, turnP);
+          actors.wife3.headGroup.rotation.y = Math.sin(walkP * Math.PI) * 0.55;
+        }
 
         // SECRET BEHIND-THE-DOOR WIFE (ONLY in Bystander View!): drops mask, extends secret letter & emerald jade!
         actors.wifeSecret3.root.visible = inBystander;
         actors.wifeSecret3.bodyGroup.rotation.x = 0.10 + Math.sin(globalT * 4.2) * 0.025;
         actors.wifeSecret3.rightArm.rotation.x = -0.82 + Math.sin(globalT * 2.5) * 0.08;
         actors.wifeSecret3.leftArm.rotation.x = -0.78 + Math.cos(globalT * 2.5) * 0.08;
-      }
-
-      // Free-speech live character reaction!
-      if (this.customReactionTimer > 0) {
-        if (this.customReaction === 'wife_moved' || this.customReaction === 'wife_shock') {
-          actors.wife3.headGroup.rotation.y = 0.72;
-          actors.wife3.root.rotation.y = lerp(actors.wife3.root.rotation.y, 0.35, 0.65);
-        }
       }
 
       // 1) FIRST-PERSON POV CAMERA
@@ -798,14 +800,32 @@ export class StoryWorldDirector {
         }
       }
     } else if (this.phase === 'climax') {
-      this._heartbeatTimer += dt;
-      if (this._heartbeatTimer >= 1.05) {
-        this._heartbeatTimer = 0;
-        this.audio.playHeartbeat();
+      if (this.camMode === 'bystander') {
+        // Play behind-the-door secret whisper & unlock Act 4 clue right inside climax!
+        this.audio.playVoice(ACTS[3].whisperCue.id, 'whisper', 0);
+        this.bystanderDwell[3] += dt;
+        if (this.bystanderDwell[3] >= 1.2) {
+          this.collectCurrentClue();
+        }
+      } else {
+        this._heartbeatTimer += dt;
+        if (this._heartbeatTimer >= 1.05) {
+          this._heartbeatTimer = 0;
+          this.audio.playHeartbeat();
+        }
       }
-    } else if (this.phase === 'ending' && this.endingType === 'tableflip') {
-      if (this.endingTime >= 9.6) {
-        this.audio.triggerOnce('end_wife', () => this.audio.playVoice('end_wife_react', 'main', 0));
+    } else if (this.phase === 'ending') {
+      // Drive ending VO inside tick loop so it never drops on audio-unlock race AND resumes cleanly after pause!
+      if (this.endingType === 'grit' && this.endingTime < 9.1) {
+        this.audio.playVoice('end_grit', 'main', this.endingTime);
+      } else if (this.endingType === 'blocked' && this.endingTime < 8.0) {
+        this.audio.playVoice('end_blocked', 'main', this.endingTime);
+      } else if (this.endingType === 'tableflip') {
+        if (this.endingTime < 9.5) {
+          this.audio.playVoice('end_tableflip', 'main', this.endingTime);
+        } else if (this.endingTime < 16.0) {
+          this.audio.playVoice('end_wife_react', 'main', this.endingTime - 9.6);
+        }
       }
     }
   }
@@ -843,7 +863,8 @@ export class StoryWorldDirector {
           } else if (this.phase === 'ending') {
             this.endingTime += dt;
             this._tickAudioAndClues(dt);
-            if (this.endingTime >= 16.5 && this.ui.onEndingFinished) {
+            const endDur = ENDING_DURATIONS[this.endingType] || 10.5;
+            if (this.endingTime >= endDur && this.ui.onEndingFinished) {
               this.ui.onEndingFinished(this.getSnapshot());
             }
           }
